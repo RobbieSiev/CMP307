@@ -1,5 +1,17 @@
 # Git commit history
 
+commit a88e003203c33d8af251c98f6a5cd5ea357b6310
+Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
+Date:   1796122714 +0000
+
+    password is hashed using bcrypt
+
+commit afb48d21d5931cc725208f33f71a5cfa7916ddc7
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1795550396 +0000
+
+    Update commit history [skip ci]
+
 commit 73d57dbaeb4f0d1c96578397d57fbc6ecfe4ae89
 Author: Robbie Sievwright <2401087@abertay.ac.uk>
 Date:   1795550384 +0000
