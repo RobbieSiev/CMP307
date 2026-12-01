@@ -332,6 +332,18 @@ namespace Asset_Tracking
                 purchaseDatePicker.Enabled = false;
             }
         }
+        private void UpdatedateCheckbox_CheckedChanged(object sender, EventArgs e)
+        {
+            // enable/disable date picker on add asset page if checkbox ticked
+            if (updateDateTimeCheckBox.Checked)
+            {
+                updateDateTimeCheckBox.Enabled = true;
+            }
+            else
+            {
+                updateDateTimeCheckBox.Enabled = false;
+            }
+        }
 
 
         private void UpdateAsset_Click(object sender, EventArgs e)

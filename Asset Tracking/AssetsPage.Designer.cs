@@ -43,6 +43,8 @@
             this.displayAssets = new System.Windows.Forms.TabPage();
             this.assetTable = new System.Windows.Forms.TableLayoutPanel();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.label6 = new System.Windows.Forms.Label();
+            this.assetIDInput = new System.Windows.Forms.NumericUpDown();
             this.updateDateTimeCheckBox = new System.Windows.Forms.CheckBox();
             this.label2 = new System.Windows.Forms.Label();
             this.UpdateAssetListBox = new System.Windows.Forms.ListBox();
@@ -57,14 +59,12 @@
             this.label1 = new System.Windows.Forms.Label();
             this.deleteButton = new System.Windows.Forms.Button();
             this.idInput = new System.Windows.Forms.TextBox();
-            this.assetIDInput = new System.Windows.Forms.NumericUpDown();
-            this.label6 = new System.Windows.Forms.Label();
             this.UpdateAsset.SuspendLayout();
             this.AddAsset.SuspendLayout();
             this.displayAssets.SuspendLayout();
             this.tabPage1.SuspendLayout();
-            this.deleteAsset.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.assetIDInput)).BeginInit();
+            this.deleteAsset.SuspendLayout();
             this.SuspendLayout();
             // 
             // UpdateAsset
@@ -263,6 +263,23 @@
             this.tabPage1.UseVisualStyleBackColor = true;
             this.tabPage1.Click += new System.EventHandler(this.updateAssets_Click);
             // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(497, 22);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(92, 25);
+            this.label6.TabIndex = 23;
+            this.label6.Text = "Asset ID";
+            // 
+            // assetIDInput
+            // 
+            this.assetIDInput.Location = new System.Drawing.Point(474, 62);
+            this.assetIDInput.Name = "assetIDInput";
+            this.assetIDInput.Size = new System.Drawing.Size(120, 31);
+            this.assetIDInput.TabIndex = 22;
+            this.assetIDInput.ValueChanged += new System.EventHandler(this.assetIDInput_ValueChanged);
+            // 
             // updateDateTimeCheckBox
             // 
             this.updateDateTimeCheckBox.AutoSize = true;
@@ -272,7 +289,7 @@
             this.updateDateTimeCheckBox.Size = new System.Drawing.Size(28, 27);
             this.updateDateTimeCheckBox.TabIndex = 21;
             this.updateDateTimeCheckBox.UseVisualStyleBackColor = true;
-            this.updateDateTimeCheckBox.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
+            this.updateDateTimeCheckBox.CheckedChanged += new System.EventHandler(this.UpdatedateCheckbox_CheckedChanged);
             // 
             // label2
             // 
@@ -405,23 +422,6 @@
             this.idInput.Text = "ID";
             this.idInput.TextChanged += new System.EventHandler(this.idInput_TextChanged);
             // 
-            // assetIDInput
-            // 
-            this.assetIDInput.Location = new System.Drawing.Point(474, 62);
-            this.assetIDInput.Name = "assetIDInput";
-            this.assetIDInput.Size = new System.Drawing.Size(120, 31);
-            this.assetIDInput.TabIndex = 22;
-            this.assetIDInput.ValueChanged += new System.EventHandler(this.assetIDInput_ValueChanged);
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(497, 22);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(92, 25);
-            this.label6.TabIndex = 23;
-            this.label6.Text = "Asset ID";
-            // 
             // AssetsPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -437,9 +437,9 @@
             this.displayAssets.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.assetIDInput)).EndInit();
             this.deleteAsset.ResumeLayout(false);
             this.deleteAsset.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.assetIDInput)).EndInit();
             this.ResumeLayout(false);
 
         }
