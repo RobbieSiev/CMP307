@@ -392,5 +392,97 @@ namespace Asset_Tracking
         {
 
         }
+
+        private void updateAssetButton_Click(object sender, EventArgs e)
+        {
+            // update asset in db
+            // get data
+            var assetId = (int)assetIDInput.Value;
+            var assetToUpdate = db.assets.FirstOrDefault(a => a.id == assetId);
+            if (assetToUpdate != null)
+            {
+                assetToUpdate.name = UpdateAssetName.Text.Trim();
+                assetToUpdate.notes = updateAssetNotesInput.Text.Trim();
+                assetToUpdate.eid = int.Parse(UpdateAssetListBox.SelectedItem.ToString().Split('\t')[0]);
+                assetToUpdate.purchaseDate = updateDateTimeCheckBox.Checked ? updateAssetDateTimePicker.Value : (DateTime?)null;
+                try
+                {
+                    db.SaveChanges();
+                    MessageBox.Show("Asset updated successfully!");
+                }
+                catch (DbUpdateException dbException)
+                {
+                    MessageBox.Show(
+                        GetFullExceptionMessage(dbException),
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+                catch (Exception exception)
+                {
+                    MessageBox.Show(
+                        GetFullExceptionMessage(exception),
+                        "Error Updating Asset",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Asset not found.");
+            }
+        }
+
+        private void assetIDInput_ValueChanged(object sender, EventArgs e)
+        {
+            // get asset id from numeric up down and check if it exists in db
+            int assetId = (int)assetIDInput.Value;
+            var asset = db.assets.FirstOrDefault(a => a.id == assetId);
+            if (asset != null)
+            {
+                //Console.Write("Asset found: " + asset.name);
+                // populate fields with asset data
+                UpdateAssetName.Text = asset.name;
+                updateAssetNotesInput.Text = asset.notes;
+                UpdateAssetListBox.Items.Clear();
+
+                // load employee list into listbox and select the employee that owns the asset
+                foreach (var employee in db.employees)
+                {
+                    UpdateAssetListBox.Items.Add(employee.eid + "\t" + employee.fname.Trim() + " " + employee.lname.Trim());
+                }
+
+                // select the employee that owns the asset in the listbox
+                UpdateAssetListBox.SelectedItem = asset.eid + "\t" + asset.employee.fname.Trim() + " " + asset.employee.lname.Trim();
+                if (asset.purchaseDate.HasValue)
+                {
+                    updateDateTimeCheckBox.Checked = true;
+                    updateAssetDateTimePicker.Value = asset.purchaseDate.Value;
+                }
+                else
+                {
+                    updateDateTimeCheckBox.Checked = false;
+                    updateAssetDateTimePicker.Value = DateTime.Now;
+                }
+                
+            }
+            else
+            {
+                //Console.Write("Asset not found");
+                // clear fields if asset not found
+                UpdateAssetName.Clear();
+                updateAssetNotesInput.Clear();
+                UpdateAssetListBox.Items.Clear();
+                UpdateAssetListBox.SelectedIndex = -1;
+                updateDateTimeCheckBox.Checked = false;
+                updateAssetDateTimePicker.Value = DateTime.Now;
+            }
+
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
