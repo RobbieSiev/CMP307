@@ -1,5 +1,24 @@
 # Git commit history
 
+commit 9357452e769280a254fb8638c7bbb5cb4dcfab9c
+Merge: 1910754 8c4d19a
+Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
+Date:   1796127869 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit 19107546c2c374d5c9d5bba7ff39a635f35dc292
+Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
+Date:   1796127865 +0000
+
+    Can now update asset data
+
+commit 8c4d19aa153d17e9da767358aedbddbcf486e5dc
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796124355 +0000
+
+    Update commit history [skip ci]
+
 commit 09361dbcbb3a1b8a12084dc7ef3c27e665db8543
 Merge: ec852c7 66afe20
 Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
