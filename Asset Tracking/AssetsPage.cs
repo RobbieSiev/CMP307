@@ -402,7 +402,12 @@ namespace Asset_Tracking
 
         private void updateAssets_Click(object sender, EventArgs e)
         {
-
+            // disable inputs
+            UpdateAssetName.Enabled = false;
+            UpdateAssetListBox.Enabled = false;
+            updateDateTimeCheckBox.Enabled = false;
+           updateAssetButton.Enabled = false;
+            updateAssetNotesInput.Enabled = false;
         }
 
         private void updateAssetButton_Click(object sender, EventArgs e)
@@ -413,6 +418,7 @@ namespace Asset_Tracking
             var assetToUpdate = db.assets.FirstOrDefault(a => a.id == assetId);
             if (assetToUpdate != null)
             {
+                
                 assetToUpdate.name = UpdateAssetName.Text.Trim();
                 assetToUpdate.notes = updateAssetNotesInput.Text.Trim();
                 assetToUpdate.eid = int.Parse(UpdateAssetListBox.SelectedItem.ToString().Split('\t')[0]);
@@ -452,6 +458,13 @@ namespace Asset_Tracking
             var asset = db.assets.FirstOrDefault(a => a.id == assetId);
             if (asset != null)
             {
+                // ENABLE INPUTS
+                updateAssetButton.Enabled = true;
+                updateDateTimeCheckBox.Enabled = true;
+                updateAssetNotesInput.Enabled = true;
+                UpdateAssetName.Enabled = true;
+
+
                 //Console.Write("Asset found: " + asset.name);
                 // populate fields with asset data
                 UpdateAssetName.Text = asset.name;
@@ -469,11 +482,13 @@ namespace Asset_Tracking
                 if (asset.purchaseDate.HasValue)
                 {
                     updateDateTimeCheckBox.Checked = true;
+                    updateAssetDateTimePicker.Enabled = true;
                     updateAssetDateTimePicker.Value = asset.purchaseDate.Value;
                 }
                 else
                 {
                     updateDateTimeCheckBox.Checked = false;
+                    updateAssetDateTimePicker.Enabled = false;
                     updateAssetDateTimePicker.Value = DateTime.Now;
                 }
                 
@@ -482,6 +497,14 @@ namespace Asset_Tracking
             {
                 //Console.Write("Asset not found");
                 // clear fields if asset not found
+                updateAssetButton.Enabled = false;
+                updateDateTimeCheckBox.Enabled = false;
+                updateAssetNotesInput.Enabled = false;
+                UpdateAssetName.Enabled = false;
+                
+
+
+
                 UpdateAssetName.Clear();
                 updateAssetNotesInput.Clear();
                 UpdateAssetListBox.Items.Clear();
