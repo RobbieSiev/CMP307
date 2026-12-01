@@ -1,5 +1,24 @@
 # Git commit history
 
+commit 118f0b896e97862967b2dd4e294f97af53980500
+Merge: 1c0a35a 038580a
+Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
+Date:   1796130262 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit 1c0a35af6524b00e8ae5e8e0aa64fbbf762c70a0
+Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
+Date:   1796127979 +0000
+
+    fixed update purchase date checkbox not enabling/disabling datetime picker
+
+commit 038580a4c801b1bcb5d7eb1279c151e777ef9ff0
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796127881 +0000
+
+    Update commit history [skip ci]
+
 commit 9357452e769280a254fb8638c7bbb5cb4dcfab9c
 Merge: 1910754 8c4d19a
 Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
