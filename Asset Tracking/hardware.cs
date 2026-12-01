@@ -14,11 +14,20 @@ namespace Asset_Tracking
     
     public partial class hardware
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public hardware()
+        {
+            this.softwares = new HashSet<software>();
+        }
+    
         public string systemName { get; set; }
         public string model { get; set; }
         public string manufacturer { get; set; }
         public string type { get; set; }
         public string ip { get; set; }
         public int deviceId { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<software> softwares { get; set; }
     }
 }

@@ -276,13 +276,21 @@ namespace Asset_Tracking
         {
             // select the tab
             // change page
-            if (tabControl1.SelectedIndex == 0)
+            if (UpdateAsset.SelectedIndex == 0)
             {
                 addAssetTab_Click(null, null);
             }
-            else if (tabControl1.SelectedIndex == 1)
+            else if (UpdateAsset.SelectedIndex == 1)
             {
                 displayAssets_Click(null, null);
+            }
+            else if (UpdateAsset.SelectedIndex == 2)
+            {
+                updateAssets_Click(null, null);
+            }
+            else if (UpdateAsset.SelectedIndex == 3)
+            {
+                //deleteAssets_Click(null, null);
             }
         }
         private void enableAddAssetButton()
@@ -323,6 +331,66 @@ namespace Asset_Tracking
             {
                 purchaseDatePicker.Enabled = false;
             }
+        }
+
+
+        private void UpdateAsset_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void deleteButton_click(object sender, EventArgs e)
+        {
+            var yesNo = MessageBox.Show("Are you sure you want to delete Asset?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (yesNo == DialogResult.Yes)
+            {
+                try
+                {
+                    int assetId = int.Parse(idInput.Text.Trim());
+                    var assetToDelete = db.assets.FirstOrDefault(a => a.id == assetId);
+                    if (assetToDelete != null)
+                    {
+                        db.assets.Remove(assetToDelete);
+                        db.SaveChanges();
+                        MessageBox.Show("Asset deleted successfully!");
+                        idInput.Clear();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Asset not found.");
+                    }
+                }
+                catch (FormatException)
+                {
+                    MessageBox.Show("Please enter a valid Asset ID.");
+                }
+                catch (DbUpdateException dbException)
+                {
+                    MessageBox.Show(
+                        GetFullExceptionMessage(dbException),
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+                catch (Exception exception)
+                {
+                    MessageBox.Show(
+                        GetFullExceptionMessage(exception),
+                        "Error Deleting Asset",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void idInput_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void updateAssets_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

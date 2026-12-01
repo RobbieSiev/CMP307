@@ -5,10 +5,12 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="bdc772b29e2d41eeab77279e72cc7e9c" Name="Diagram1">
-        <EntityTypeShape EntityType="dbModel.asset" Width="1.5" PointX="0.75" PointY="2.75" />
-        <EntityTypeShape EntityType="dbModel.employee" Width="1.5" PointX="2.75" PointY="2.75" />
-        <EntityTypeShape EntityType="dbModel.hardware" Width="1.5" PointX="2.75" PointY="0.5" />
+        <EntityTypeShape EntityType="dbModel.asset" Width="1.5" PointX="2" PointY="3.75" />
+        <EntityTypeShape EntityType="dbModel.employee" Width="1.5" PointX="1.625" PointY="0.5" />
+        <EntityTypeShape EntityType="dbModel.hardware" Width="1.5" PointX="3.5" PointY="0.5" />
         <AssociationConnector Association="dbModel.FK_asset_employee" />
+        <EntityTypeShape EntityType="dbModel.software" Width="1.5" PointX="4.375" PointY="3.5" />
+        <AssociationConnector Association="dbModel.FK_software_hardware" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

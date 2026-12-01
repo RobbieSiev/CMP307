@@ -37,6 +37,19 @@
           <Property Name="type" Type="nchar" MaxLength="32" />
           <Property Name="ip" Type="nchar" MaxLength="16" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'mssql2401087.CMP307.software' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="software">
+          <Key>
+            <PropertyRef Name="id" />
+            <PropertyRef Name="name" />
+            <PropertyRef Name="hid" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="varchar" MaxLength="32" Nullable="false" />
+          <Property Name="notes" Type="varchar" MaxLength="255" />
+          <Property Name="hid" Type="int" Nullable="false" />
+        </EntityType>
         <Association Name="FK_asset_employee">
           <End Role="employee" Type="Self.employee" Multiplicity="1" />
           <End Role="asset" Type="Self.asset" Multiplicity="*" />
@@ -49,13 +62,37 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_software_hardware">
+          <End Role="hardware" Type="Self.hardware" Multiplicity="1" />
+          <End Role="software" Type="Self.software" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="hardware">
+              <PropertyRef Name="deviceId" />
+            </Principal>
+            <Dependent Role="software">
+              <PropertyRef Name="hid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="dbModelStoreContainer">
           <EntitySet Name="asset" EntityType="Self.asset" Schema="CMP307" store:Type="Tables" />
           <EntitySet Name="employee" EntityType="Self.employee" Schema="CMP307" store:Type="Tables" />
           <EntitySet Name="hardware" EntityType="Self.hardware" Schema="CMP307" store:Type="Tables" />
+          <EntitySet Name="software" EntityType="Self.software" store:Type="Tables" store:Schema="CMP307">
+            <DefiningQuery>SELECT 
+    [software].[id] AS [id], 
+    [software].[name] AS [name], 
+    [software].[notes] AS [notes], 
+    [software].[hid] AS [hid]
+    FROM [CMP307].[software] AS [software]</DefiningQuery>
+          </EntitySet>
           <AssociationSet Name="FK_asset_employee" Association="Self.FK_asset_employee">
             <End Role="employee" EntitySet="employee" />
             <End Role="asset" EntitySet="asset" />
+          </AssociationSet>
+          <AssociationSet Name="FK_software_hardware" Association="Self.FK_software_hardware">
+            <End Role="hardware" EntitySet="hardware" />
+            <End Role="software" EntitySet="software" />
           </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -69,6 +106,11 @@
           <AssociationSet Name="FK_asset_employee" Association="dbModel.FK_asset_employee">
             <End Role="employee" EntitySet="employees" />
             <End Role="asset" EntitySet="assets" />
+          </AssociationSet>
+          <EntitySet Name="softwares" EntityType="dbModel.software" />
+          <AssociationSet Name="FK_software_hardware" Association="dbModel.FK_software_hardware">
+            <End Role="hardware" EntitySet="hardwares" />
+            <End Role="software" EntitySet="softwares" />
           </AssociationSet>
         </EntityContainer>
         <EntityType Name="asset">
@@ -104,6 +146,7 @@
           <Property Name="type" Type="String" MaxLength="32" FixedLength="true" Unicode="true" />
           <Property Name="ip" Type="String" MaxLength="16" FixedLength="true" Unicode="true" />
           <Property Name="deviceId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="softwares" Relationship="dbModel.FK_software_hardware" FromRole="hardware" ToRole="software" />
         </EntityType>
         <Association Name="FK_asset_employee">
           <End Type="dbModel.employee" Role="employee" Multiplicity="1" />
@@ -114,6 +157,30 @@
             </Principal>
             <Dependent Role="asset">
               <PropertyRef Name="eid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="software">
+          <Key>
+            <PropertyRef Name="id" />
+            <PropertyRef Name="name" />
+            <PropertyRef Name="hid" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
+          <Property Name="notes" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="hid" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="hardware" Relationship="dbModel.FK_software_hardware" FromRole="software" ToRole="hardware" />
+        </EntityType>
+        <Association Name="FK_software_hardware">
+          <End Type="dbModel.hardware" Role="hardware" Multiplicity="1" />
+          <End Type="dbModel.software" Role="software" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="hardware">
+              <PropertyRef Name="deviceId" />
+            </Principal>
+            <Dependent Role="software">
+              <PropertyRef Name="hid" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -155,6 +222,16 @@
                 <ScalarProperty Name="manufacturer" ColumnName="manufacturer" />
                 <ScalarProperty Name="model" ColumnName="model" />
                 <ScalarProperty Name="systemName" ColumnName="systemName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="softwares">
+            <EntityTypeMapping TypeName="dbModel.software">
+              <MappingFragment StoreEntitySet="software">
+                <ScalarProperty Name="hid" ColumnName="hid" />
+                <ScalarProperty Name="notes" ColumnName="notes" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

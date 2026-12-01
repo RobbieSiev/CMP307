@@ -20,6 +20,7 @@ using System.Xml.Serialization;
 #region EDM Relationship Metadata
 
 [assembly: EdmRelationshipAttribute("dbModel", "FK_asset_employee", "employee", System.Data.Metadata.Edm.RelationshipMultiplicity.One, typeof(Asset_Tracking.employee), "asset", System.Data.Metadata.Edm.RelationshipMultiplicity.Many, typeof(Asset_Tracking.asset), true)]
+[assembly: EdmRelationshipAttribute("dbModel", "FK_software_hardware", "hardware", System.Data.Metadata.Edm.RelationshipMultiplicity.One, typeof(Asset_Tracking.hardware), "software", System.Data.Metadata.Edm.RelationshipMultiplicity.Many, typeof(Asset_Tracking.software), true)]
 
 #endregion
 
@@ -118,6 +119,22 @@ namespace Asset_Tracking
             }
         }
         private ObjectSet<hardware> _hardwares;
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        public ObjectSet<software> softwares
+        {
+            get
+            {
+                if ((_softwares == null))
+                {
+                    _softwares = base.CreateObjectSet<software>("softwares");
+                }
+                return _softwares;
+            }
+        }
+        private ObjectSet<software> _softwares;
 
         #endregion
 
@@ -145,6 +162,14 @@ namespace Asset_Tracking
         public void AddTohardwares(hardware hardware)
         {
             base.AddObject("hardwares", hardware);
+        }
+    
+        /// <summary>
+        /// Deprecated Method for adding a new object to the softwares EntitySet. Consider using the .Add method of the associated ObjectSet&lt;T&gt; property instead.
+        /// </summary>
+        public void AddTosoftwares(software software)
+        {
+            base.AddObject("softwares", software);
         }
 
         #endregion
@@ -738,6 +763,212 @@ namespace Asset_Tracking
         private global::System.Int32 _deviceId;
         partial void OndeviceIdChanging(global::System.Int32 value);
         partial void OndeviceIdChanged();
+
+        #endregion
+
+        #region Navigation Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [XmlIgnoreAttribute()]
+        [SoapIgnoreAttribute()]
+        [DataMemberAttribute()]
+        [EdmRelationshipNavigationPropertyAttribute("dbModel", "FK_software_hardware", "software")]
+        public EntityCollection<software> softwares
+        {
+            get
+            {
+                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedCollection<software>("dbModel.FK_software_hardware", "software");
+            }
+            set
+            {
+                if ((value != null))
+                {
+                    ((IEntityWithRelationships)this).RelationshipManager.InitializeRelatedCollection<software>("dbModel.FK_software_hardware", "software", value);
+                }
+            }
+        }
+
+        #endregion
+
+    }
+    
+    /// <summary>
+    /// No Metadata Documentation available.
+    /// </summary>
+    [EdmEntityTypeAttribute(NamespaceName="dbModel", Name="software")]
+    [Serializable()]
+    [DataContractAttribute(IsReference=true)]
+    public partial class software : EntityObject
+    {
+        #region Factory Method
+    
+        /// <summary>
+        /// Create a new software object.
+        /// </summary>
+        /// <param name="id">Initial value of the id property.</param>
+        /// <param name="name">Initial value of the name property.</param>
+        /// <param name="hid">Initial value of the hid property.</param>
+        public static software Createsoftware(global::System.Int32 id, global::System.String name, global::System.Int32 hid)
+        {
+            software software = new software();
+            software.id = id;
+            software.name = name;
+            software.hid = hid;
+            return software;
+        }
+
+        #endregion
+
+        #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=true, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Int32 id
+        {
+            get
+            {
+                return _id;
+            }
+            set
+            {
+                if (_id != value)
+                {
+                    OnidChanging(value);
+                    ReportPropertyChanging("id");
+                    _id = StructuralObject.SetValidValue(value, "id");
+                    ReportPropertyChanged("id");
+                    OnidChanged();
+                }
+            }
+        }
+        private global::System.Int32 _id;
+        partial void OnidChanging(global::System.Int32 value);
+        partial void OnidChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=true, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.String name
+        {
+            get
+            {
+                return _name;
+            }
+            set
+            {
+                if (_name != value)
+                {
+                    OnnameChanging(value);
+                    ReportPropertyChanging("name");
+                    _name = StructuralObject.SetValidValue(value, false, "name");
+                    ReportPropertyChanged("name");
+                    OnnameChanged();
+                }
+            }
+        }
+        private global::System.String _name;
+        partial void OnnameChanging(global::System.String value);
+        partial void OnnameChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String notes
+        {
+            get
+            {
+                return _notes;
+            }
+            set
+            {
+                OnnotesChanging(value);
+                ReportPropertyChanging("notes");
+                _notes = StructuralObject.SetValidValue(value, true, "notes");
+                ReportPropertyChanged("notes");
+                OnnotesChanged();
+            }
+        }
+        private global::System.String _notes;
+        partial void OnnotesChanging(global::System.String value);
+        partial void OnnotesChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=true, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Int32 hid
+        {
+            get
+            {
+                return _hid;
+            }
+            set
+            {
+                if (_hid != value)
+                {
+                    OnhidChanging(value);
+                    ReportPropertyChanging("hid");
+                    _hid = StructuralObject.SetValidValue(value, "hid");
+                    ReportPropertyChanged("hid");
+                    OnhidChanged();
+                }
+            }
+        }
+        private global::System.Int32 _hid;
+        partial void OnhidChanging(global::System.Int32 value);
+        partial void OnhidChanged();
+
+        #endregion
+
+        #region Navigation Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [XmlIgnoreAttribute()]
+        [SoapIgnoreAttribute()]
+        [DataMemberAttribute()]
+        [EdmRelationshipNavigationPropertyAttribute("dbModel", "FK_software_hardware", "hardware")]
+        public hardware hardware
+        {
+            get
+            {
+                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<hardware>("dbModel.FK_software_hardware", "hardware").Value;
+            }
+            set
+            {
+                ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<hardware>("dbModel.FK_software_hardware", "hardware").Value = value;
+            }
+        }
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [BrowsableAttribute(false)]
+        [DataMemberAttribute()]
+        public EntityReference<hardware> hardwareReference
+        {
+            get
+            {
+                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<hardware>("dbModel.FK_software_hardware", "hardware");
+            }
+            set
+            {
+                if ((value != null))
+                {
+                    ((IEntityWithRelationships)this).RelationshipManager.InitializeRelatedReference<hardware>("dbModel.FK_software_hardware", "hardware", value);
+                }
+            }
+        }
 
         #endregion
 
