@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Windows.Forms;
+using BCrypt.Net;
 
 namespace Asset_Tracking
 {
@@ -21,17 +22,22 @@ namespace Asset_Tracking
                 return;
             }
             // Check if the user exists in the database
-            var passwordHashed = (PasswordInput.Text);
-            var userLoggedIn = db.employees.FirstOrDefault(u => u.email == emailInput.Text && u.passwordHash == passwordHashed);
-            if (userLoggedIn != null)
-            {
-                // login successful, open MainPage
-                var mainPage = new MainPage(db, userLoggedIn);
-                mainPage.Show();
-                this.Hide();
+            var password = PasswordInput.Text.Trim();
+            var userLoggedIn = db.employees.FirstOrDefault(u => u.email == emailInput.Text.Trim());
+           
+            if (userLoggedIn != null &&
+                BCrypt.Net.BCrypt.Verify(password, userLoggedIn.passwordHash.Trim())
+            )
+                {
+                    // login successful, open MainPage
+                    var mainPage = new MainPage(db, userLoggedIn);
+                    mainPage.Show();
+                    this.Hide();
+                
             }
             else
             {
+                PasswordInput.Clear();
                 // login failed, show error message
                 MessageBox.Show("Invalid username or password.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
