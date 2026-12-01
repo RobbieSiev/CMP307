@@ -1,5 +1,24 @@
 # Git commit history
 
+commit 09361dbcbb3a1b8a12084dc7ef3c27e665db8543
+Merge: ec852c7 66afe20
+Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
+Date:   1796124344 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit ec852c7cafe7c3b42353583aaa9bf96908f712be
+Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
+Date:   1796124339 +0000
+
+    Users can now delete assets
+
+commit 66afe20e142f7e336d9402780039d52df25d6091
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796122761 +0000
+
+    Update commit history [skip ci]
+
 commit a88e003203c33d8af251c98f6a5cd5ea357b6310
 Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
 Date:   1796122714 +0000
