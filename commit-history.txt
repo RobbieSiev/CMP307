@@ -1,5 +1,20 @@
 # Git commit history
 
+commit 9be52e18436309ffa4d12e7d84b127e6796ae2f7
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796205397 +0000
+
+    - Added employee page
+      - Delete Employee and DisplayEmployee working using basically the same code from Asset page
+    - Fixed Update asset form disabling itself if you click on it
+    - Fixed Update asset form's checkbox disabling itself rather than the datetime picker next to it
+
+commit fa6ba141104de21270db1a7ff30ebf79edc8fa14
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796133248 +0000
+
+    Update commit history [skip ci]
+
 commit 86e41eeb53781bf6478377577125e66c46426f57
 Merge: a53bb6a f088131
 Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
