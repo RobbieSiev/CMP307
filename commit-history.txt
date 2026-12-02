@@ -1,5 +1,24 @@
 # Git commit history
 
+commit c11de7199a73959990509914666ea2611b70a02e
+Merge: 75c3801 5a86f91
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796208037 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit 75c3801b959c8d2d6f66dd100ba235bccb7ed077
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796208035 +0000
+
+    add employee form might work -  not tested yet
+
+commit 5a86f9153a147f4098bb91074096baab40ab6d37
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796206294 +0000
+
+    Update commit history [skip ci]
+
 commit 9be52e18436309ffa4d12e7d84b127e6796ae2f7
 Author: Robbie Sievwright <2401087@abertay.ac.uk>
 Date:   1796205397 +0000
