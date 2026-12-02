@@ -302,6 +302,15 @@ namespace Asset_Tracking
                 && (!dateCheckbox.Checked || (purchaseDatePicker.Value != DateTime.MinValue
                 && purchaseDatePicker.Value <= DateTime.Now));
         }
+        private void enableUpdateAssetButton()
+        {
+            // checks to see if user has entered all required fields
+            // if dateCheckbox ticked, check date is valid aswell
+            updateAssetButton.Enabled = !string.IsNullOrWhiteSpace(UpdateAssetName.Text)
+                && UpdateAssetListBox.SelectedIndex >= 0 && UpdateAssetListBox.SelectedItem != null
+                && (!updateDateTimeCheckBox.Checked || (updateAssetDateTimePicker.Value != DateTime.MinValue
+                && updateAssetDateTimePicker.Value <= DateTime.Now));
+        }
         private void purchaseDatePicker_ValueChanged(object sender, EventArgs e)
         {
             // see above
@@ -337,11 +346,11 @@ namespace Asset_Tracking
             // enable/disable date picker on add asset page if checkbox ticked
             if (updateDateTimeCheckBox.Checked)
             {
-                updateDateTimeCheckBox.Enabled = true;
+                updateAssetDateTimePicker.Enabled = true;
             }
             else
             {
-                updateDateTimeCheckBox.Enabled = false;
+                updateAssetDateTimePicker.Enabled = false;
             }
         }
 
@@ -444,6 +453,10 @@ namespace Asset_Tracking
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                 }
+                finally
+                {
+                    enableUpdateAssetButton();
+                }
             }
             else
             {
@@ -463,7 +476,7 @@ namespace Asset_Tracking
                 updateDateTimeCheckBox.Enabled = true;
                 updateAssetNotesInput.Enabled = true;
                 UpdateAssetName.Enabled = true;
-
+                UpdateAssetListBox.Enabled = true;
 
                 //Console.Write("Asset found: " + asset.name);
                 // populate fields with asset data
@@ -509,15 +522,25 @@ namespace Asset_Tracking
                 updateAssetNotesInput.Clear();
                 UpdateAssetListBox.Items.Clear();
                 UpdateAssetListBox.SelectedIndex = -1;
-                updateDateTimeCheckBox.Checked = false;
                 updateAssetDateTimePicker.Value = DateTime.Now;
             }
 
         }
 
-        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        private void updateAssetListBoxChanged(object sender, EventArgs e)
         {
+            enableUpdateAssetButton ();
+        }
 
+        private void updateAssetNameInputChanged(object sender, EventArgs e)
+        {
+            enableUpdateAssetButton();
+
+        }
+
+        private void updatePurchaseDatePickerChanged(object sender, EventArgs e)
+        {
+            enableUpdateAssetButton();
         }
     }
 }
