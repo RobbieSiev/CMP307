@@ -1,5 +1,26 @@
 # Git commit history
 
+commit a5e81ecbaf9d630009edaf3fd41baf1d29ec1b80
+Merge: 9179cb1 7e8426e
+Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
+Date:   1796301018 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit 9179cb10d150e1f39b4e53c8cc27e125dfb5f445
+Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
+Date:   1796301012 +0000
+
+    added a table to show the nist stuff.
+    Message box appears with number of vulnerabilities for users input.
+    Added column to displayEmployees for dept.
+
+commit 7e8426e962f71c9164cd3e9e7b66916929568c4c
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796289641 +0000
+
+    Update commit history [skip ci]
+
 commit 96a366049253800c180f214bb80c2c19ab04101f
 Merge: 0b722d6 76e018c
 Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
