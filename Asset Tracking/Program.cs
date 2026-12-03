@@ -1,6 +1,10 @@
 ﻿using System;
+using System.Drawing.Text;
 using System.Linq;
+using System.Net.Http;
+using System.Threading.Tasks;
 using System.Windows.Forms;
+
 
 namespace Asset_Tracking
 {
@@ -13,7 +17,6 @@ namespace Asset_Tracking
             Application.SetCompatibleTextRenderingDefault(false);
 
             dbEntities db = null;
-
             try
             {
                 // check if db is accessable
@@ -29,7 +32,7 @@ namespace Asset_Tracking
             catch (Exception exception)
             {
                 // database is definitely inaccessible, show error message and exit
-                MessageBox.Show( "Did you auth with firewall?","Firewall?", MessageBoxButtons.OK,
+                MessageBox.Show("Did you auth with firewall?", "Firewall?", MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 MessageBox.Show(
                     GetFullExceptionMessage(exception),

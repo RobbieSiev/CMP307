@@ -139,6 +139,13 @@ namespace Asset_Tracking
             });
             employeeTable.Controls.Add(new Label
             {
+                Text = "Dept",
+                AutoSize = true,
+                Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold),
+                Margin = new Padding(5)
+            });
+            employeeTable.Controls.Add(new Label
+            {
                 Text = "Assets",
                 AutoSize = true,
                 Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold),
@@ -169,6 +176,13 @@ namespace Asset_Tracking
                     {
                         // join fname and sname
                         Text = employee.email.Trim(),
+                        AutoSize = true,
+                        Margin = new Padding(5)
+                    });
+                    employeeTable.Controls.Add(new Label
+                    {
+                        // join fname and sname
+                        Text = employee.dept.Trim(),
                         AutoSize = true,
                         Margin = new Padding(5)
                     });

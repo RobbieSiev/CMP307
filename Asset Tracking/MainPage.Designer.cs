@@ -32,12 +32,13 @@
             this.employeeButton = new System.Windows.Forms.Button();
             this.title = new System.Windows.Forms.Label();
             this.editSoftwareButton = new System.Windows.Forms.Button();
+            this.cveButon = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // AssetsButton
             // 
             this.AssetsButton.Location = new System.Drawing.Point(144, 204);
-            this.AssetsButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.AssetsButton.Margin = new System.Windows.Forms.Padding(4);
             this.AssetsButton.Name = "AssetsButton";
             this.AssetsButton.Size = new System.Drawing.Size(220, 69);
             this.AssetsButton.TabIndex = 0;
@@ -48,7 +49,7 @@
             // employeeButton
             // 
             this.employeeButton.Location = new System.Drawing.Point(428, 204);
-            this.employeeButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.employeeButton.Margin = new System.Windows.Forms.Padding(4);
             this.employeeButton.Name = "employeeButton";
             this.employeeButton.Size = new System.Drawing.Size(220, 69);
             this.employeeButton.TabIndex = 1;
@@ -76,18 +77,28 @@
             this.editSoftwareButton.TabIndex = 3;
             this.editSoftwareButton.Text = "Edit Software";
             this.editSoftwareButton.UseVisualStyleBackColor = true;
-            //this.editSoftwareButton.Click += new System.EventHandler(this.editSoftwareButton_Click);
+            // 
+            // cveButon
+            // 
+            this.cveButon.Location = new System.Drawing.Point(428, 309);
+            this.cveButon.Name = "cveButon";
+            this.cveButon.Size = new System.Drawing.Size(220, 69);
+            this.cveButon.TabIndex = 4;
+            this.cveButon.Text = "CVEs";
+            this.cveButon.UseVisualStyleBackColor = true;
+            this.cveButon.Click += new System.EventHandler(this.cveButon_Click);
             // 
             // MainPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.cveButon);
             this.Controls.Add(this.editSoftwareButton);
             this.Controls.Add(this.title);
             this.Controls.Add(this.employeeButton);
             this.Controls.Add(this.AssetsButton);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "MainPage";
             this.Text = "Asset Tracking App";
             this.ResumeLayout(false);
@@ -101,6 +112,7 @@
         private System.Windows.Forms.Button employeeButton;
         private System.Windows.Forms.Label title;
         private System.Windows.Forms.Button editSoftwareButton;
+        private System.Windows.Forms.Button cveButon;
     }
 }
 

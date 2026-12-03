@@ -206,5 +206,13 @@ namespace Asset_Tracking
             Console.WriteLine(error);
             return error;
         }
+
+        private void cveButon_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            var nistPage = new NISTPage();
+            nistPage.FormClosed += ChildForm_FormClosed;
+            nistPage.Show();
+        }
     }
 }
