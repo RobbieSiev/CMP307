@@ -11,9 +11,13 @@
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="name" Type="varchar" MaxLength="32" Nullable="false" />
+          <Property Name="model" Type="varchar" MaxLength="64" />
+          <Property Name="type" Type="varchar" MaxLength="32" />
+          <Property Name="manufacturer" Type="varchar" MaxLength="64" />
+          <Property Name="IP" Type="varchar" MaxLength="16" />
+          <Property Name="eid" Type="int" Nullable="false" />
           <Property Name="purchaseDate" Type="date" />
           <Property Name="notes" Type="varchar" MaxLength="255" />
-          <Property Name="eid" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="employee">
           <Key>
@@ -24,26 +28,11 @@
           <Property Name="lname" Type="varchar" MaxLength="32" Nullable="false" />
           <Property Name="email" Type="varchar" MaxLength="64" Nullable="false" />
           <Property Name="dept" Type="varchar" MaxLength="16" Nullable="false" />
-          <Property Name="passwordHash" Type="nchar" MaxLength="255" Nullable="false" />
+          <Property Name="passwordHash" Type="varchar" MaxLength="255" Nullable="false" />
         </EntityType>
-        <EntityType Name="hardware">
-          <Key>
-            <PropertyRef Name="deviceId" />
-          </Key>
-          <Property Name="deviceId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="systemName" Type="nchar" MaxLength="64" Nullable="false" />
-          <Property Name="model" Type="nchar" MaxLength="64" />
-          <Property Name="manufacturer" Type="nchar" MaxLength="64" />
-          <Property Name="type" Type="nchar" MaxLength="32" />
-          <Property Name="ip" Type="nchar" MaxLength="16" />
-        </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'mssql2401087.CMP307.software' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="software">
           <Key>
             <PropertyRef Name="id" />
-            <PropertyRef Name="name" />
-            <PropertyRef Name="hid" />
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="name" Type="varchar" MaxLength="32" Nullable="false" />
@@ -63,11 +52,11 @@ warning 6002: The table/view 'mssql2401087.CMP307.software' does not have a prim
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_software_hardware">
-          <End Role="hardware" Type="Self.hardware" Multiplicity="1" />
+          <End Role="asset" Type="Self.asset" Multiplicity="1" />
           <End Role="software" Type="Self.software" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="hardware">
-              <PropertyRef Name="deviceId" />
+            <Principal Role="asset">
+              <PropertyRef Name="id" />
             </Principal>
             <Dependent Role="software">
               <PropertyRef Name="hid" />
@@ -77,21 +66,13 @@ warning 6002: The table/view 'mssql2401087.CMP307.software' does not have a prim
         <EntityContainer Name="dbModelStoreContainer">
           <EntitySet Name="asset" EntityType="Self.asset" Schema="CMP307" store:Type="Tables" />
           <EntitySet Name="employee" EntityType="Self.employee" Schema="CMP307" store:Type="Tables" />
-          <EntitySet Name="hardware" EntityType="Self.hardware" Schema="CMP307" store:Type="Tables" />
-          <EntitySet Name="software" EntityType="Self.software" store:Type="Tables" store:Schema="CMP307">
-            <DefiningQuery>SELECT 
-    [software].[id] AS [id], 
-    [software].[name] AS [name], 
-    [software].[notes] AS [notes], 
-    [software].[hid] AS [hid]
-    FROM [CMP307].[software] AS [software]</DefiningQuery>
-          </EntitySet>
+          <EntitySet Name="software" EntityType="Self.software" Schema="CMP307" store:Type="Tables" />
           <AssociationSet Name="FK_asset_employee" Association="Self.FK_asset_employee">
             <End Role="employee" EntitySet="employee" />
             <End Role="asset" EntitySet="asset" />
           </AssociationSet>
           <AssociationSet Name="FK_software_hardware" Association="Self.FK_software_hardware">
-            <End Role="hardware" EntitySet="hardware" />
+            <End Role="asset" EntitySet="asset" />
             <End Role="software" EntitySet="software" />
           </AssociationSet>
         </EntityContainer>
@@ -102,14 +83,13 @@ warning 6002: The table/view 'mssql2401087.CMP307.software' does not have a prim
         <EntityContainer Name="dbEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="assets" EntityType="dbModel.asset" />
           <EntitySet Name="employees" EntityType="dbModel.employee" />
-          <EntitySet Name="hardwares" EntityType="dbModel.hardware" />
+          <EntitySet Name="softwares" EntityType="dbModel.software" />
           <AssociationSet Name="FK_asset_employee" Association="dbModel.FK_asset_employee">
             <End Role="employee" EntitySet="employees" />
             <End Role="asset" EntitySet="assets" />
           </AssociationSet>
-          <EntitySet Name="softwares" EntityType="dbModel.software" />
           <AssociationSet Name="FK_software_hardware" Association="dbModel.FK_software_hardware">
-            <End Role="hardware" EntitySet="hardwares" />
+            <End Role="asset" EntitySet="assets" />
             <End Role="software" EntitySet="softwares" />
           </AssociationSet>
         </EntityContainer>
@@ -117,36 +97,39 @@ warning 6002: The table/view 'mssql2401087.CMP307.software' does not have a prim
           <Key>
             <PropertyRef Name="id" />
           </Key>
-          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="name" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
+          <Property Name="model" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
+          <Property Name="type" Type="String" MaxLength="32" FixedLength="false" Unicode="false" />
+          <Property Name="IP" Type="String" MaxLength="16" FixedLength="false" Unicode="false" />
+          <Property Name="eid" Type="Int32" Nullable="false" />
           <Property Name="purchaseDate" Type="DateTime" Precision="0" />
           <Property Name="notes" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="eid" Type="Int32" Nullable="false" />
           <NavigationProperty Name="employee" Relationship="dbModel.FK_asset_employee" FromRole="asset" ToRole="employee" />
+          <NavigationProperty Name="softwares" Relationship="dbModel.FK_software_hardware" FromRole="asset" ToRole="software" />
+          <Property Name="manufacturer" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="employee">
           <Key>
             <PropertyRef Name="eid" />
           </Key>
+          <Property Name="eid" Type="Int32" Nullable="false" />
           <Property Name="fname" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
           <Property Name="lname" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
           <Property Name="email" Type="String" Nullable="false" MaxLength="64" FixedLength="false" Unicode="false" />
-          <Property Name="eid" Type="Int32" Nullable="false" />
           <Property Name="dept" Type="String" Nullable="false" MaxLength="16" FixedLength="false" Unicode="false" />
+          <Property Name="passwordHash" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="assets" Relationship="dbModel.FK_asset_employee" FromRole="employee" ToRole="asset" />
-          <Property Name="passwordHash" Type="String" Nullable="false" MaxLength="255" FixedLength="true" Unicode="true" />
         </EntityType>
-        <EntityType Name="hardware">
+        <EntityType Name="software">
           <Key>
-            <PropertyRef Name="deviceId" />
+            <PropertyRef Name="id" />
           </Key>
-          <Property Name="systemName" Type="String" Nullable="false" MaxLength="64" FixedLength="true" Unicode="true" />
-          <Property Name="model" Type="String" MaxLength="64" FixedLength="true" Unicode="true" />
-          <Property Name="manufacturer" Type="String" MaxLength="64" FixedLength="true" Unicode="true" />
-          <Property Name="type" Type="String" MaxLength="32" FixedLength="true" Unicode="true" />
-          <Property Name="ip" Type="String" MaxLength="16" FixedLength="true" Unicode="true" />
-          <Property Name="deviceId" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="softwares" Relationship="dbModel.FK_software_hardware" FromRole="hardware" ToRole="software" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
+          <Property Name="notes" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="hid" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="asset" Relationship="dbModel.FK_software_hardware" FromRole="software" ToRole="asset" />
         </EntityType>
         <Association Name="FK_asset_employee">
           <End Type="dbModel.employee" Role="employee" Multiplicity="1" />
@@ -160,42 +143,34 @@ warning 6002: The table/view 'mssql2401087.CMP307.software' does not have a prim
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="software">
-          <Key>
-            <PropertyRef Name="id" />
-            <PropertyRef Name="name" />
-            <PropertyRef Name="hid" />
-          </Key>
-          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="name" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
-          <Property Name="notes" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="hid" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="hardware" Relationship="dbModel.FK_software_hardware" FromRole="software" ToRole="hardware" />
-        </EntityType>
         <Association Name="FK_software_hardware">
-          <End Type="dbModel.hardware" Role="hardware" Multiplicity="1" />
+          <End Type="dbModel.asset" Role="asset" Multiplicity="1" />
           <End Type="dbModel.software" Role="software" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="hardware">
-              <PropertyRef Name="deviceId" />
+            <Principal Role="asset">
+              <PropertyRef Name="id" />
             </Principal>
             <Dependent Role="software">
               <PropertyRef Name="hid" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-      </Schema>
+        </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="dbModelStoreContainer" CdmEntityContainer="dbEntities">
-        <EntitySetMapping Name="assets">
+          <EntitySetMapping Name="assets">
             <EntityTypeMapping TypeName="dbModel.asset">
               <MappingFragment StoreEntitySet="asset">
-                <ScalarProperty Name="eid" ColumnName="eid" />
+                <ScalarProperty Name="manufacturer" ColumnName="manufacturer" />
                 <ScalarProperty Name="notes" ColumnName="notes" />
                 <ScalarProperty Name="purchaseDate" ColumnName="purchaseDate" />
+                <ScalarProperty Name="eid" ColumnName="eid" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="model" ColumnName="model" />
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
@@ -206,22 +181,10 @@ warning 6002: The table/view 'mssql2401087.CMP307.software' does not have a prim
               <MappingFragment StoreEntitySet="employee">
                 <ScalarProperty Name="passwordHash" ColumnName="passwordHash" />
                 <ScalarProperty Name="dept" ColumnName="dept" />
-                <ScalarProperty Name="eid" ColumnName="eid" />
                 <ScalarProperty Name="email" ColumnName="email" />
                 <ScalarProperty Name="lname" ColumnName="lname" />
                 <ScalarProperty Name="fname" ColumnName="fname" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="hardwares">
-            <EntityTypeMapping TypeName="dbModel.hardware">
-              <MappingFragment StoreEntitySet="hardware">
-                <ScalarProperty Name="deviceId" ColumnName="deviceId" />
-                <ScalarProperty Name="ip" ColumnName="ip" />
-                <ScalarProperty Name="type" ColumnName="type" />
-                <ScalarProperty Name="manufacturer" ColumnName="manufacturer" />
-                <ScalarProperty Name="model" ColumnName="model" />
-                <ScalarProperty Name="systemName" ColumnName="systemName" />
+                <ScalarProperty Name="eid" ColumnName="eid" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

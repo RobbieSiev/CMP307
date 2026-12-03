@@ -30,11 +30,19 @@
         {
             this.UpdateEmployee = new System.Windows.Forms.TabControl();
             this.AddEmployee = new System.Windows.Forms.TabPage();
+            this.departmentComboBox = new System.Windows.Forms.ComboBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.employeeSurnameInput = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.employeePassword = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.employeeEmailInput = new System.Windows.Forms.TextBox();
             this.nameOfItemLabel = new System.Windows.Forms.Label();
             this.employeeFNameInput = new System.Windows.Forms.TextBox();
             this.addemployeeButton = new System.Windows.Forms.Button();
             this.displayEmployee = new System.Windows.Forms.TabPage();
-            this.employeeTable = new System.Windows.Forms.TableLayoutPanel();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.updateEmployeeTab = new System.Windows.Forms.TabPage();
             this.label6 = new System.Windows.Forms.Label();
             this.employeeIDInput = new System.Windows.Forms.NumericUpDown();
@@ -45,15 +53,17 @@
             this.employeeIDLabel = new System.Windows.Forms.Label();
             this.deleteButton = new System.Windows.Forms.Button();
             this.idInput = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.employeeEmailInput = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.employeePassword = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.employeeSurnameInput = new System.Windows.Forms.TextBox();
+            this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Firstname = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Surname = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Email = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Department = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.password = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.deleteEmployeeComboBox = new System.Windows.Forms.ComboBox();
             this.UpdateEmployee.SuspendLayout();
             this.AddEmployee.SuspendLayout();
             this.displayEmployee.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.updateEmployeeTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.employeeIDInput)).BeginInit();
             this.deleteEmployee.SuspendLayout();
@@ -75,6 +85,8 @@
             // 
             // AddEmployee
             // 
+            this.AddEmployee.Controls.Add(this.departmentComboBox);
+            this.AddEmployee.Controls.Add(this.label4);
             this.AddEmployee.Controls.Add(this.label3);
             this.AddEmployee.Controls.Add(this.employeeSurnameInput);
             this.AddEmployee.Controls.Add(this.label2);
@@ -93,6 +105,78 @@
             this.AddEmployee.Text = "Add Employee";
             this.AddEmployee.UseVisualStyleBackColor = true;
             this.AddEmployee.Click += new System.EventHandler(this.addEmployee_Click);
+            // 
+            // departmentComboBox
+            // 
+            this.departmentComboBox.FormattingEnabled = true;
+            this.departmentComboBox.Location = new System.Drawing.Point(215, 221);
+            this.departmentComboBox.Name = "departmentComboBox";
+            this.departmentComboBox.Size = new System.Drawing.Size(121, 21);
+            this.departmentComboBox.TabIndex = 10;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(224, 205);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(62, 13);
+            this.label4.TabIndex = 9;
+            this.label4.Text = "Department";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(212, 91);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(98, 13);
+            this.label3.TabIndex = 8;
+            this.label3.Text = "Employee Surname";
+            // 
+            // employeeSurnameInput
+            // 
+            this.employeeSurnameInput.Location = new System.Drawing.Point(215, 115);
+            this.employeeSurnameInput.Margin = new System.Windows.Forms.Padding(2);
+            this.employeeSurnameInput.Name = "employeeSurnameInput";
+            this.employeeSurnameInput.Size = new System.Drawing.Size(128, 20);
+            this.employeeSurnameInput.TabIndex = 7;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(212, 257);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(101, 13);
+            this.label2.TabIndex = 6;
+            this.label2.Text = "Employee password";
+            // 
+            // employeePassword
+            // 
+            this.employeePassword.Location = new System.Drawing.Point(215, 272);
+            this.employeePassword.Margin = new System.Windows.Forms.Padding(2);
+            this.employeePassword.Name = "employeePassword";
+            this.employeePassword.Size = new System.Drawing.Size(128, 20);
+            this.employeePassword.TabIndex = 5;
+            this.employeePassword.UseSystemPasswordChar = true;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(212, 155);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(81, 13);
+            this.label1.TabIndex = 4;
+            this.label1.Text = "Employee Email";
+            // 
+            // employeeEmailInput
+            // 
+            this.employeeEmailInput.Location = new System.Drawing.Point(215, 179);
+            this.employeeEmailInput.Margin = new System.Windows.Forms.Padding(2);
+            this.employeeEmailInput.Name = "employeeEmailInput";
+            this.employeeEmailInput.Size = new System.Drawing.Size(128, 20);
+            this.employeeEmailInput.TabIndex = 3;
             // 
             // nameOfItemLabel
             // 
@@ -126,7 +210,7 @@
             // 
             // displayEmployee
             // 
-            this.displayEmployee.Controls.Add(this.employeeTable);
+            this.displayEmployee.Controls.Add(this.dataGridView1);
             this.displayEmployee.Location = new System.Drawing.Point(4, 22);
             this.displayEmployee.Margin = new System.Windows.Forms.Padding(2);
             this.displayEmployee.Name = "displayEmployee";
@@ -137,21 +221,23 @@
             this.displayEmployee.UseVisualStyleBackColor = true;
             this.displayEmployee.Click += new System.EventHandler(this.displayEmployee_Click);
             // 
-            // employeeTable
+            // dataGridView1
             // 
-            this.employeeTable.AutoScroll = true;
-            this.employeeTable.ColumnCount = 4;
-            this.employeeTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.employeeTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.employeeTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.employeeTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.employeeTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.employeeTable.Location = new System.Drawing.Point(2, 21);
-            this.employeeTable.Name = "employeeTable";
-            this.employeeTable.RowCount = 1;
-            this.employeeTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.employeeTable.Size = new System.Drawing.Size(549, 357);
-            this.employeeTable.TabIndex = 1;
+            this.dataGridView1.AllowUserToAddRows = false;
+            this.dataGridView1.AllowUserToDeleteRows = false;
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.ID,
+            this.Firstname,
+            this.Surname,
+            this.Email,
+            this.Department,
+            this.password});
+            this.dataGridView1.Location = new System.Drawing.Point(3, 0);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.Size = new System.Drawing.Size(551, 360);
+            this.dataGridView1.TabIndex = 0;
+            this.dataGridView1.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellValueChanged);
             // 
             // updateEmployeeTab
             // 
@@ -218,6 +304,7 @@
             // 
             // deleteEmployee
             // 
+            this.deleteEmployee.Controls.Add(this.deleteEmployeeComboBox);
             this.deleteEmployee.Controls.Add(this.employeeIDLabel);
             this.deleteEmployee.Controls.Add(this.deleteButton);
             this.deleteEmployee.Controls.Add(this.idInput);
@@ -252,67 +339,61 @@
             // 
             // idInput
             // 
-            this.idInput.Location = new System.Drawing.Point(178, 168);
+            this.idInput.Location = new System.Drawing.Point(466, 145);
             this.idInput.Margin = new System.Windows.Forms.Padding(2);
             this.idInput.Name = "idInput";
             this.idInput.Size = new System.Drawing.Size(52, 20);
             this.idInput.TabIndex = 0;
             this.idInput.Text = "ID";
+            this.idInput.Visible = false;
             // 
-            // label1
+            // ID
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(212, 155);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(81, 13);
-            this.label1.TabIndex = 4;
-            this.label1.Text = "Employee Email";
+            this.ID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.ID.HeaderText = "ID";
+            this.ID.Name = "ID";
+            this.ID.Width = 43;
             // 
-            // employeeEmailInput
+            // Firstname
             // 
-            this.employeeEmailInput.Location = new System.Drawing.Point(215, 179);
-            this.employeeEmailInput.Margin = new System.Windows.Forms.Padding(2);
-            this.employeeEmailInput.Name = "employeeEmailInput";
-            this.employeeEmailInput.Size = new System.Drawing.Size(128, 20);
-            this.employeeEmailInput.TabIndex = 3;
+            this.Firstname.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.Firstname.HeaderText = "First name";
+            this.Firstname.Name = "Firstname";
+            this.Firstname.Width = 80;
             // 
-            // label2
+            // Surname
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(212, 216);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(101, 13);
-            this.label2.TabIndex = 6;
-            this.label2.Text = "Employee password";
+            this.Surname.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.Surname.HeaderText = "Surname";
+            this.Surname.Name = "Surname";
+            this.Surname.Width = 74;
             // 
-            // employeePassword
+            // Email
             // 
-            this.employeePassword.Location = new System.Drawing.Point(215, 240);
-            this.employeePassword.Margin = new System.Windows.Forms.Padding(2);
-            this.employeePassword.Name = "employeePassword";
-            this.employeePassword.Size = new System.Drawing.Size(128, 20);
-            this.employeePassword.TabIndex = 5;
-            this.employeePassword.UseSystemPasswordChar = true;
+            this.Email.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.Email.HeaderText = "Email";
+            this.Email.Name = "Email";
+            this.Email.Width = 57;
             // 
-            // label3
+            // Department
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(212, 91);
-            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(98, 13);
-            this.label3.TabIndex = 8;
-            this.label3.Text = "Employee Surname";
+            this.Department.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.Department.HeaderText = "Dept";
+            this.Department.Name = "Department";
+            this.Department.Width = 36;
             // 
-            // employeeSurnameInput
+            // password
             // 
-            this.employeeSurnameInput.Location = new System.Drawing.Point(215, 115);
-            this.employeeSurnameInput.Margin = new System.Windows.Forms.Padding(2);
-            this.employeeSurnameInput.Name = "employeeSurnameInput";
-            this.employeeSurnameInput.Size = new System.Drawing.Size(128, 20);
-            this.employeeSurnameInput.TabIndex = 7;
+            this.password.HeaderText = "Password";
+            this.password.Name = "password";
+            // 
+            // deleteEmployeeComboBox
+            // 
+            this.deleteEmployeeComboBox.FormattingEnabled = true;
+            this.deleteEmployeeComboBox.Location = new System.Drawing.Point(158, 166);
+            this.deleteEmployeeComboBox.Name = "deleteEmployeeComboBox";
+            this.deleteEmployeeComboBox.Size = new System.Drawing.Size(121, 21);
+            this.deleteEmployeeComboBox.TabIndex = 3;
             // 
             // EmployeePage
             // 
@@ -323,6 +404,7 @@
             this.AddEmployee.ResumeLayout(false);
             this.AddEmployee.PerformLayout();
             this.displayEmployee.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.updateEmployeeTab.ResumeLayout(false);
             this.updateEmployeeTab.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.employeeIDInput)).EndInit();
@@ -337,7 +419,6 @@
         private System.Windows.Forms.TextBox employeeFNameInput;
         private System.Windows.Forms.Button addemployeeButton;
         private System.Windows.Forms.TabPage displayAssets;
-        private System.Windows.Forms.TableLayoutPanel employeeTable;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.NumericUpDown employeeIDInput;
@@ -359,5 +440,15 @@
         private System.Windows.Forms.TextBox employeePassword;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox employeeEmailInput;
+        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.ComboBox departmentComboBox;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Firstname;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Surname;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Email;
+        private System.Windows.Forms.DataGridViewComboBoxColumn Department;
+        private System.Windows.Forms.DataGridViewTextBoxColumn password;
+        private System.Windows.Forms.ComboBox deleteEmployeeComboBox;
     }
 }

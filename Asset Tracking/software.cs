@@ -19,6 +19,6 @@ namespace Asset_Tracking
         public string notes { get; set; }
         public int hid { get; set; }
     
-        public virtual hardware hardware { get; set; }
+        public virtual asset asset { get; set; }
     }
 }

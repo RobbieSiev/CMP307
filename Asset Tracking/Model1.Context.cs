@@ -27,6 +27,6 @@ namespace Asset_Tracking
     
         public virtual DbSet<asset> assets { get; set; }
         public virtual DbSet<employee> employees { get; set; }
-        public virtual DbSet<hardware> hardwares { get; set; }
+        //public virtual DbSet<hardware> hardwares { get; set; }
     }
 }

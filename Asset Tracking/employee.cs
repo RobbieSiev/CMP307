@@ -20,10 +20,10 @@ namespace Asset_Tracking
             this.assets = new HashSet<asset>();
         }
     
+        public int eid { get; set; }
         public string fname { get; set; }
         public string lname { get; set; }
         public string email { get; set; }
-        public int eid { get; set; }
         public string dept { get; set; }
         public string passwordHash { get; set; }
     

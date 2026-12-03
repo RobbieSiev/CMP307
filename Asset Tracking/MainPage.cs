@@ -25,137 +25,23 @@ namespace Asset_Tracking
             FormClosed += MainPage_FormClosed;
 
 
-            // get Ip and system info and save to db
-            var ip = GetLocalIPAddress();
-            Console.WriteLine($"IP Address: {ip}");
-            Console.WriteLine($"Model: {GetSystemModel()}");
-            Console.WriteLine($"Manufacturer: {GetSystemManufacturer()}");
-            Console.WriteLine($"Type: {GetSystemType()}");
 
-            try
-            {
-                // add info to hardware table of db
-                var hardware = new hardware
-                {
-                    ip = ip,
-                    systemName = Environment.MachineName,
-                    model = GetSystemModel(),
-                    manufacturer = GetSystemManufacturer(),
-                    type = GetSystemType()
 
-                };
-                db.hardwares.Add(hardware);
-                db.SaveChanges();
-            }
-            catch (DbUpdateException dbException)
+            // access control on buttons based on user role
+            if (userLoggedIn.dept == "IT")
             {
-                // something wrong with db
-                MessageBox.Show(
-                    GetFullExceptionMessage(dbException),
-                    "Database Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                // Admin can access all buttons
+                AssetsButton.Enabled = true;
+                employeeButton.Enabled = true;
+                cveButon.Enabled = true;
             }
-            catch (DbEntityValidationException validationException)
+            else
             {
-                // If database rejects values (usually because of data constraint mismatch) 
-                // show error message given by db
-
-                // e.g if the database has maxlength of 32 and e.f. has 16
-                // you'll get this error and need to regenerate e.f. model
-
-                var errorMessages = validationException.EntityValidationErrors.First().ValidationErrors.Select(x => x.ErrorMessage);
-
-                MessageBox.Show(
-                    string.Join(Environment.NewLine, errorMessages),
-                    "DB Validation Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                // Unknown role, disable all buttons
+                AssetsButton.Enabled = true;
+                employeeButton.Enabled = false;
+                cveButon.Enabled = false;
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error saving hardware info to database: {ex.Message}");
-            }
-        }
-        public static string GetSystemManufacturer()
-        {
-            // get system manufacturer using WMI (Windows Management Instrumentation)
-            // https://learn.microsoft.com/en-us/dotnet/api/system.management.managementobjectsearcher.get?view=net-11.0-pp#system-management-managementobjectsearcher-get
-            using (var searcher = new ManagementObjectSearcher("SELECT Manufacturer FROM Win32_ComputerSystem"))
-            {
-                foreach (var obj in searcher.Get())
-                {
-                    return obj["Manufacturer"].ToString();
-                }
-            }
-            return "Unknown";
-        }
-        public static string GetSystemModel()
-        {
-            // get system model
-            using (var searcher = new ManagementObjectSearcher("SELECT Model FROM Win32_ComputerSystem"))
-            {
-                foreach (var obj in searcher.Get())
-                {
-                    return obj["Model"].ToString();
-                }
-            }
-            return "Unknown";
-        }
-        public static string GetSystemType()
-        {
-            // get system type
-            using (var searcher = new ManagementObjectSearcher("SELECT SystemType FROM Win32_ComputerSystem"))
-            {
-                foreach (var obj in searcher.Get())
-                {
-                    return obj["SystemType"].ToString();
-                }
-            }
-            return "Unknown";
-        }
-        public static string GetLocalIPAddress()
-        {
-            // get all network interfaces and filter for active physical adapters with an IPv4 address
-            // i.e actual ip
-            // https://learn.microsoft.com/en-us/dotnet/api/system.net.networkinformation.networkinterface?view=net-10.0
-            // and copilot unfortunately
-
-            // get all ip's
-            var preferredInterfaces = NetworkInterface.GetAllNetworkInterfaces()
-                // where an actual adapter and not bluetooth or loopback?
-                .Where(networkInterface =>
-                    networkInterface.OperationalStatus == OperationalStatus.Up &&
-                    (networkInterface.NetworkInterfaceType == NetworkInterfaceType.Ethernet ||
-                     networkInterface.NetworkInterfaceType == NetworkInterfaceType.Wireless80211))
-                // get the property of the adapter
-                .Select(networkInterface => new
-                {
-                    Interface = networkInterface,
-                    Properties = networkInterface.GetIPProperties()
-                })
-                // check if the adapter is connected to a network 
-                // by checking if it has a gateway thing
-                .Where(networkInterface =>
-                    networkInterface.Properties.GatewayAddresses.Any(gateway =>
-                        gateway.Address.AddressFamily == AddressFamily.InterNetwork))
-                // get the unicast addresses of the adapter idk what that is
-                .SelectMany(networkInterface => networkInterface.Properties.UnicastAddresses)
-                // make sure not localhost or link-local
-                .Where(address =>
-                    address.Address.AddressFamily == AddressFamily.InterNetwork &&
-                    !IPAddress.IsLoopback(address.Address) &&
-                    !address.Address.ToString().StartsWith("169.254."))
-                // select the first one which is probably right
-                .Select(address => address.Address.ToString())
-                .FirstOrDefault();
-
-            if (preferredInterfaces != null)
-            {
-                return preferredInterfaces;
-            }
-
-            throw new Exception("No active physical network adapter with an IPv4 address was found.");
         }
 
         private void MainPage_FormClosed(object sender, FormClosedEventArgs e)

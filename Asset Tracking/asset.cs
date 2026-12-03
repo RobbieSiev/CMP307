@@ -14,12 +14,24 @@ namespace Asset_Tracking
     
     public partial class asset
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public asset()
+        {
+            this.softwares = new HashSet<software>();
+        }
+    
         public int id { get; set; }
         public string name { get; set; }
+        public string model { get; set; }
+        public string type { get; set; }
+        public string IP { get; set; }
+        public int eid { get; set; }
         public Nullable<System.DateTime> purchaseDate { get; set; }
         public string notes { get; set; }
-        public int eid { get; set; }
+        public string manufacturer { get; set; }
     
         public virtual employee employee { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<software> softwares { get; set; }
     }
 }

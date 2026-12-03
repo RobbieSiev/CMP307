@@ -20,7 +20,7 @@ using System.Xml.Serialization;
 #region EDM Relationship Metadata
 
 [assembly: EdmRelationshipAttribute("dbModel", "FK_asset_employee", "employee", System.Data.Metadata.Edm.RelationshipMultiplicity.One, typeof(Asset_Tracking.employee), "asset", System.Data.Metadata.Edm.RelationshipMultiplicity.Many, typeof(Asset_Tracking.asset), true)]
-[assembly: EdmRelationshipAttribute("dbModel", "FK_software_hardware", "hardware", System.Data.Metadata.Edm.RelationshipMultiplicity.One, typeof(Asset_Tracking.hardware), "software", System.Data.Metadata.Edm.RelationshipMultiplicity.Many, typeof(Asset_Tracking.software), true)]
+[assembly: EdmRelationshipAttribute("dbModel", "FK_software_hardware", "asset", System.Data.Metadata.Edm.RelationshipMultiplicity.One, typeof(Asset_Tracking.asset), "software", System.Data.Metadata.Edm.RelationshipMultiplicity.Many, typeof(Asset_Tracking.software), true)]
 
 #endregion
 
@@ -107,22 +107,6 @@ namespace Asset_Tracking
         /// <summary>
         /// No Metadata Documentation available.
         /// </summary>
-        public ObjectSet<hardware> hardwares
-        {
-            get
-            {
-                if ((_hardwares == null))
-                {
-                    _hardwares = base.CreateObjectSet<hardware>("hardwares");
-                }
-                return _hardwares;
-            }
-        }
-        private ObjectSet<hardware> _hardwares;
-    
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
         public ObjectSet<software> softwares
         {
             get
@@ -154,14 +138,6 @@ namespace Asset_Tracking
         public void AddToemployees(employee employee)
         {
             base.AddObject("employees", employee);
-        }
-    
-        /// <summary>
-        /// Deprecated Method for adding a new object to the hardwares EntitySet. Consider using the .Add method of the associated ObjectSet&lt;T&gt; property instead.
-        /// </summary>
-        public void AddTohardwares(hardware hardware)
-        {
-            base.AddObject("hardwares", hardware);
         }
     
         /// <summary>
@@ -265,6 +241,102 @@ namespace Asset_Tracking
         /// </summary>
         [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
         [DataMemberAttribute()]
+        public global::System.String model
+        {
+            get
+            {
+                return _model;
+            }
+            set
+            {
+                OnmodelChanging(value);
+                ReportPropertyChanging("model");
+                _model = StructuralObject.SetValidValue(value, true, "model");
+                ReportPropertyChanged("model");
+                OnmodelChanged();
+            }
+        }
+        private global::System.String _model;
+        partial void OnmodelChanging(global::System.String value);
+        partial void OnmodelChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String type
+        {
+            get
+            {
+                return _type;
+            }
+            set
+            {
+                OntypeChanging(value);
+                ReportPropertyChanging("type");
+                _type = StructuralObject.SetValidValue(value, true, "type");
+                ReportPropertyChanged("type");
+                OntypeChanged();
+            }
+        }
+        private global::System.String _type;
+        partial void OntypeChanging(global::System.String value);
+        partial void OntypeChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String IP
+        {
+            get
+            {
+                return _IP;
+            }
+            set
+            {
+                OnIPChanging(value);
+                ReportPropertyChanging("IP");
+                _IP = StructuralObject.SetValidValue(value, true, "IP");
+                ReportPropertyChanged("IP");
+                OnIPChanged();
+            }
+        }
+        private global::System.String _IP;
+        partial void OnIPChanging(global::System.String value);
+        partial void OnIPChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Int32 eid
+        {
+            get
+            {
+                return _eid;
+            }
+            set
+            {
+                OneidChanging(value);
+                ReportPropertyChanging("eid");
+                _eid = StructuralObject.SetValidValue(value, "eid");
+                ReportPropertyChanged("eid");
+                OneidChanged();
+            }
+        }
+        private global::System.Int32 _eid;
+        partial void OneidChanging(global::System.Int32 value);
+        partial void OneidChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
         public Nullable<global::System.DateTime> purchaseDate
         {
             get
@@ -311,26 +383,26 @@ namespace Asset_Tracking
         /// <summary>
         /// No Metadata Documentation available.
         /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
         [DataMemberAttribute()]
-        public global::System.Int32 eid
+        public global::System.String manufacturer
         {
             get
             {
-                return _eid;
+                return _manufacturer;
             }
             set
             {
-                OneidChanging(value);
-                ReportPropertyChanging("eid");
-                _eid = StructuralObject.SetValidValue(value, "eid");
-                ReportPropertyChanged("eid");
-                OneidChanged();
+                OnmanufacturerChanging(value);
+                ReportPropertyChanging("manufacturer");
+                _manufacturer = StructuralObject.SetValidValue(value, true, "manufacturer");
+                ReportPropertyChanged("manufacturer");
+                OnmanufacturerChanged();
             }
         }
-        private global::System.Int32 _eid;
-        partial void OneidChanging(global::System.Int32 value);
-        partial void OneidChanged();
+        private global::System.String _manufacturer;
+        partial void OnmanufacturerChanging(global::System.String value);
+        partial void OnmanufacturerChanged();
 
         #endregion
 
@@ -373,6 +445,28 @@ namespace Asset_Tracking
                 }
             }
         }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [XmlIgnoreAttribute()]
+        [SoapIgnoreAttribute()]
+        [DataMemberAttribute()]
+        [EdmRelationshipNavigationPropertyAttribute("dbModel", "FK_software_hardware", "software")]
+        public EntityCollection<software> softwares
+        {
+            get
+            {
+                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedCollection<software>("dbModel.FK_software_hardware", "software");
+            }
+            set
+            {
+                if ((value != null))
+                {
+                    ((IEntityWithRelationships)this).RelationshipManager.InitializeRelatedCollection<software>("dbModel.FK_software_hardware", "software", value);
+                }
+            }
+        }
 
         #endregion
 
@@ -391,19 +485,19 @@ namespace Asset_Tracking
         /// <summary>
         /// Create a new employee object.
         /// </summary>
+        /// <param name="eid">Initial value of the eid property.</param>
         /// <param name="fname">Initial value of the fname property.</param>
         /// <param name="lname">Initial value of the lname property.</param>
         /// <param name="email">Initial value of the email property.</param>
-        /// <param name="eid">Initial value of the eid property.</param>
         /// <param name="dept">Initial value of the dept property.</param>
         /// <param name="passwordHash">Initial value of the passwordHash property.</param>
-        public static employee Createemployee(global::System.String fname, global::System.String lname, global::System.String email, global::System.Int32 eid, global::System.String dept, global::System.String passwordHash)
+        public static employee Createemployee(global::System.Int32 eid, global::System.String fname, global::System.String lname, global::System.String email, global::System.String dept, global::System.String passwordHash)
         {
             employee employee = new employee();
+            employee.eid = eid;
             employee.fname = fname;
             employee.lname = lname;
             employee.email = email;
-            employee.eid = eid;
             employee.dept = dept;
             employee.passwordHash = passwordHash;
             return employee;
@@ -412,6 +506,33 @@ namespace Asset_Tracking
         #endregion
 
         #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=true, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Int32 eid
+        {
+            get
+            {
+                return _eid;
+            }
+            set
+            {
+                if (_eid != value)
+                {
+                    OneidChanging(value);
+                    ReportPropertyChanging("eid");
+                    _eid = StructuralObject.SetValidValue(value, "eid");
+                    ReportPropertyChanged("eid");
+                    OneidChanged();
+                }
+            }
+        }
+        private global::System.Int32 _eid;
+        partial void OneidChanging(global::System.Int32 value);
+        partial void OneidChanged();
     
         /// <summary>
         /// No Metadata Documentation available.
@@ -484,33 +605,6 @@ namespace Asset_Tracking
         private global::System.String _email;
         partial void OnemailChanging(global::System.String value);
         partial void OnemailChanged();
-    
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=true, IsNullable=false)]
-        [DataMemberAttribute()]
-        public global::System.Int32 eid
-        {
-            get
-            {
-                return _eid;
-            }
-            set
-            {
-                if (_eid != value)
-                {
-                    OneidChanging(value);
-                    ReportPropertyChanging("eid");
-                    _eid = StructuralObject.SetValidValue(value, "eid");
-                    ReportPropertyChanged("eid");
-                    OneidChanged();
-                }
-            }
-        }
-        private global::System.Int32 _eid;
-        partial void OneidChanging(global::System.Int32 value);
-        partial void OneidChanged();
     
         /// <summary>
         /// No Metadata Documentation available.
@@ -593,210 +687,6 @@ namespace Asset_Tracking
     /// <summary>
     /// No Metadata Documentation available.
     /// </summary>
-    [EdmEntityTypeAttribute(NamespaceName="dbModel", Name="hardware")]
-    [Serializable()]
-    [DataContractAttribute(IsReference=true)]
-    public partial class hardware : EntityObject
-    {
-        #region Factory Method
-    
-        /// <summary>
-        /// Create a new hardware object.
-        /// </summary>
-        /// <param name="systemName">Initial value of the systemName property.</param>
-        /// <param name="deviceId">Initial value of the deviceId property.</param>
-        public static hardware Createhardware(global::System.String systemName, global::System.Int32 deviceId)
-        {
-            hardware hardware = new hardware();
-            hardware.systemName = systemName;
-            hardware.deviceId = deviceId;
-            return hardware;
-        }
-
-        #endregion
-
-        #region Simple Properties
-    
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
-        [DataMemberAttribute()]
-        public global::System.String systemName
-        {
-            get
-            {
-                return _systemName;
-            }
-            set
-            {
-                OnsystemNameChanging(value);
-                ReportPropertyChanging("systemName");
-                _systemName = StructuralObject.SetValidValue(value, false, "systemName");
-                ReportPropertyChanged("systemName");
-                OnsystemNameChanged();
-            }
-        }
-        private global::System.String _systemName;
-        partial void OnsystemNameChanging(global::System.String value);
-        partial void OnsystemNameChanged();
-    
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
-        [DataMemberAttribute()]
-        public global::System.String model
-        {
-            get
-            {
-                return _model;
-            }
-            set
-            {
-                OnmodelChanging(value);
-                ReportPropertyChanging("model");
-                _model = StructuralObject.SetValidValue(value, true, "model");
-                ReportPropertyChanged("model");
-                OnmodelChanged();
-            }
-        }
-        private global::System.String _model;
-        partial void OnmodelChanging(global::System.String value);
-        partial void OnmodelChanged();
-    
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
-        [DataMemberAttribute()]
-        public global::System.String manufacturer
-        {
-            get
-            {
-                return _manufacturer;
-            }
-            set
-            {
-                OnmanufacturerChanging(value);
-                ReportPropertyChanging("manufacturer");
-                _manufacturer = StructuralObject.SetValidValue(value, true, "manufacturer");
-                ReportPropertyChanged("manufacturer");
-                OnmanufacturerChanged();
-            }
-        }
-        private global::System.String _manufacturer;
-        partial void OnmanufacturerChanging(global::System.String value);
-        partial void OnmanufacturerChanged();
-    
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
-        [DataMemberAttribute()]
-        public global::System.String type
-        {
-            get
-            {
-                return _type;
-            }
-            set
-            {
-                OntypeChanging(value);
-                ReportPropertyChanging("type");
-                _type = StructuralObject.SetValidValue(value, true, "type");
-                ReportPropertyChanged("type");
-                OntypeChanged();
-            }
-        }
-        private global::System.String _type;
-        partial void OntypeChanging(global::System.String value);
-        partial void OntypeChanged();
-    
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
-        [DataMemberAttribute()]
-        public global::System.String ip
-        {
-            get
-            {
-                return _ip;
-            }
-            set
-            {
-                OnipChanging(value);
-                ReportPropertyChanging("ip");
-                _ip = StructuralObject.SetValidValue(value, true, "ip");
-                ReportPropertyChanged("ip");
-                OnipChanged();
-            }
-        }
-        private global::System.String _ip;
-        partial void OnipChanging(global::System.String value);
-        partial void OnipChanged();
-    
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=true, IsNullable=false)]
-        [DataMemberAttribute()]
-        public global::System.Int32 deviceId
-        {
-            get
-            {
-                return _deviceId;
-            }
-            set
-            {
-                if (_deviceId != value)
-                {
-                    OndeviceIdChanging(value);
-                    ReportPropertyChanging("deviceId");
-                    _deviceId = StructuralObject.SetValidValue(value, "deviceId");
-                    ReportPropertyChanged("deviceId");
-                    OndeviceIdChanged();
-                }
-            }
-        }
-        private global::System.Int32 _deviceId;
-        partial void OndeviceIdChanging(global::System.Int32 value);
-        partial void OndeviceIdChanged();
-
-        #endregion
-
-        #region Navigation Properties
-    
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
-        [XmlIgnoreAttribute()]
-        [SoapIgnoreAttribute()]
-        [DataMemberAttribute()]
-        [EdmRelationshipNavigationPropertyAttribute("dbModel", "FK_software_hardware", "software")]
-        public EntityCollection<software> softwares
-        {
-            get
-            {
-                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedCollection<software>("dbModel.FK_software_hardware", "software");
-            }
-            set
-            {
-                if ((value != null))
-                {
-                    ((IEntityWithRelationships)this).RelationshipManager.InitializeRelatedCollection<software>("dbModel.FK_software_hardware", "software", value);
-                }
-            }
-        }
-
-        #endregion
-
-    }
-    
-    /// <summary>
-    /// No Metadata Documentation available.
-    /// </summary>
     [EdmEntityTypeAttribute(NamespaceName="dbModel", Name="software")]
     [Serializable()]
     [DataContractAttribute(IsReference=true)]
@@ -853,7 +743,7 @@ namespace Asset_Tracking
         /// <summary>
         /// No Metadata Documentation available.
         /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=true, IsNullable=false)]
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
         [DataMemberAttribute()]
         public global::System.String name
         {
@@ -863,14 +753,11 @@ namespace Asset_Tracking
             }
             set
             {
-                if (_name != value)
-                {
-                    OnnameChanging(value);
-                    ReportPropertyChanging("name");
-                    _name = StructuralObject.SetValidValue(value, false, "name");
-                    ReportPropertyChanged("name");
-                    OnnameChanged();
-                }
+                OnnameChanging(value);
+                ReportPropertyChanging("name");
+                _name = StructuralObject.SetValidValue(value, false, "name");
+                ReportPropertyChanged("name");
+                OnnameChanged();
             }
         }
         private global::System.String _name;
@@ -904,7 +791,7 @@ namespace Asset_Tracking
         /// <summary>
         /// No Metadata Documentation available.
         /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=true, IsNullable=false)]
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
         [DataMemberAttribute()]
         public global::System.Int32 hid
         {
@@ -914,14 +801,11 @@ namespace Asset_Tracking
             }
             set
             {
-                if (_hid != value)
-                {
-                    OnhidChanging(value);
-                    ReportPropertyChanging("hid");
-                    _hid = StructuralObject.SetValidValue(value, "hid");
-                    ReportPropertyChanged("hid");
-                    OnhidChanged();
-                }
+                OnhidChanging(value);
+                ReportPropertyChanging("hid");
+                _hid = StructuralObject.SetValidValue(value, "hid");
+                ReportPropertyChanged("hid");
+                OnhidChanged();
             }
         }
         private global::System.Int32 _hid;
@@ -938,16 +822,16 @@ namespace Asset_Tracking
         [XmlIgnoreAttribute()]
         [SoapIgnoreAttribute()]
         [DataMemberAttribute()]
-        [EdmRelationshipNavigationPropertyAttribute("dbModel", "FK_software_hardware", "hardware")]
-        public hardware hardware
+        [EdmRelationshipNavigationPropertyAttribute("dbModel", "FK_software_hardware", "asset")]
+        public asset asset
         {
             get
             {
-                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<hardware>("dbModel.FK_software_hardware", "hardware").Value;
+                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<asset>("dbModel.FK_software_hardware", "asset").Value;
             }
             set
             {
-                ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<hardware>("dbModel.FK_software_hardware", "hardware").Value = value;
+                ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<asset>("dbModel.FK_software_hardware", "asset").Value = value;
             }
         }
         /// <summary>
@@ -955,17 +839,17 @@ namespace Asset_Tracking
         /// </summary>
         [BrowsableAttribute(false)]
         [DataMemberAttribute()]
-        public EntityReference<hardware> hardwareReference
+        public EntityReference<asset> assetReference
         {
             get
             {
-                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<hardware>("dbModel.FK_software_hardware", "hardware");
+                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<asset>("dbModel.FK_software_hardware", "asset");
             }
             set
             {
                 if ((value != null))
                 {
-                    ((IEntityWithRelationships)this).RelationshipManager.InitializeRelatedReference<hardware>("dbModel.FK_software_hardware", "hardware", value);
+                    ((IEntityWithRelationships)this).RelationshipManager.InitializeRelatedReference<asset>("dbModel.FK_software_hardware", "asset", value);
                 }
             }
         }
