@@ -1,5 +1,58 @@
 # Git commit history
 
+commit c11de7199a73959990509914666ea2611b70a02e
+Merge: 75c3801 5a86f91
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796208037 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit 75c3801b959c8d2d6f66dd100ba235bccb7ed077
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796208035 +0000
+
+    add employee form might work -  not tested yet
+
+commit 5a86f9153a147f4098bb91074096baab40ab6d37
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796206294 +0000
+
+    Update commit history [skip ci]
+
+commit 9be52e18436309ffa4d12e7d84b127e6796ae2f7
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796205397 +0000
+
+    - Added employee page
+      - Delete Employee and DisplayEmployee working using basically the same code from Asset page
+    - Fixed Update asset form disabling itself if you click on it
+    - Fixed Update asset form's checkbox disabling itself rather than the datetime picker next to it
+
+commit fa6ba141104de21270db1a7ff30ebf79edc8fa14
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796133248 +0000
+
+    Update commit history [skip ci]
+
+commit 86e41eeb53781bf6478377577125e66c46426f57
+Merge: a53bb6a f088131
+Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
+Date:   1796133235 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit a53bb6acc7d6917b63b40928610ef59c1ad79cca
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796130280 +0000
+
+    Update commit history [skip ci]
+
+commit f088131f3086be3c3d45b83bf5484a6cf944948f
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796130280 +0000
+
+    Update commit history [skip ci]
+
 commit 118f0b896e97862967b2dd4e294f97af53980500
 Merge: 1c0a35a 038580a
 Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
