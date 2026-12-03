@@ -446,7 +446,6 @@ namespace Asset_Tracking
                 updateAssetNotesInput.Enabled = true;
                 UpdateAssetName.Enabled = true;
                 UpdateAssetListBox.Enabled = true;
-
                 //Console.Write("Asset found: " + asset.name);
                 // populate fields with asset data
                 UpdateAssetName.Text = asset.name;
