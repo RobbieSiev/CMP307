@@ -16,6 +16,8 @@ namespace Asset_Tracking
 
         private void loginButton_Click(object sender, EventArgs e)
         {
+            // LOGIN BUTTON
+            // CHeck user has inputted username and password
             if (string.IsNullOrWhiteSpace(emailInput.Text) || string.IsNullOrWhiteSpace(PasswordInput.Text))
             {
                 MessageBox.Show("Please enter both username and password.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -24,7 +26,8 @@ namespace Asset_Tracking
             // Check if the user exists in the database
             var password = PasswordInput.Text.Trim();
             var userLoggedIn = db.employees.FirstOrDefault(u => u.email == emailInput.Text.Trim());
-           
+
+            // check if user exists and password is correct
             if (userLoggedIn != null &&
                 BCrypt.Net.BCrypt.Verify(password, userLoggedIn.passwordHash.Trim())
             )
@@ -41,11 +44,6 @@ namespace Asset_Tracking
                 // login failed, show error message
                 MessageBox.Show("Invalid username or password.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        private void PasswordInput_TextChanged(object sender, EventArgs e)
-        {
-
         }
     }
 }

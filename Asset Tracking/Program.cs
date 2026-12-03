@@ -36,10 +36,7 @@ namespace Asset_Tracking
                     "Database Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
-                //return; // comment out if asset table is actually empty
             }
-            // show main form
-            //Application.Run(new MainPage(db));
             // show login form
             Application.Run(new LoginForm(db));
             // kill db when program closed

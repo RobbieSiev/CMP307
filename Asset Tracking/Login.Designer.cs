@@ -53,7 +53,7 @@
             this.PasswordInput.Size = new System.Drawing.Size(115, 20);
             this.PasswordInput.TabIndex = 1;
             this.PasswordInput.UseSystemPasswordChar = true;
-            this.PasswordInput.TextChanged += new System.EventHandler(this.PasswordInput_TextChanged);
+            //this.PasswordInput.TextChanged += new System.EventHandler(this.PasswordInput_TextChanged);
             // 
             // loginButton
             // 

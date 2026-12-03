@@ -80,7 +80,7 @@
             this.UpdateAsset.Size = new System.Drawing.Size(1124, 742);
             this.UpdateAsset.TabIndex = 0;
             this.UpdateAsset.SelectedIndexChanged += new System.EventHandler(this.tabControl1_SelectedIndexChanged);
-            this.UpdateAsset.Click += new System.EventHandler(this.UpdateAsset_Click);
+            //this.UpdateAsset.Click += new System.EventHandler(this.UpdateAsset_Click);
             // 
             // AddAsset
             // 
@@ -420,7 +420,7 @@
             this.idInput.Size = new System.Drawing.Size(100, 31);
             this.idInput.TabIndex = 0;
             this.idInput.Text = "ID";
-            this.idInput.TextChanged += new System.EventHandler(this.idInput_TextChanged);
+            //this.idInput.TextChanged += new System.EventHandler(this.idInput_TextChanged);
             // 
             // AssetsPage
             // 
