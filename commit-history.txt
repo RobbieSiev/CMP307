@@ -1,5 +1,25 @@
 # Git commit history
 
+commit 96a366049253800c180f214bb80c2c19ab04101f
+Merge: 0b722d6 76e018c
+Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
+Date:   1796289628 +0000
+
+    merge conflict again
+
+commit 0b722d6d9a4ef811b97c27352215781240ed10ce
+Merge: b1de7ec 25d1957
+Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
+Date:   1796289544 +0000
+
+    fixed merge conflict
+
+commit 76e018c0ce2e7d32b4369e2b90ff07de04023c80
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796289560 +0000
+
+    Update commit history [skip ci]
+
 commit 64ff6bf09f7baf526c0077deb0f481b51b12d6bd
 Merge: b1de7ec 25d1957
 Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
