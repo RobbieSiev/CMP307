@@ -11,10 +11,10 @@
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="name" Type="varchar" MaxLength="32" Nullable="false" />
-          <Property Name="model" Type="varchar" MaxLength="64" />
-          <Property Name="type" Type="varchar" MaxLength="32" />
-          <Property Name="manufacturer" Type="varchar" MaxLength="64" />
-          <Property Name="IP" Type="varchar" MaxLength="16" />
+          <Property Name="model" Type="varchar" MaxLength="64" Nullable="false" />
+          <Property Name="type" Type="varchar" MaxLength="32" Nullable="false" />
+          <Property Name="manufacturer" Type="varchar" MaxLength="64" Nullable="false" />
+          <Property Name="IP" Type="varchar" MaxLength="16" Nullable="false" />
           <Property Name="eid" Type="int" Nullable="false" />
           <Property Name="purchaseDate" Type="date" />
           <Property Name="notes" Type="varchar" MaxLength="255" />
@@ -36,8 +36,10 @@
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="name" Type="varchar" MaxLength="32" Nullable="false" />
-          <Property Name="notes" Type="varchar" MaxLength="255" />
           <Property Name="hid" Type="int" Nullable="false" />
+          <Property Name="manufacturer" Type="varchar" MaxLength="50" />
+          <Property Name="version" Type="varchar" MaxLength="32" />
+          <Property Name="operatingSystem" Type="varchar" MaxLength="50" />
         </EntityType>
         <Association Name="FK_asset_employee">
           <End Role="employee" Type="Self.employee" Multiplicity="1" />
@@ -99,15 +101,15 @@
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="name" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
-          <Property Name="model" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
-          <Property Name="type" Type="String" MaxLength="32" FixedLength="false" Unicode="false" />
-          <Property Name="IP" Type="String" MaxLength="16" FixedLength="false" Unicode="false" />
+          <Property Name="model" Type="String" Nullable="false" MaxLength="64" FixedLength="false" Unicode="false" />
+          <Property Name="type" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
+          <Property Name="manufacturer" Type="String" Nullable="false" MaxLength="64" FixedLength="false" Unicode="false" />
+          <Property Name="IP" Type="String" Nullable="false" MaxLength="16" FixedLength="false" Unicode="false" />
           <Property Name="eid" Type="Int32" Nullable="false" />
           <Property Name="purchaseDate" Type="DateTime" Precision="0" />
           <Property Name="notes" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="employee" Relationship="dbModel.FK_asset_employee" FromRole="asset" ToRole="employee" />
           <NavigationProperty Name="softwares" Relationship="dbModel.FK_software_hardware" FromRole="asset" ToRole="software" />
-          <Property Name="manufacturer" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="employee">
           <Key>
@@ -127,8 +129,10 @@
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="name" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
-          <Property Name="notes" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="hid" Type="Int32" Nullable="false" />
+          <Property Name="manufacturer" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="version" Type="String" MaxLength="32" FixedLength="false" Unicode="false" />
+          <Property Name="operatingSystem" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="asset" Relationship="dbModel.FK_software_hardware" FromRole="software" ToRole="asset" />
         </EntityType>
         <Association Name="FK_asset_employee">
@@ -164,11 +168,11 @@
           <EntitySetMapping Name="assets">
             <EntityTypeMapping TypeName="dbModel.asset">
               <MappingFragment StoreEntitySet="asset">
-                <ScalarProperty Name="manufacturer" ColumnName="manufacturer" />
                 <ScalarProperty Name="notes" ColumnName="notes" />
                 <ScalarProperty Name="purchaseDate" ColumnName="purchaseDate" />
                 <ScalarProperty Name="eid" ColumnName="eid" />
                 <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="manufacturer" ColumnName="manufacturer" />
                 <ScalarProperty Name="type" ColumnName="type" />
                 <ScalarProperty Name="model" ColumnName="model" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -191,8 +195,10 @@
           <EntitySetMapping Name="softwares">
             <EntityTypeMapping TypeName="dbModel.software">
               <MappingFragment StoreEntitySet="software">
+                <ScalarProperty Name="operatingSystem" ColumnName="operatingSystem" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="manufacturer" ColumnName="manufacturer" />
                 <ScalarProperty Name="hid" ColumnName="hid" />
-                <ScalarProperty Name="notes" ColumnName="notes" />
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>

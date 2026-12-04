@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.deleteEmployee = new System.Windows.Forms.TabPage();
-            this.idInput = new System.Windows.Forms.TextBox();
             this.deleteButton = new System.Windows.Forms.Button();
             this.employeeIDLabel = new System.Windows.Forms.Label();
             this.deleteEmployeeComboBox = new System.Windows.Forms.ComboBox();
@@ -66,7 +65,6 @@
             this.deleteEmployee.Controls.Add(this.deleteEmployeeComboBox);
             this.deleteEmployee.Controls.Add(this.employeeIDLabel);
             this.deleteEmployee.Controls.Add(this.deleteButton);
-            this.deleteEmployee.Controls.Add(this.idInput);
             this.deleteEmployee.Location = new System.Drawing.Point(4, 22);
             this.deleteEmployee.Margin = new System.Windows.Forms.Padding(2);
             this.deleteEmployee.Name = "deleteEmployee";
@@ -74,16 +72,6 @@
             this.deleteEmployee.TabIndex = 3;
             this.deleteEmployee.Text = "Delete Employee";
             this.deleteEmployee.UseVisualStyleBackColor = true;
-            // 
-            // idInput
-            // 
-            this.idInput.Location = new System.Drawing.Point(466, 145);
-            this.idInput.Margin = new System.Windows.Forms.Padding(2);
-            this.idInput.Name = "idInput";
-            this.idInput.Size = new System.Drawing.Size(52, 20);
-            this.idInput.TabIndex = 0;
-            this.idInput.Text = "ID";
-            this.idInput.Visible = false;
             // 
             // deleteButton
             // 
@@ -340,13 +328,12 @@
         }
 
         #endregion
-        private System.Windows.Forms.TabPage displayAssets;
-        private System.Windows.Forms.TabPage tabPage1;
+        //private System.Windows.Forms.TabPage displayAssets;
+        //private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage deleteEmployee;
         private System.Windows.Forms.ComboBox deleteEmployeeComboBox;
         private System.Windows.Forms.Label employeeIDLabel;
         private System.Windows.Forms.Button deleteButton;
-        private System.Windows.Forms.TextBox idInput;
         private System.Windows.Forms.TabPage displayEmployee;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.DataGridViewTextBoxColumn ID;

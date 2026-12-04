@@ -61,7 +61,6 @@ namespace Asset_Tracking
                         db.employees.Remove(employeeToDelete);
                         db.SaveChanges();
                         MessageBox.Show("Employee deleted successfully!");
-                        idInput.Clear();
                     }
                     else
                     {

@@ -41,7 +41,6 @@
             this.manufacturerInput = new System.Windows.Forms.TextBox();
             this.dateCheckbox = new System.Windows.Forms.CheckBox();
             this.employeePickerLabel = new System.Windows.Forms.Label();
-            this.employeePicker = new System.Windows.Forms.ListBox();
             this.notesBoxLabel = new System.Windows.Forms.Label();
             this.notesBox = new System.Windows.Forms.TextBox();
             this.purchaseDatePicker = new System.Windows.Forms.DateTimePicker();
@@ -64,7 +63,6 @@
             this.deleteAssetComboBox = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.deleteButton = new System.Windows.Forms.Button();
-            this.idInput = new System.Windows.Forms.TextBox();
             this.AssetPageTab.SuspendLayout();
             this.AddAsset.SuspendLayout();
             this.displayAssets.SuspendLayout();
@@ -98,7 +96,6 @@
             this.AddAsset.Controls.Add(this.manufacturerInput);
             this.AddAsset.Controls.Add(this.dateCheckbox);
             this.AddAsset.Controls.Add(this.employeePickerLabel);
-            this.AddAsset.Controls.Add(this.employeePicker);
             this.AddAsset.Controls.Add(this.notesBoxLabel);
             this.AddAsset.Controls.Add(this.notesBox);
             this.AddAsset.Controls.Add(this.purchaseDatePicker);
@@ -223,16 +220,6 @@
             this.employeePickerLabel.Size = new System.Drawing.Size(208, 20);
             this.employeePickerLabel.TabIndex = 11;
             this.employeePickerLabel.Text = "Employee assigned to asset";
-            // 
-            // employeePicker
-            // 
-            this.employeePicker.FormattingEnabled = true;
-            this.employeePicker.Location = new System.Drawing.Point(789, 218);
-            this.employeePicker.Name = "employeePicker";
-            this.employeePicker.Size = new System.Drawing.Size(128, 56);
-            this.employeePicker.TabIndex = 10;
-            this.employeePicker.Visible = false;
-            this.employeePicker.SelectedIndexChanged += new System.EventHandler(this.employeePicker_SelectedIndexChanged);
             // 
             // notesBoxLabel
             // 
@@ -400,7 +387,6 @@
             this.deleteAsset.Controls.Add(this.deleteAssetComboBox);
             this.deleteAsset.Controls.Add(this.label1);
             this.deleteAsset.Controls.Add(this.deleteButton);
-            this.deleteAsset.Controls.Add(this.idInput);
             this.deleteAsset.Location = new System.Drawing.Point(4, 22);
             this.deleteAsset.Margin = new System.Windows.Forms.Padding(2);
             this.deleteAsset.Name = "deleteAsset";
@@ -440,17 +426,6 @@
             this.deleteButton.UseVisualStyleBackColor = true;
             this.deleteButton.Click += new System.EventHandler(this.deleteButton_click);
             // 
-            // idInput
-            // 
-            this.idInput.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.idInput.Location = new System.Drawing.Point(793, 157);
-            this.idInput.Margin = new System.Windows.Forms.Padding(2);
-            this.idInput.Name = "idInput";
-            this.idInput.Size = new System.Drawing.Size(52, 38);
-            this.idInput.TabIndex = 0;
-            this.idInput.Text = "ID";
-            this.idInput.Visible = false;
-            // 
             // AssetsPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -458,6 +433,7 @@
             this.ClientSize = new System.Drawing.Size(1029, 610);
             this.Controls.Add(this.AssetPageTab);
             this.Margin = new System.Windows.Forms.Padding(2);
+            
             this.Text = "AssetsPage";
             this.AssetPageTab.ResumeLayout(false);
             this.AddAsset.ResumeLayout(false);
@@ -481,12 +457,10 @@
         private System.Windows.Forms.Label purchaseDateLabel;
         private System.Windows.Forms.TextBox notesBox;
         private System.Windows.Forms.Label notesBoxLabel;
-        private System.Windows.Forms.ListBox employeePicker;
         private System.Windows.Forms.Label employeePickerLabel;
         private System.Windows.Forms.TabPage displayAssets;
         private System.Windows.Forms.CheckBox dateCheckbox;
         private System.Windows.Forms.TabPage deleteAsset;
-        private System.Windows.Forms.TextBox idInput;
         private System.Windows.Forms.Button deleteButton;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label10;

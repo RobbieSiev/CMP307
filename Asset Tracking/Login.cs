@@ -31,14 +31,14 @@ namespace Asset_Tracking
             if (userLoggedIn != null &&
                 BCrypt.Net.BCrypt.Verify(password, userLoggedIn.passwordHash.Trim())
             )
-                {
-                    // login successful, open MainPage
-                    var mainPage = new MainPage(db, userLoggedIn);
+            {
+                // login successful, open MainPage
+                var mainPage = new MainPage(db, userLoggedIn);
                 mainPage.FormClosed += ChildForm_FormClosed;
                 mainPage.Show();
                 PasswordInput.Clear();
                 this.Hide();
-                
+
             }
             else
             {

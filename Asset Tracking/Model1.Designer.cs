@@ -171,12 +171,20 @@ namespace Asset_Tracking
         /// </summary>
         /// <param name="id">Initial value of the id property.</param>
         /// <param name="name">Initial value of the name property.</param>
+        /// <param name="model">Initial value of the model property.</param>
+        /// <param name="type">Initial value of the type property.</param>
+        /// <param name="manufacturer">Initial value of the manufacturer property.</param>
+        /// <param name="iP">Initial value of the IP property.</param>
         /// <param name="eid">Initial value of the eid property.</param>
-        public static asset Createasset(global::System.Int32 id, global::System.String name, global::System.Int32 eid)
+        public static asset Createasset(global::System.Int32 id, global::System.String name, global::System.String model, global::System.String type, global::System.String manufacturer, global::System.String iP, global::System.Int32 eid)
         {
             asset asset = new asset();
             asset.id = id;
             asset.name = name;
+            asset.model = model;
+            asset.type = type;
+            asset.manufacturer = manufacturer;
+            asset.IP = iP;
             asset.eid = eid;
             return asset;
         }
@@ -239,7 +247,7 @@ namespace Asset_Tracking
         /// <summary>
         /// No Metadata Documentation available.
         /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
         [DataMemberAttribute()]
         public global::System.String model
         {
@@ -251,7 +259,7 @@ namespace Asset_Tracking
             {
                 OnmodelChanging(value);
                 ReportPropertyChanging("model");
-                _model = StructuralObject.SetValidValue(value, true, "model");
+                _model = StructuralObject.SetValidValue(value, false, "model");
                 ReportPropertyChanged("model");
                 OnmodelChanged();
             }
@@ -263,7 +271,7 @@ namespace Asset_Tracking
         /// <summary>
         /// No Metadata Documentation available.
         /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
         [DataMemberAttribute()]
         public global::System.String type
         {
@@ -275,7 +283,7 @@ namespace Asset_Tracking
             {
                 OntypeChanging(value);
                 ReportPropertyChanging("type");
-                _type = StructuralObject.SetValidValue(value, true, "type");
+                _type = StructuralObject.SetValidValue(value, false, "type");
                 ReportPropertyChanged("type");
                 OntypeChanged();
             }
@@ -287,7 +295,31 @@ namespace Asset_Tracking
         /// <summary>
         /// No Metadata Documentation available.
         /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.String manufacturer
+        {
+            get
+            {
+                return _manufacturer;
+            }
+            set
+            {
+                OnmanufacturerChanging(value);
+                ReportPropertyChanging("manufacturer");
+                _manufacturer = StructuralObject.SetValidValue(value, false, "manufacturer");
+                ReportPropertyChanged("manufacturer");
+                OnmanufacturerChanged();
+            }
+        }
+        private global::System.String _manufacturer;
+        partial void OnmanufacturerChanging(global::System.String value);
+        partial void OnmanufacturerChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
         [DataMemberAttribute()]
         public global::System.String IP
         {
@@ -299,7 +331,7 @@ namespace Asset_Tracking
             {
                 OnIPChanging(value);
                 ReportPropertyChanging("IP");
-                _IP = StructuralObject.SetValidValue(value, true, "IP");
+                _IP = StructuralObject.SetValidValue(value, false, "IP");
                 ReportPropertyChanged("IP");
                 OnIPChanged();
             }
@@ -379,30 +411,6 @@ namespace Asset_Tracking
         private global::System.String _notes;
         partial void OnnotesChanging(global::System.String value);
         partial void OnnotesChanged();
-    
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
-        [DataMemberAttribute()]
-        public global::System.String manufacturer
-        {
-            get
-            {
-                return _manufacturer;
-            }
-            set
-            {
-                OnmanufacturerChanging(value);
-                ReportPropertyChanging("manufacturer");
-                _manufacturer = StructuralObject.SetValidValue(value, true, "manufacturer");
-                ReportPropertyChanged("manufacturer");
-                OnmanufacturerChanged();
-            }
-        }
-        private global::System.String _manufacturer;
-        partial void OnmanufacturerChanging(global::System.String value);
-        partial void OnmanufacturerChanged();
 
         #endregion
 
@@ -767,30 +775,6 @@ namespace Asset_Tracking
         /// <summary>
         /// No Metadata Documentation available.
         /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
-        [DataMemberAttribute()]
-        public global::System.String notes
-        {
-            get
-            {
-                return _notes;
-            }
-            set
-            {
-                OnnotesChanging(value);
-                ReportPropertyChanging("notes");
-                _notes = StructuralObject.SetValidValue(value, true, "notes");
-                ReportPropertyChanged("notes");
-                OnnotesChanged();
-            }
-        }
-        private global::System.String _notes;
-        partial void OnnotesChanging(global::System.String value);
-        partial void OnnotesChanged();
-    
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
         [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
         [DataMemberAttribute()]
         public global::System.Int32 hid
@@ -811,6 +795,78 @@ namespace Asset_Tracking
         private global::System.Int32 _hid;
         partial void OnhidChanging(global::System.Int32 value);
         partial void OnhidChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String manufacturer
+        {
+            get
+            {
+                return _manufacturer;
+            }
+            set
+            {
+                OnmanufacturerChanging(value);
+                ReportPropertyChanging("manufacturer");
+                _manufacturer = StructuralObject.SetValidValue(value, true, "manufacturer");
+                ReportPropertyChanged("manufacturer");
+                OnmanufacturerChanged();
+            }
+        }
+        private global::System.String _manufacturer;
+        partial void OnmanufacturerChanging(global::System.String value);
+        partial void OnmanufacturerChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String version
+        {
+            get
+            {
+                return _version;
+            }
+            set
+            {
+                OnversionChanging(value);
+                ReportPropertyChanging("version");
+                _version = StructuralObject.SetValidValue(value, true, "version");
+                ReportPropertyChanged("version");
+                OnversionChanged();
+            }
+        }
+        private global::System.String _version;
+        partial void OnversionChanging(global::System.String value);
+        partial void OnversionChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=true)]
+        [DataMemberAttribute()]
+        public global::System.String operatingSystem
+        {
+            get
+            {
+                return _operatingSystem;
+            }
+            set
+            {
+                OnoperatingSystemChanging(value);
+                ReportPropertyChanging("operatingSystem");
+                _operatingSystem = StructuralObject.SetValidValue(value, true, "operatingSystem");
+                ReportPropertyChanged("operatingSystem");
+                OnoperatingSystemChanged();
+            }
+        }
+        private global::System.String _operatingSystem;
+        partial void OnoperatingSystemChanging(global::System.String value);
+        partial void OnoperatingSystemChanged();
 
         #endregion
 

@@ -16,7 +16,7 @@ namespace Asset_Tracking
     public partial class AssetsPage : Form
     {
         private readonly dbEntities db;
-        private readonly employee userLoggedIn;
+        //private readonly employee userLoggedIn;
 
         public AssetsPage(dbEntities db)
         {
@@ -423,7 +423,7 @@ namespace Asset_Tracking
                         db.assets.Remove(assetToDelete);
                         db.SaveChanges();
                         MessageBox.Show("Asset deleted successfully!");
-                        idInput.Clear();
+                        //idInput.Clear();
                     }
                     else
                     {

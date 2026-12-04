@@ -16,8 +16,10 @@ namespace Asset_Tracking
     {
         public int id { get; set; }
         public string name { get; set; }
-        public string notes { get; set; }
         public int hid { get; set; }
+        public string manufacturer { get; set; }
+        public string version { get; set; }
+        public string operatingSystem { get; set; }
     
         public virtual asset asset { get; set; }
     }

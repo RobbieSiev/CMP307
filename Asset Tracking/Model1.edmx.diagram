@@ -6,8 +6,8 @@
     <edmx:Diagrams>
       <Diagram DiagramId="bdc772b29e2d41eeab77279e72cc7e9c" Name="Diagram1">
         <EntityTypeShape EntityType="dbModel.asset" Width="1.5" PointX="3" PointY="1" />
-        <EntityTypeShape EntityType="dbModel.employee" Width="1.5" PointX="0.75" PointY="1.25" />
-        <EntityTypeShape EntityType="dbModel.software" Width="1.5" PointX="5.25" PointY="1.5" />
+        <EntityTypeShape EntityType="dbModel.employee" Width="1.5" PointX="0.75" PointY="1.375" />
+        <EntityTypeShape EntityType="dbModel.software" Width="1.5" PointX="5.25" PointY="1.375" />
         <AssociationConnector Association="dbModel.FK_asset_employee" />
         <AssociationConnector Association="dbModel.FK_software_hardware" />
       </Diagram>
