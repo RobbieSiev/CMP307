@@ -60,19 +60,6 @@
             this.PurchaseDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Employee = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.Notes = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.label6 = new System.Windows.Forms.Label();
-            this.assetIDInput = new System.Windows.Forms.NumericUpDown();
-            this.updateDateTimeCheckBox = new System.Windows.Forms.CheckBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.UpdateAssetListBox = new System.Windows.Forms.ListBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.updateAssetNotesInput = new System.Windows.Forms.TextBox();
-            this.updateAssetDateTimePicker = new System.Windows.Forms.DateTimePicker();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.UpdateAssetName = new System.Windows.Forms.TextBox();
-            this.updateAssetButton = new System.Windows.Forms.Button();
             this.deleteAsset = new System.Windows.Forms.TabPage();
             this.deleteAssetComboBox = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -82,8 +69,6 @@
             this.AddAsset.SuspendLayout();
             this.displayAssets.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.tabPage1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.assetIDInput)).BeginInit();
             this.deleteAsset.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -91,7 +76,6 @@
             // 
             this.AssetPageTab.Controls.Add(this.AddAsset);
             this.AssetPageTab.Controls.Add(this.displayAssets);
-            this.AssetPageTab.Controls.Add(this.tabPage1);
             this.AssetPageTab.Controls.Add(this.deleteAsset);
             this.AssetPageTab.Location = new System.Drawing.Point(6, 7);
             this.AssetPageTab.Margin = new System.Windows.Forms.Padding(2);
@@ -210,7 +194,6 @@
             this.label7.Size = new System.Drawing.Size(104, 20);
             this.label7.TabIndex = 14;
             this.label7.Text = "Manufacturer";
-            this.label7.Click += new System.EventHandler(this.label7_Click);
             // 
             // manufacturerInput
             // 
@@ -220,7 +203,6 @@
             this.manufacturerInput.Name = "manufacturerInput";
             this.manufacturerInput.Size = new System.Drawing.Size(128, 22);
             this.manufacturerInput.TabIndex = 13;
-            this.manufacturerInput.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
             // dateCheckbox
             // 
@@ -363,7 +345,6 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(1014, 564);
             this.dataGridView1.TabIndex = 0;
-            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             this.dataGridView1.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellEndEdit);
             // 
             // ID
@@ -413,149 +394,6 @@
             // 
             this.Notes.HeaderText = "Notes";
             this.Notes.Name = "Notes";
-            // 
-            // tabPage1
-            // 
-            this.tabPage1.Controls.Add(this.label6);
-            this.tabPage1.Controls.Add(this.assetIDInput);
-            this.tabPage1.Controls.Add(this.updateDateTimeCheckBox);
-            this.tabPage1.Controls.Add(this.label2);
-            this.tabPage1.Controls.Add(this.UpdateAssetListBox);
-            this.tabPage1.Controls.Add(this.label3);
-            this.tabPage1.Controls.Add(this.updateAssetNotesInput);
-            this.tabPage1.Controls.Add(this.updateAssetDateTimePicker);
-            this.tabPage1.Controls.Add(this.label4);
-            this.tabPage1.Controls.Add(this.label5);
-            this.tabPage1.Controls.Add(this.UpdateAssetName);
-            this.tabPage1.Controls.Add(this.updateAssetButton);
-            this.tabPage1.Location = new System.Drawing.Point(4, 22);
-            this.tabPage1.Margin = new System.Windows.Forms.Padding(2);
-            this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(2);
-            this.tabPage1.Size = new System.Drawing.Size(1004, 575);
-            this.tabPage1.TabIndex = 2;
-            this.tabPage1.Text = "Update Asset";
-            this.tabPage1.UseVisualStyleBackColor = true;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(248, 11);
-            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(47, 13);
-            this.label6.TabIndex = 23;
-            this.label6.Text = "Asset ID";
-            // 
-            // assetIDInput
-            // 
-            this.assetIDInput.Location = new System.Drawing.Point(237, 32);
-            this.assetIDInput.Margin = new System.Windows.Forms.Padding(2);
-            this.assetIDInput.Name = "assetIDInput";
-            this.assetIDInput.Size = new System.Drawing.Size(60, 20);
-            this.assetIDInput.TabIndex = 22;
-            this.assetIDInput.ValueChanged += new System.EventHandler(this.assetIDInput_ValueChanged);
-            // 
-            // updateDateTimeCheckBox
-            // 
-            this.updateDateTimeCheckBox.AutoSize = true;
-            this.updateDateTimeCheckBox.Location = new System.Drawing.Point(338, 206);
-            this.updateDateTimeCheckBox.Name = "updateDateTimeCheckBox";
-            this.updateDateTimeCheckBox.Size = new System.Drawing.Size(15, 14);
-            this.updateDateTimeCheckBox.TabIndex = 21;
-            this.updateDateTimeCheckBox.UseVisualStyleBackColor = true;
-            this.updateDateTimeCheckBox.CheckedChanged += new System.EventHandler(this.UpdatedateCheckbox_CheckedChanged);
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(202, 58);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(138, 13);
-            this.label2.TabIndex = 20;
-            this.label2.Text = "Employee assigned to asset";
-            // 
-            // UpdateAssetListBox
-            // 
-            this.UpdateAssetListBox.FormattingEnabled = true;
-            this.UpdateAssetListBox.Location = new System.Drawing.Point(205, 74);
-            this.UpdateAssetListBox.Name = "UpdateAssetListBox";
-            this.UpdateAssetListBox.Size = new System.Drawing.Size(128, 56);
-            this.UpdateAssetListBox.TabIndex = 19;
-            this.UpdateAssetListBox.SelectedIndexChanged += new System.EventHandler(this.updateAssetListBoxChanged);
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(202, 243);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(64, 13);
-            this.label3.TabIndex = 18;
-            this.label3.Text = "Asset Notes";
-            // 
-            // updateAssetNotesInput
-            // 
-            this.updateAssetNotesInput.Location = new System.Drawing.Point(205, 258);
-            this.updateAssetNotesInput.Margin = new System.Windows.Forms.Padding(2);
-            this.updateAssetNotesInput.Multiline = true;
-            this.updateAssetNotesInput.Name = "updateAssetNotesInput";
-            this.updateAssetNotesInput.Size = new System.Drawing.Size(128, 46);
-            this.updateAssetNotesInput.TabIndex = 17;
-            // 
-            // updateAssetDateTimePicker
-            // 
-            this.updateAssetDateTimePicker.CalendarForeColor = System.Drawing.Color.Black;
-            this.updateAssetDateTimePicker.CalendarTitleForeColor = System.Drawing.Color.Black;
-            this.updateAssetDateTimePicker.CustomFormat = "dd/MM/yyyy";
-            this.updateAssetDateTimePicker.Enabled = false;
-            this.updateAssetDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.updateAssetDateTimePicker.Location = new System.Drawing.Point(205, 206);
-            this.updateAssetDateTimePicker.Margin = new System.Windows.Forms.Padding(2);
-            this.updateAssetDateTimePicker.Name = "updateAssetDateTimePicker";
-            this.updateAssetDateTimePicker.Size = new System.Drawing.Size(128, 20);
-            this.updateAssetDateTimePicker.TabIndex = 16;
-            this.updateAssetDateTimePicker.Value = new System.DateTime(2026, 10, 22, 0, 0, 0, 0);
-            this.updateAssetDateTimePicker.ValueChanged += new System.EventHandler(this.updatePurchaseDatePickerChanged);
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(202, 191);
-            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(107, 13);
-            this.label4.TabIndex = 15;
-            this.label4.Text = "Asset Purchase Date";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(202, 142);
-            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(76, 13);
-            this.label5.TabIndex = 14;
-            this.label5.Text = "Name of Asset";
-            // 
-            // UpdateAssetName
-            // 
-            this.UpdateAssetName.Location = new System.Drawing.Point(205, 158);
-            this.UpdateAssetName.Margin = new System.Windows.Forms.Padding(2);
-            this.UpdateAssetName.Name = "UpdateAssetName";
-            this.UpdateAssetName.Size = new System.Drawing.Size(128, 20);
-            this.UpdateAssetName.TabIndex = 13;
-            this.UpdateAssetName.TextChanged += new System.EventHandler(this.updateAssetNameInputChanged);
-            // 
-            // updateAssetButton
-            // 
-            this.updateAssetButton.Location = new System.Drawing.Point(216, 321);
-            this.updateAssetButton.Margin = new System.Windows.Forms.Padding(2);
-            this.updateAssetButton.Name = "updateAssetButton";
-            this.updateAssetButton.Size = new System.Drawing.Size(101, 37);
-            this.updateAssetButton.TabIndex = 0;
-            this.updateAssetButton.Text = "Update Asset";
-            this.updateAssetButton.UseVisualStyleBackColor = true;
-            this.updateAssetButton.Click += new System.EventHandler(this.updateAssetButton_Click);
             // 
             // deleteAsset
             // 
@@ -620,16 +458,12 @@
             this.ClientSize = new System.Drawing.Size(1029, 610);
             this.Controls.Add(this.AssetPageTab);
             this.Margin = new System.Windows.Forms.Padding(2);
-            //this.Name = "AssetsPage";
-            this.Text = "Manage Assets";
+            this.Text = "AssetsPage";
             this.AssetPageTab.ResumeLayout(false);
             this.AddAsset.ResumeLayout(false);
             this.AddAsset.PerformLayout();
             this.displayAssets.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            this.tabPage1.ResumeLayout(false);
-            this.tabPage1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.assetIDInput)).EndInit();
             this.deleteAsset.ResumeLayout(false);
             this.deleteAsset.PerformLayout();
             this.ResumeLayout(false);
@@ -651,23 +485,10 @@
         private System.Windows.Forms.Label employeePickerLabel;
         private System.Windows.Forms.TabPage displayAssets;
         private System.Windows.Forms.CheckBox dateCheckbox;
-        private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage deleteAsset;
         private System.Windows.Forms.TextBox idInput;
         private System.Windows.Forms.Button deleteButton;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button updateAssetButton;
-        private System.Windows.Forms.CheckBox updateDateTimeCheckBox;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.ListBox UpdateAssetListBox;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox updateAssetNotesInput;
-        private System.Windows.Forms.DateTimePicker updateAssetDateTimePicker;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox UpdateAssetName;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.NumericUpDown assetIDInput;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.TextBox typeInput;
         private System.Windows.Forms.Label label9;

@@ -4,7 +4,7 @@ using System.Data.Entity.Validation;
 using System.Linq;
 
 // https://stackoverflow.com/questions/4742389/get-pc-system-information-on-a-windows-machine 
-using System.Management;   //This namespace is used to work with WMI classes. For using this namespace add reference of System.Management.dll .
+using System.Management;   
 using System.Net;
 using System.Net.Sockets;
 using System.Net.NetworkInformation;
@@ -22,11 +22,7 @@ namespace Asset_Tracking
             InitializeComponent();
             // use existing db
             this.db = db;
-            FormClosed += MainPage_FormClosed;
-
-
-
-
+            FormClosed += MainPage_FormClosed; 
             // access control on buttons based on user role
             if (userLoggedIn.dept == "IT")
             {
@@ -47,7 +43,7 @@ namespace Asset_Tracking
         private void MainPage_FormClosed(object sender, FormClosedEventArgs e)
         {
             // KILL IT
-            Application.Exit();
+            //Application.Exit();
         }
 
         private void AssetsButton_Click(object sender, EventArgs e)

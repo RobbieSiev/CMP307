@@ -34,8 +34,10 @@ namespace Asset_Tracking
                 {
                     // login successful, open MainPage
                     var mainPage = new MainPage(db, userLoggedIn);
-                    mainPage.Show();
-                    this.Hide();
+                mainPage.FormClosed += ChildForm_FormClosed;
+                mainPage.Show();
+                PasswordInput.Clear();
+                this.Hide();
                 
             }
             else
@@ -44,6 +46,11 @@ namespace Asset_Tracking
                 // login failed, show error message
                 MessageBox.Show("Invalid username or password.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+        private void ChildForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            // show this one
+            Show();
         }
     }
 }

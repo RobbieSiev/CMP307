@@ -28,15 +28,6 @@ namespace Asset_Tracking
             assetNameInput.MaxLength = 32;
             notesBox.MaxLength = 255;
             purchaseDatePicker.Value = DateTime.Now;
-            // remove update asset page, no longer needed
-            AssetPageTab.TabPages.Remove(AssetPageTab.TabPages[2]);
-            // get Ip and system info
-            //var ip = GetLocalIPAddress();
-            //Console.WriteLine($"IP Address: {ip}");
-            //Console.WriteLine($"Model: {GetSystemModel()}");
-            //Console.WriteLine($"Manufacturer: {GetSystemManufacturer()}");
-            //Console.WriteLine($"Type: {GetSystemType()}");
-
 
 
             // load add page by default
@@ -80,23 +71,6 @@ namespace Asset_Tracking
                 deleteAssetComboBox.DataSource = assets;
             }
         }
-        private static string GetFullExceptionMessage(Exception exception)
-        {
-            // show full error messages and not just it's title.
-            var messages = new System.Collections.Generic.List<string>();
-
-            while (exception != null)
-            {
-                messages.Add(exception.Message);
-                exception = exception.InnerException;
-            }
-
-            string error = string.Join(
-                Environment.NewLine + Environment.NewLine,
-                messages);
-            Console.WriteLine(error);
-            return error;
-        }
 
         /* ADD ASSET PAGE */
         private void addAssetButton_Click(object sender, EventArgs e)
@@ -138,7 +112,6 @@ namespace Asset_Tracking
                 addAssetButton.Enabled = false;
                 // gets eid from employeePicker in not nice way
                 // (gets int before \t)
-                //int eid = int.Parse(employeePicker.SelectedItem.ToString().Split('\t')[0]);
                 int eid = int.Parse(employeeComboBox.SelectedItem.ToString().Split('\t')[0]);
                 // checks if purchase date is used and if its valid
                 DateTime? purchaseDate = dateCheckbox.Checked ? purchaseDatePicker.Value : (DateTime?)null;
@@ -214,7 +187,6 @@ namespace Asset_Tracking
         {
             // change tab
             // load all employees to employee combo box
-            // employeePicker.Items.Clear();
             employeeComboBox.Items.Clear();
 
             var employees = db.employees
@@ -222,22 +194,12 @@ namespace Asset_Tracking
 
             foreach (var employee in employees)
             {
-                // add employee to employee picker. "eid[tab]fname lname"
-                //employeePicker.Items.Add(
-                //    employee.eid + "\t" +
-                //    employee.fname.Trim() + " " +
-                //    employee.lname.Trim());
+                // add employee to combo box with id and name
                 employeeComboBox.Items.Add(
                     employee.eid + "\t" +
                     employee.fname.Trim() + " " +
                     employee.lname.Trim());
             }
-            // get Ip and system info
-            //var ip = GetLocalIPAddress();
-            //Console.WriteLine($"IP Address: {ip}");
-            //Console.WriteLine($"Model: {GetSystemModel()}");
-            //Console.WriteLine($"Manufacturer: {GetSystemManufacturer()}");
-            //Console.WriteLine($"Type: {GetSystemType()}");
 
             assetNameInput.Text = GetSystemName();
             manufacturerInput.Text = GetSystemManufacturer();
@@ -315,7 +277,7 @@ namespace Asset_Tracking
                     Name = $"{employee.fname.Trim()} {employee.lname.Trim()} ({employee.eid})"
                 })
                 .ToList();
-
+            // bind the employee options to the Employee column in the DataGridView
             Employee.DataSource = employeeOptions;
             Employee.DisplayMember = "Name";
             Employee.ValueMember = "eid";
@@ -325,6 +287,7 @@ namespace Asset_Tracking
 
             foreach (var asset in db.assets.ToList())
             {
+                // add asset to the BindingList with trimmed values
                 assetsList.Add(new Asset
                 {
                     id = asset.id,
@@ -341,6 +304,7 @@ namespace Asset_Tracking
 
             dataGridView1.AutoGenerateColumns = false;
 
+            // set the DataPropertyName for each column to match the property names of the Asset class
             ID.DataPropertyName = nameof(Asset.id);
             Name.DataPropertyName = nameof(Asset.name);
             Model.DataPropertyName = nameof(Asset.model);
@@ -351,167 +315,95 @@ namespace Asset_Tracking
             PurchaseDate.DataPropertyName = nameof(Asset.purchaseDate);
             Notes.DataPropertyName = nameof(Asset.notes);
 
+            // bind the BindingList to the DataGridView
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = assetsList;
         }
-        /* UPDATE ASSET PAGE */
-
-        private void updateAssetListBoxChanged(object sender, EventArgs e)
-        {
-            enableUpdateAssetButton();
-        }
-
-        private void updateAssetNameInputChanged(object sender, EventArgs e)
-        {
-            enableUpdateAssetButton();
-
-        }
 
 
-        private void updatePurchaseDatePickerChanged(object sender, EventArgs e)
+        private void dataGridView1_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
-            enableUpdateAssetButton();
-        }
-        private void enableUpdateAssetButton()
-        {
-            // checks to see if user has entered all required fields
-            // if dateCheckbox ticked, check date is valid aswell
-            updateAssetButton.Enabled = !string.IsNullOrWhiteSpace(UpdateAssetName.Text)
-                && UpdateAssetListBox.SelectedIndex >= 0 && UpdateAssetListBox.SelectedItem != null
-                && (!updateDateTimeCheckBox.Checked || (updateAssetDateTimePicker.Value != DateTime.MinValue
-                && updateAssetDateTimePicker.Value <= DateTime.Now));
-        }
-        private void UpdatedateCheckbox_CheckedChanged(object sender, EventArgs e)
-        {
-            // enable/disable date picker on update asset page if checkbox ticked
-            if (updateDateTimeCheckBox.Checked)
+            // UPDATE ASSETS when cells are edited
+            if (e.RowIndex < 0)
             {
-                updateAssetDateTimePicker.Enabled = true;
+                return;
             }
-            else
+            Asset editedAsset = dataGridView1.Rows[e.RowIndex].DataBoundItem as Asset;
+            if (editedAsset == null)
             {
-                updateAssetDateTimePicker.Enabled = false;
+                return;
             }
-        }
-
-        private void updateAssets_Click(object sender, EventArgs e)
-        {
-            // disable inputs
-            UpdateAssetName.Enabled = false;
-            UpdateAssetListBox.Enabled = false;
-            updateDateTimeCheckBox.Enabled = false;
-            updateAssetButton.Enabled = false;
-            updateAssetNotesInput.Enabled = false;
-        }
-
-        private void updateAssetButton_Click(object sender, EventArgs e)
-        {
-            // update asset in db
-            // get data
-            var assetId = (int)assetIDInput.Value;
-            var assetToUpdate = db.assets.FirstOrDefault(a => a.id == assetId);
-            if (assetToUpdate != null)
+            asset databaseAsset = db.assets
+                .SingleOrDefault(currentAsset => currentAsset.id == editedAsset.id);
+            if (databaseAsset == null)
             {
-                // set fields to existing value
-                assetToUpdate.name = UpdateAssetName.Text.Trim();
-                assetToUpdate.notes = updateAssetNotesInput.Text.Trim();
-                assetToUpdate.eid = int.Parse(UpdateAssetListBox.SelectedItem.ToString().Split('\t')[0]);
-                assetToUpdate.purchaseDate = updateDateTimeCheckBox.Checked ? updateAssetDateTimePicker.Value : (DateTime?)null;
-                try
-                {
-                    db.SaveChanges();
-                    MessageBox.Show("Asset updated successfully!");
-                }
-                catch (DbUpdateException dbException)
-                {
-                    MessageBox.Show(
-                        GetFullExceptionMessage(dbException),
-                        "Database Error",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-                }
-                catch (Exception exception)
-                {
-                    MessageBox.Show(
-                        GetFullExceptionMessage(exception),
-                        "Error Updating Asset",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-                }
-                finally
-                {
-                    enableUpdateAssetButton();
-                }
+                MessageBox.Show("The asset could not be found in the database.");
+                return;
             }
-            else
+            try
             {
-                MessageBox.Show("Asset not found.");
+                switch (dataGridView1.Columns[e.ColumnIndex].DataPropertyName)
+                {
+                    case nameof(Asset.name):
+                        databaseAsset.name = editedAsset.name.Trim();
+                        break;
+                    case nameof(Asset.model):
+                        databaseAsset.model = editedAsset.model == null
+                            ? null
+                            : editedAsset.model.Trim();
+                        break;
+                    case nameof(Asset.type):
+                        databaseAsset.type = editedAsset.type == null
+                            ? null
+                            : editedAsset.type.Trim();
+                        break;
+                    case nameof(Asset.manufacturer):
+                        databaseAsset.manufacturer = editedAsset.manufacturer == null
+                            ? null
+                            : editedAsset.manufacturer.Trim();
+                        break;
+                    case nameof(Asset.IP):
+                        databaseAsset.IP = editedAsset.IP == null
+                            ? null
+                            : editedAsset.IP.Trim();
+                        break;
+                    case nameof(Asset.eid):
+                        databaseAsset.eid = editedAsset.eid;
+                        break;
+                    case nameof(Asset.purchaseDate):
+                        databaseAsset.purchaseDate = editedAsset.purchaseDate;
+                        break;
+                    case nameof(Asset.notes):
+                        databaseAsset.notes = editedAsset.notes == null
+                            ? null
+                            : editedAsset.notes.Trim();
+                        break;
+                }
+                db.SaveChanges();
+                MessageBox.Show(
+                    "Asset updated successfully.",
+                    "Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
             }
-        }
-
-
-        private void assetIDInput_ValueChanged(object sender, EventArgs e)
-        {
-            // get asset id from numeric up down and check if it exists in db
-            // load the asset data into the update page 
-            int assetId = (int)assetIDInput.Value;
-            var asset = db.assets.FirstOrDefault(a => a.id == assetId);
-            if (asset != null)
+            catch (DbUpdateException dbException)
             {
-                // ENABLE INPUTS
-                updateAssetButton.Enabled = true;
-                updateDateTimeCheckBox.Enabled = true;
-                updateAssetNotesInput.Enabled = true;
-                UpdateAssetName.Enabled = true;
-                UpdateAssetListBox.Enabled = true;
-                //Console.Write("Asset found: " + asset.name);
-                // populate fields with asset data
-                UpdateAssetName.Text = asset.name;
-                updateAssetNotesInput.Text = asset.notes;
-                UpdateAssetListBox.Items.Clear();
-
-                // load employee list into listbox and select the employee that owns the asset
-                foreach (var employee in db.employees)
-                {
-                    UpdateAssetListBox.Items.Add(employee.eid + "\t" + employee.fname.Trim() + " " + employee.lname.Trim());
-                }
-
-                // select the employee that owns the asset in the listbox
-                UpdateAssetListBox.SelectedItem = asset.eid + "\t" + asset.employee.fname.Trim() + " " + asset.employee.lname.Trim();
-                if (asset.purchaseDate.HasValue)
-                {
-                    // purchase date set, use it
-                    updateDateTimeCheckBox.Checked = true;
-                    updateAssetDateTimePicker.Enabled = true;
-                    updateAssetDateTimePicker.Value = asset.purchaseDate.Value;
-                }
-                else
-                {
-                    // no purchase date set, disable date picker
-                    updateDateTimeCheckBox.Checked = false;
-                    updateAssetDateTimePicker.Enabled = false;
-                    updateAssetDateTimePicker.Value = DateTime.Now;
-                }
-
+                MessageBox.Show(
+                    GetFullExceptionMessage(dbException),
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                displayAssets_Click(null, null);
             }
-            else
+            catch (Exception exception)
             {
-                //Console.Write("Asset not found");
-                // clear fields if asset not found
-                updateAssetButton.Enabled = false;
-                updateDateTimeCheckBox.Enabled = false;
-                updateAssetNotesInput.Enabled = false;
-                UpdateAssetName.Enabled = false;
-
-
-
-                UpdateAssetName.Clear();
-                updateAssetNotesInput.Clear();
-                UpdateAssetListBox.Items.Clear();
-                UpdateAssetListBox.SelectedIndex = -1;
-                updateAssetDateTimePicker.Value = DateTime.Now;
+                MessageBox.Show(
+                    GetFullExceptionMessage(exception),
+                    "Error Updating Asset",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                displayAssets_Click(null, null);
             }
-
         }
         /* DELETE ASSET PAGE */
         private void deleteButton_click(object sender, EventArgs e)
@@ -521,11 +413,13 @@ namespace Asset_Tracking
             {
                 try
                 {
+                    // get asset id from combo box
                     //int assetId = int.Parse(idInput.Text.Trim());
                     int assetId = (int)deleteAssetComboBox.SelectedValue;
                     var assetToDelete = db.assets.FirstOrDefault(a => a.id == assetId);
                     if (assetToDelete != null)
                     {
+                        // delete asset from database
                         db.assets.Remove(assetToDelete);
                         db.SaveChanges();
                         MessageBox.Show("Asset deleted successfully!");
@@ -652,107 +546,23 @@ namespace Asset_Tracking
             throw new Exception("No active physical network adapter with an IPv4 address was found.");
         }
 
-        private void label7_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-
-
-
         /* MISC */
-        private void dataGridView1_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        private static string GetFullExceptionMessage(Exception exception)
         {
-            if (e.RowIndex < 0)
+            // show full error messages and not just it's title.
+            var messages = new System.Collections.Generic.List<string>();
+
+            while (exception != null)
             {
-                return;
+                messages.Add(exception.Message);
+                exception = exception.InnerException;
             }
-            Asset editedAsset = dataGridView1.Rows[e.RowIndex].DataBoundItem as Asset;
-            if (editedAsset == null)
-            {
-                return;
-            }
-            asset databaseAsset = db.assets
-                .SingleOrDefault(currentAsset => currentAsset.id == editedAsset.id);
-            if (databaseAsset == null)
-            {
-                MessageBox.Show("The asset could not be found in the database.");
-                return;
-            }
-            try
-            {
-                switch (dataGridView1.Columns[e.ColumnIndex].DataPropertyName)
-                {
-                    case nameof(Asset.name):
-                        databaseAsset.name = editedAsset.name.Trim();
-                        break;
-                    case nameof(Asset.model):
-                        databaseAsset.model = editedAsset.model == null
-                            ? null
-                            : editedAsset.model.Trim();
-                        break;
-                    case nameof(Asset.type):
-                        databaseAsset.type = editedAsset.type == null
-                            ? null
-                            : editedAsset.type.Trim();
-                        break;
-                    case nameof(Asset.manufacturer):
-                        databaseAsset.manufacturer = editedAsset.manufacturer == null
-                            ? null
-                            : editedAsset.manufacturer.Trim();
-                        break;
-                    case nameof(Asset.IP):
-                        databaseAsset.IP = editedAsset.IP == null
-                            ? null
-                            : editedAsset.IP.Trim();
-                        break;
-                    case nameof(Asset.eid):
-                        databaseAsset.eid = editedAsset.eid;
-                        break;
-                    case nameof(Asset.purchaseDate):
-                        databaseAsset.purchaseDate = editedAsset.purchaseDate;
-                        break;
-                    case nameof(Asset.notes):
-                        databaseAsset.notes = editedAsset.notes == null
-                            ? null
-                            : editedAsset.notes.Trim();
-                        break;
-                }
-                db.SaveChanges();
-                MessageBox.Show(
-                    "Asset updated successfully.",
-                    "Success",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-            }
-            catch (DbUpdateException dbException)
-            {
-                MessageBox.Show(
-                    GetFullExceptionMessage(dbException),
-                    "Database Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                displayAssets_Click(null, null);
-            }
-            catch (Exception exception)
-            {
-                MessageBox.Show(
-                    GetFullExceptionMessage(exception),
-                    "Error Updating Asset",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                displayAssets_Click(null, null);
-            }
+
+            string error = string.Join(
+                Environment.NewLine + Environment.NewLine,
+                messages);
+            Console.WriteLine(error);
+            return error;
         }
     }
 }

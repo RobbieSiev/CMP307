@@ -24,8 +24,7 @@ namespace Asset_Tracking
             this.db = db;
             InitializeComponent();
             addEmployee_Click(null, null);
-            // remove update employee tab, as it is no longer needed
-            UpdateEmployee.TabPages.Remove(UpdateEmployee.TabPages[2]);
+
         }
 
         private static string GetFullExceptionMessage(Exception exception)
@@ -107,20 +106,16 @@ namespace Asset_Tracking
             else if (UpdateEmployee.SelectedIndex == 2)
             {
                 //updateEmployee_Click(null, null);
-                var employee = db.employees
-    .Select(employee => new
-    {
-        employee.fname,
-        employee.lname,
-        employee.eid
-    })
-    .ToList()
-    .Select(employee => new
-    {
-        Text = $"{employee.fname} {employee.lname} ({employee.eid})",
-        Value = employee.eid
-    })
-    .ToList();
+                var employee = db.employees.Select(employee => 
+                new {
+                    employee.fname,
+                    employee.lname,
+                    employee.eid
+				}).ToList().Select(employee => 
+                new {
+		        Text = $"{employee.fname} {employee.lname} ({employee.eid})",
+		            Value = employee.eid
+	            }).ToList();
 
                 deleteEmployeeComboBox.DataSource = null;
                 deleteEmployeeComboBox.DisplayMember = "Text";
@@ -150,8 +145,11 @@ namespace Asset_Tracking
         {
             employeesList.Clear();
 
+
+            // load dept comboboxes
+            // allowed: Finance, HR, Operations, Sales, IT
             Department.DataSource = new List<string> { "Finance", "HR", "Operations", "Sales", "IT" };
-            
+
 
             foreach (var employee in db.employees.ToList())
             {
@@ -177,120 +175,7 @@ namespace Asset_Tracking
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = employeesList;
 
-
-            // load dept comboboxes
-            // allowed: Finance, HR, Operations, Sales, IT
-            
-
-
         }
-        // DISPLAY ALL EMPLOYEES IN TABLE
-        // clear the table
-        //displayListEmployees.Items.Clear();
-        //employeeTable.Controls.Clear();
-
-        // Add headers to the table layout panel
-        /*employeeTable.Controls.Add(new Label
-        {
-            Text = "ID",
-            AutoSize = true,
-            Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold),
-            Margin = new Padding(5)
-        });
-        employeeTable.Controls.Add(new Label
-        {
-            Text = "Name",
-            AutoSize = true,
-            Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold),
-            Margin = new Padding(5)
-        });
-        employeeTable.Controls.Add(new Label
-        {
-            Text = "EMail",
-            AutoSize = true,
-            Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold),
-            Margin = new Padding(5)
-        });
-        employeeTable.Controls.Add(new Label
-        {
-            Text = "Dept",
-            AutoSize = true,
-            Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold),
-            Margin = new Padding(5)
-        });
-        employeeTable.Controls.Add(new Label
-        {
-            Text = "Assets",
-            AutoSize = true,
-            Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold),
-            Margin = new Padding(5)
-        });*/
-
-        //try
-        //{
-        //    var employees = db.employees.ToList();
-
-        //displayListAssets.Items.Add("ID\tName\tEmployee\t\tPurchase Date\tNotes");
-        //foreach (var employee in employees)
-        //{
-        // display each asset in the table layout panel
-        /*
-        employeeTable.Controls.Add(new Label
-        {
-            Text = employee.eid.ToString(),
-            AutoSize = true,
-            Margin = new Padding(5)
-        });
-        employeeTable.Controls.Add(new Label
-        {
-            Text = employee.fname.Trim() + " " + employee.lname.Trim(),
-            AutoSize = true,
-            Margin = new Padding(5)
-        });
-        employeeTable.Controls.Add(new Label
-        {
-            // join fname and sname
-            Text = employee.email.Trim(),
-            AutoSize = true,
-            Margin = new Padding(5)
-        });
-        employeeTable.Controls.Add(new Label
-        {
-            // join fname and sname
-            Text = employee.dept.Trim(),
-            AutoSize = true,
-            Margin = new Padding(5)
-        });
-        employeeTable.Controls.Add(new Label
-        {
-            // display all assets assigned to the employee, separated by commas
-            Text = string.Join(", ", employee.assets.ToList().Select(a => a.name)),
-            AutoSize = true,
-            Margin = new Padding(5)
-        });
-        */
-        //        }
-        //    }
-        //    catch (DbUpdateException dbException)
-        //    {
-        //        // something wrong with db
-        //        MessageBox.Show(
-        //            GetFullExceptionMessage(dbException),
-        //            "Database Error",
-        //            MessageBoxButtons.OK,
-        //            MessageBoxIcon.Error);
-        //    }
-        //    catch (Exception exception)
-        //    {
-        //        // some other exception
-        //        MessageBox.Show(
-        //            GetFullExceptionMessage(exception),
-        //            "Error Adding Employee",
-        //            MessageBoxButtons.OK,
-        //            MessageBoxIcon.Error);
-        //    }
-        //}
-
         private void addEmployee_Click(object sender, EventArgs e)
         {
             // load comboboxes for department selection
@@ -300,11 +185,6 @@ namespace Asset_Tracking
             departmentComboBox.Items.Add("Operations");
             departmentComboBox.Items.Add("Sales");
             departmentComboBox.Items.Add("IT");
-        }
-
-        private void updateEmployee_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void addemployeeButton_Click(object sender, EventArgs e)
@@ -367,7 +247,7 @@ namespace Asset_Tracking
             {
                 return;
             }
-          
+
             Employee editedEmployee = dataGridView1.Rows[e.RowIndex].DataBoundItem as Employee;
             if (editedEmployee == null)
             {
@@ -376,7 +256,7 @@ namespace Asset_Tracking
             // check fields have data
             if (string.IsNullOrWhiteSpace(editedEmployee.fname) || string.IsNullOrWhiteSpace(editedEmployee.lname) || string.IsNullOrWhiteSpace(editedEmployee.email) || string.IsNullOrWhiteSpace(editedEmployee.dept) || string.IsNullOrWhiteSpace(editedEmployee.passwordHash))
             {
-                               MessageBox.Show("Please fill in all fields.");
+                MessageBox.Show("Please fill in all fields.");
                 displayEmployee_Click(null, null);
                 return;
             }
@@ -435,7 +315,7 @@ namespace Asset_Tracking
                     MessageBoxIcon.Error);
                 displayEmployee_Click(null, null);
             }
-        
-    }
+
+        }
     }
 }

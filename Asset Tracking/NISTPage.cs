@@ -38,13 +38,9 @@ namespace Asset_Tracking
             // properties for the datagridview
             // Object orientated! in thick scottish accent
             public string Cve { get; set; }
-
             public string PublishedDate { get; set; }
-
-            public string Severity { get; set; }
-
+            public string Severity { get; set; } 
             public string Description { get; set; }
-
             public string ReferenceUrl { get; set; }
         }
         private async void checkButton_Click(object sender, EventArgs e)
@@ -226,15 +222,5 @@ namespace Asset_Tracking
 
             return "No reference available";
         }
-        //private void ClearResultsTable()
-        //{
-            //while (tableLayoutPanel1.Controls.Count > 0)
-            //{
-            //    Control control = tableLayoutPanel1.Controls[0];
-
-            //    tableLayoutPanel1.Controls.RemoveAt(0);
-            //    control.Dispose();
-            //}
-        //}
     }
 }

@@ -32,7 +32,7 @@ namespace Asset_Tracking
             catch (Exception exception)
             {
                 // database is definitely inaccessible, show error message and exit
-                MessageBox.Show("Did you auth with firewall?", "Firewall?", MessageBoxButtons.OK,
+                MessageBox.Show("Did you auth with firewall?\r\nNo Assets found in DB", "Firewall?", MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 MessageBox.Show(
                     GetFullExceptionMessage(exception),

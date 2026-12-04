@@ -145,7 +145,6 @@
     <Compile Include="NISTPage.Designer.cs">
       <DependentUpon>NISTPage.cs</DependentUpon>
     </Compile>
-    <Compile Include="nvdJsonStuff.cs" />
     <Compile Include="software.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
