@@ -1,5 +1,24 @@
 # Git commit history
 
+commit e832dc9352888c6c2040f40eb2d703a6bc274bb7
+Merge: c6f8967 0f538c7
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796385707 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit c6f8967c5447a2677ed8e0cb0d797de2c0b58ca7
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796385705 +0000
+
+    software page now exists
+
+commit 0f538c7f3d6c8031dcc4e529368989bd9837ab64
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796384020 +0000
+
+    Update commit history [skip ci]
+
 commit 297ca854c93c79b9c2237a200b5d465f775ac97b
 Merge: b395e8d 0145c2d
 Author: Robbie Sievwright <2401087@abertay.ac.uk>
