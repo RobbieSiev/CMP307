@@ -37,7 +37,7 @@ namespace Asset_Tracking
                 mainPage.FormClosed += ChildForm_FormClosed;
                 mainPage.Show();
                 PasswordInput.Clear();
-                this.Hide();
+                Hide();
 
             }
             else

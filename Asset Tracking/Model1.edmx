@@ -19,6 +19,15 @@
           <Property Name="purchaseDate" Type="date" />
           <Property Name="notes" Type="varchar" MaxLength="255" />
         </EntityType>
+        <EntityType Name="assetSoftware">
+          <Key>
+            <PropertyRef Name="linkId" />
+          </Key>
+          <Property Name="assetID" Type="int" Nullable="false" />
+          <Property Name="softwareID" Type="int" Nullable="false" />
+          <Property Name="date" Type="date" Nullable="false" />
+          <Property Name="linkId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+        </EntityType>
         <EntityType Name="employee">
           <Key>
             <PropertyRef Name="eid" />
@@ -36,7 +45,6 @@
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="name" Type="varchar" MaxLength="32" Nullable="false" />
-          <Property Name="hid" Type="int" Nullable="false" />
           <Property Name="manufacturer" Type="varchar" MaxLength="50" />
           <Property Name="version" Type="varchar" MaxLength="32" />
           <Property Name="operatingSystem" Type="varchar" MaxLength="50" />
@@ -53,29 +61,46 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_software_hardware">
+        <Association Name="FK_assetSoftware_asset">
           <End Role="asset" Type="Self.asset" Multiplicity="1" />
-          <End Role="software" Type="Self.software" Multiplicity="*" />
+          <End Role="assetSoftware" Type="Self.assetSoftware" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="asset">
               <PropertyRef Name="id" />
             </Principal>
-            <Dependent Role="software">
-              <PropertyRef Name="hid" />
+            <Dependent Role="assetSoftware">
+              <PropertyRef Name="assetID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_assetSoftware_software">
+          <End Role="software" Type="Self.software" Multiplicity="1" />
+          <End Role="assetSoftware" Type="Self.assetSoftware" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="software">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="assetSoftware">
+              <PropertyRef Name="softwareID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
         <EntityContainer Name="dbModelStoreContainer">
           <EntitySet Name="asset" EntityType="Self.asset" Schema="CMP307" store:Type="Tables" />
+          <EntitySet Name="assetSoftware" EntityType="Self.assetSoftware" Schema="CMP307" store:Type="Tables" />
           <EntitySet Name="employee" EntityType="Self.employee" Schema="CMP307" store:Type="Tables" />
           <EntitySet Name="software" EntityType="Self.software" Schema="CMP307" store:Type="Tables" />
           <AssociationSet Name="FK_asset_employee" Association="Self.FK_asset_employee">
             <End Role="employee" EntitySet="employee" />
             <End Role="asset" EntitySet="asset" />
           </AssociationSet>
-          <AssociationSet Name="FK_software_hardware" Association="Self.FK_software_hardware">
+          <AssociationSet Name="FK_assetSoftware_asset" Association="Self.FK_assetSoftware_asset">
             <End Role="asset" EntitySet="asset" />
+            <End Role="assetSoftware" EntitySet="assetSoftware" />
+          </AssociationSet>
+          <AssociationSet Name="FK_assetSoftware_software" Association="Self.FK_assetSoftware_software">
             <End Role="software" EntitySet="software" />
+            <End Role="assetSoftware" EntitySet="assetSoftware" />
           </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -84,15 +109,20 @@
       <Schema Namespace="dbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityContainer Name="dbEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="assets" EntityType="dbModel.asset" />
+          <EntitySet Name="assetSoftwares" EntityType="dbModel.assetSoftware" />
           <EntitySet Name="employees" EntityType="dbModel.employee" />
           <EntitySet Name="softwares" EntityType="dbModel.software" />
           <AssociationSet Name="FK_asset_employee" Association="dbModel.FK_asset_employee">
             <End Role="employee" EntitySet="employees" />
             <End Role="asset" EntitySet="assets" />
           </AssociationSet>
-          <AssociationSet Name="FK_software_hardware" Association="dbModel.FK_software_hardware">
+          <AssociationSet Name="FK_assetSoftware_asset" Association="dbModel.FK_assetSoftware_asset">
             <End Role="asset" EntitySet="assets" />
+            <End Role="assetSoftware" EntitySet="assetSoftwares" />
+          </AssociationSet>
+          <AssociationSet Name="FK_assetSoftware_software" Association="dbModel.FK_assetSoftware_software">
             <End Role="software" EntitySet="softwares" />
+            <End Role="assetSoftware" EntitySet="assetSoftwares" />
           </AssociationSet>
         </EntityContainer>
         <EntityType Name="asset">
@@ -109,7 +139,18 @@
           <Property Name="purchaseDate" Type="DateTime" Precision="0" />
           <Property Name="notes" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="employee" Relationship="dbModel.FK_asset_employee" FromRole="asset" ToRole="employee" />
-          <NavigationProperty Name="softwares" Relationship="dbModel.FK_software_hardware" FromRole="asset" ToRole="software" />
+          <NavigationProperty Name="assetSoftwares" Relationship="dbModel.FK_assetSoftware_asset" FromRole="asset" ToRole="assetSoftware" />
+        </EntityType>
+        <EntityType Name="assetSoftware">
+          <Key>
+            <PropertyRef Name="linkId" />
+          </Key>
+          <Property Name="assetID" Type="Int32" Nullable="false" />
+          <Property Name="softwareID" Type="Int32" Nullable="false" />
+          <Property Name="date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="linkId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="asset" Relationship="dbModel.FK_assetSoftware_asset" FromRole="assetSoftware" ToRole="asset" />
+          <NavigationProperty Name="software" Relationship="dbModel.FK_assetSoftware_software" FromRole="assetSoftware" ToRole="software" />
         </EntityType>
         <EntityType Name="employee">
           <Key>
@@ -129,11 +170,10 @@
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="name" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
-          <Property Name="hid" Type="Int32" Nullable="false" />
           <Property Name="manufacturer" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="version" Type="String" MaxLength="32" FixedLength="false" Unicode="false" />
           <Property Name="operatingSystem" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="asset" Relationship="dbModel.FK_software_hardware" FromRole="software" ToRole="asset" />
+          <NavigationProperty Name="assetSoftwares" Relationship="dbModel.FK_assetSoftware_software" FromRole="software" ToRole="assetSoftware" />
         </EntityType>
         <Association Name="FK_asset_employee">
           <End Type="dbModel.employee" Role="employee" Multiplicity="1" />
@@ -147,15 +187,27 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_software_hardware">
+        <Association Name="FK_assetSoftware_asset">
           <End Type="dbModel.asset" Role="asset" Multiplicity="1" />
-          <End Type="dbModel.software" Role="software" Multiplicity="*" />
+          <End Type="dbModel.assetSoftware" Role="assetSoftware" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="asset">
               <PropertyRef Name="id" />
             </Principal>
-            <Dependent Role="software">
-              <PropertyRef Name="hid" />
+            <Dependent Role="assetSoftware">
+              <PropertyRef Name="assetID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_assetSoftware_software">
+          <End Type="dbModel.software" Role="software" Multiplicity="1" />
+          <End Type="dbModel.assetSoftware" Role="assetSoftware" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="software">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="assetSoftware">
+              <PropertyRef Name="softwareID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -180,6 +232,16 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="assetSoftwares">
+            <EntityTypeMapping TypeName="dbModel.assetSoftware">
+              <MappingFragment StoreEntitySet="assetSoftware">
+                <ScalarProperty Name="linkId" ColumnName="linkId" />
+                <ScalarProperty Name="date" ColumnName="date" />
+                <ScalarProperty Name="softwareID" ColumnName="softwareID" />
+                <ScalarProperty Name="assetID" ColumnName="assetID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="employees">
             <EntityTypeMapping TypeName="dbModel.employee">
               <MappingFragment StoreEntitySet="employee">
@@ -198,7 +260,6 @@
                 <ScalarProperty Name="operatingSystem" ColumnName="operatingSystem" />
                 <ScalarProperty Name="version" ColumnName="version" />
                 <ScalarProperty Name="manufacturer" ColumnName="manufacturer" />
-                <ScalarProperty Name="hid" ColumnName="hid" />
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>

@@ -14,13 +14,19 @@ namespace Asset_Tracking
     
     public partial class software
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public software()
+        {
+            this.assetSoftwares = new HashSet<assetSoftware>();
+        }
+    
         public int id { get; set; }
         public string name { get; set; }
-        public int hid { get; set; }
         public string manufacturer { get; set; }
         public string version { get; set; }
         public string operatingSystem { get; set; }
     
-        public virtual asset asset { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<assetSoftware> assetSoftwares { get; set; }
     }
 }

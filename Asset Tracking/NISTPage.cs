@@ -20,7 +20,6 @@ namespace Asset_Tracking
             // FORM
             InitializeComponent();
 
-            // use to be a table but due to memory leak or somehting, had to change it
             // set up the datagridview to bind to the vulnerabilities list
             dataGridView1.AutoGenerateColumns = false;
 
@@ -36,7 +35,7 @@ namespace Asset_Tracking
         private sealed class VulnerabilityRow
         {
             // properties for the datagridview
-            // Object orientated! in thick scottish accent
+            // each row in table is one of these
             public string Cve { get; set; }
             public string PublishedDate { get; set; }
             public string Severity { get; set; } 
@@ -45,6 +44,7 @@ namespace Asset_Tracking
         }
         private async void checkButton_Click(object sender, EventArgs e)
         {
+            // load cves for user input
             // Button clicked
             string input = softwareInput.Text.Trim();
 
@@ -52,7 +52,7 @@ namespace Asset_Tracking
             if (string.IsNullOrEmpty(input))
             {
                 MessageBox.Show(
-                    "Please enter a software name.",
+                    "Please enter a search term.",
                     "Input Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
@@ -93,6 +93,7 @@ namespace Asset_Tracking
                         string severity = GetSeverity(cve);
                         if (severity != "HIGH" && severity != "MEDIUM" && severity !="unknown")
                         {
+                            // ignore low severitiy
                             continue;
                         }
                         string publishedDate = GetPublishedDate(cve);

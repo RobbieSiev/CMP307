@@ -20,7 +20,8 @@ using System.Xml.Serialization;
 #region EDM Relationship Metadata
 
 [assembly: EdmRelationshipAttribute("dbModel", "FK_asset_employee", "employee", System.Data.Metadata.Edm.RelationshipMultiplicity.One, typeof(Asset_Tracking.employee), "asset", System.Data.Metadata.Edm.RelationshipMultiplicity.Many, typeof(Asset_Tracking.asset), true)]
-[assembly: EdmRelationshipAttribute("dbModel", "FK_software_hardware", "asset", System.Data.Metadata.Edm.RelationshipMultiplicity.One, typeof(Asset_Tracking.asset), "software", System.Data.Metadata.Edm.RelationshipMultiplicity.Many, typeof(Asset_Tracking.software), true)]
+[assembly: EdmRelationshipAttribute("dbModel", "FK_assetSoftware_asset", "asset", System.Data.Metadata.Edm.RelationshipMultiplicity.One, typeof(Asset_Tracking.asset), "assetSoftware", System.Data.Metadata.Edm.RelationshipMultiplicity.Many, typeof(Asset_Tracking.assetSoftware), true)]
+[assembly: EdmRelationshipAttribute("dbModel", "FK_assetSoftware_software", "software", System.Data.Metadata.Edm.RelationshipMultiplicity.One, typeof(Asset_Tracking.software), "assetSoftware", System.Data.Metadata.Edm.RelationshipMultiplicity.Many, typeof(Asset_Tracking.assetSoftware), true)]
 
 #endregion
 
@@ -91,6 +92,22 @@ namespace Asset_Tracking
         /// <summary>
         /// No Metadata Documentation available.
         /// </summary>
+        public ObjectSet<assetSoftware> assetSoftwares
+        {
+            get
+            {
+                if ((_assetSoftwares == null))
+                {
+                    _assetSoftwares = base.CreateObjectSet<assetSoftware>("assetSoftwares");
+                }
+                return _assetSoftwares;
+            }
+        }
+        private ObjectSet<assetSoftware> _assetSoftwares;
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
         public ObjectSet<employee> employees
         {
             get
@@ -130,6 +147,14 @@ namespace Asset_Tracking
         public void AddToassets(asset asset)
         {
             base.AddObject("assets", asset);
+        }
+    
+        /// <summary>
+        /// Deprecated Method for adding a new object to the assetSoftwares EntitySet. Consider using the .Add method of the associated ObjectSet&lt;T&gt; property instead.
+        /// </summary>
+        public void AddToassetSoftwares(assetSoftware assetSoftware)
+        {
+            base.AddObject("assetSoftwares", assetSoftware);
         }
     
         /// <summary>
@@ -460,18 +485,232 @@ namespace Asset_Tracking
         [XmlIgnoreAttribute()]
         [SoapIgnoreAttribute()]
         [DataMemberAttribute()]
-        [EdmRelationshipNavigationPropertyAttribute("dbModel", "FK_software_hardware", "software")]
-        public EntityCollection<software> softwares
+        [EdmRelationshipNavigationPropertyAttribute("dbModel", "FK_assetSoftware_asset", "assetSoftware")]
+        public EntityCollection<assetSoftware> assetSoftwares
         {
             get
             {
-                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedCollection<software>("dbModel.FK_software_hardware", "software");
+                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedCollection<assetSoftware>("dbModel.FK_assetSoftware_asset", "assetSoftware");
             }
             set
             {
                 if ((value != null))
                 {
-                    ((IEntityWithRelationships)this).RelationshipManager.InitializeRelatedCollection<software>("dbModel.FK_software_hardware", "software", value);
+                    ((IEntityWithRelationships)this).RelationshipManager.InitializeRelatedCollection<assetSoftware>("dbModel.FK_assetSoftware_asset", "assetSoftware", value);
+                }
+            }
+        }
+
+        #endregion
+
+    }
+    
+    /// <summary>
+    /// No Metadata Documentation available.
+    /// </summary>
+    [EdmEntityTypeAttribute(NamespaceName="dbModel", Name="assetSoftware")]
+    [Serializable()]
+    [DataContractAttribute(IsReference=true)]
+    public partial class assetSoftware : EntityObject
+    {
+        #region Factory Method
+    
+        /// <summary>
+        /// Create a new assetSoftware object.
+        /// </summary>
+        /// <param name="assetID">Initial value of the assetID property.</param>
+        /// <param name="softwareID">Initial value of the softwareID property.</param>
+        /// <param name="date">Initial value of the date property.</param>
+        /// <param name="linkId">Initial value of the linkId property.</param>
+        public static assetSoftware CreateassetSoftware(global::System.Int32 assetID, global::System.Int32 softwareID, global::System.DateTime date, global::System.Int32 linkId)
+        {
+            assetSoftware assetSoftware = new assetSoftware();
+            assetSoftware.assetID = assetID;
+            assetSoftware.softwareID = softwareID;
+            assetSoftware.date = date;
+            assetSoftware.linkId = linkId;
+            return assetSoftware;
+        }
+
+        #endregion
+
+        #region Simple Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Int32 assetID
+        {
+            get
+            {
+                return _assetID;
+            }
+            set
+            {
+                OnassetIDChanging(value);
+                ReportPropertyChanging("assetID");
+                _assetID = StructuralObject.SetValidValue(value, "assetID");
+                ReportPropertyChanged("assetID");
+                OnassetIDChanged();
+            }
+        }
+        private global::System.Int32 _assetID;
+        partial void OnassetIDChanging(global::System.Int32 value);
+        partial void OnassetIDChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Int32 softwareID
+        {
+            get
+            {
+                return _softwareID;
+            }
+            set
+            {
+                OnsoftwareIDChanging(value);
+                ReportPropertyChanging("softwareID");
+                _softwareID = StructuralObject.SetValidValue(value, "softwareID");
+                ReportPropertyChanged("softwareID");
+                OnsoftwareIDChanged();
+            }
+        }
+        private global::System.Int32 _softwareID;
+        partial void OnsoftwareIDChanging(global::System.Int32 value);
+        partial void OnsoftwareIDChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.DateTime date
+        {
+            get
+            {
+                return _date;
+            }
+            set
+            {
+                OndateChanging(value);
+                ReportPropertyChanging("date");
+                _date = StructuralObject.SetValidValue(value, "date");
+                ReportPropertyChanged("date");
+                OndateChanged();
+            }
+        }
+        private global::System.DateTime _date;
+        partial void OndateChanging(global::System.DateTime value);
+        partial void OndateChanged();
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [EdmScalarPropertyAttribute(EntityKeyProperty=true, IsNullable=false)]
+        [DataMemberAttribute()]
+        public global::System.Int32 linkId
+        {
+            get
+            {
+                return _linkId;
+            }
+            set
+            {
+                if (_linkId != value)
+                {
+                    OnlinkIdChanging(value);
+                    ReportPropertyChanging("linkId");
+                    _linkId = StructuralObject.SetValidValue(value, "linkId");
+                    ReportPropertyChanged("linkId");
+                    OnlinkIdChanged();
+                }
+            }
+        }
+        private global::System.Int32 _linkId;
+        partial void OnlinkIdChanging(global::System.Int32 value);
+        partial void OnlinkIdChanged();
+
+        #endregion
+
+        #region Navigation Properties
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [XmlIgnoreAttribute()]
+        [SoapIgnoreAttribute()]
+        [DataMemberAttribute()]
+        [EdmRelationshipNavigationPropertyAttribute("dbModel", "FK_assetSoftware_asset", "asset")]
+        public asset asset
+        {
+            get
+            {
+                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<asset>("dbModel.FK_assetSoftware_asset", "asset").Value;
+            }
+            set
+            {
+                ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<asset>("dbModel.FK_assetSoftware_asset", "asset").Value = value;
+            }
+        }
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [BrowsableAttribute(false)]
+        [DataMemberAttribute()]
+        public EntityReference<asset> assetReference
+        {
+            get
+            {
+                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<asset>("dbModel.FK_assetSoftware_asset", "asset");
+            }
+            set
+            {
+                if ((value != null))
+                {
+                    ((IEntityWithRelationships)this).RelationshipManager.InitializeRelatedReference<asset>("dbModel.FK_assetSoftware_asset", "asset", value);
+                }
+            }
+        }
+    
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [XmlIgnoreAttribute()]
+        [SoapIgnoreAttribute()]
+        [DataMemberAttribute()]
+        [EdmRelationshipNavigationPropertyAttribute("dbModel", "FK_assetSoftware_software", "software")]
+        public software software
+        {
+            get
+            {
+                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<software>("dbModel.FK_assetSoftware_software", "software").Value;
+            }
+            set
+            {
+                ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<software>("dbModel.FK_assetSoftware_software", "software").Value = value;
+            }
+        }
+        /// <summary>
+        /// No Metadata Documentation available.
+        /// </summary>
+        [BrowsableAttribute(false)]
+        [DataMemberAttribute()]
+        public EntityReference<software> softwareReference
+        {
+            get
+            {
+                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<software>("dbModel.FK_assetSoftware_software", "software");
+            }
+            set
+            {
+                if ((value != null))
+                {
+                    ((IEntityWithRelationships)this).RelationshipManager.InitializeRelatedReference<software>("dbModel.FK_assetSoftware_software", "software", value);
                 }
             }
         }
@@ -707,13 +946,11 @@ namespace Asset_Tracking
         /// </summary>
         /// <param name="id">Initial value of the id property.</param>
         /// <param name="name">Initial value of the name property.</param>
-        /// <param name="hid">Initial value of the hid property.</param>
-        public static software Createsoftware(global::System.Int32 id, global::System.String name, global::System.Int32 hid)
+        public static software Createsoftware(global::System.Int32 id, global::System.String name)
         {
             software software = new software();
             software.id = id;
             software.name = name;
-            software.hid = hid;
             return software;
         }
 
@@ -771,30 +1008,6 @@ namespace Asset_Tracking
         private global::System.String _name;
         partial void OnnameChanging(global::System.String value);
         partial void OnnameChanged();
-    
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
-        [EdmScalarPropertyAttribute(EntityKeyProperty=false, IsNullable=false)]
-        [DataMemberAttribute()]
-        public global::System.Int32 hid
-        {
-            get
-            {
-                return _hid;
-            }
-            set
-            {
-                OnhidChanging(value);
-                ReportPropertyChanging("hid");
-                _hid = StructuralObject.SetValidValue(value, "hid");
-                ReportPropertyChanged("hid");
-                OnhidChanged();
-            }
-        }
-        private global::System.Int32 _hid;
-        partial void OnhidChanging(global::System.Int32 value);
-        partial void OnhidChanged();
     
         /// <summary>
         /// No Metadata Documentation available.
@@ -878,34 +1091,18 @@ namespace Asset_Tracking
         [XmlIgnoreAttribute()]
         [SoapIgnoreAttribute()]
         [DataMemberAttribute()]
-        [EdmRelationshipNavigationPropertyAttribute("dbModel", "FK_software_hardware", "asset")]
-        public asset asset
+        [EdmRelationshipNavigationPropertyAttribute("dbModel", "FK_assetSoftware_software", "assetSoftware")]
+        public EntityCollection<assetSoftware> assetSoftwares
         {
             get
             {
-                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<asset>("dbModel.FK_software_hardware", "asset").Value;
-            }
-            set
-            {
-                ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<asset>("dbModel.FK_software_hardware", "asset").Value = value;
-            }
-        }
-        /// <summary>
-        /// No Metadata Documentation available.
-        /// </summary>
-        [BrowsableAttribute(false)]
-        [DataMemberAttribute()]
-        public EntityReference<asset> assetReference
-        {
-            get
-            {
-                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedReference<asset>("dbModel.FK_software_hardware", "asset");
+                return ((IEntityWithRelationships)this).RelationshipManager.GetRelatedCollection<assetSoftware>("dbModel.FK_assetSoftware_software", "assetSoftware");
             }
             set
             {
                 if ((value != null))
                 {
-                    ((IEntityWithRelationships)this).RelationshipManager.InitializeRelatedReference<asset>("dbModel.FK_software_hardware", "asset", value);
+                    ((IEntityWithRelationships)this).RelationshipManager.InitializeRelatedCollection<assetSoftware>("dbModel.FK_assetSoftware_software", "assetSoftware", value);
                 }
             }
         }

@@ -23,99 +23,44 @@ namespace Asset_Tracking
         {
             this.db = db;
             InitializeComponent();
+            // add employee default page
             addEmployee_Click(null, null);
 
         }
 
-        private static string GetFullExceptionMessage(Exception exception)
-        {
-            // show full error messages and not just it's title.
-            var messages = new System.Collections.Generic.List<string>();
-
-            while (exception != null)
-            {
-                messages.Add(exception.Message);
-                exception = exception.InnerException;
-            }
-            string error = string.Join(
-                Environment.NewLine + Environment.NewLine,
-                messages);
-
-            Console.WriteLine(error);
-            return error;
-        }
-
-        private void deleteButton_Click(object sender, EventArgs e)
-        {
-
-            var yesNo = MessageBox.Show("Are you sure you want to delete Employee?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (yesNo == DialogResult.Yes)
-            {
-                try
-                {
-                    //int employeeId = int.Parse(idInput.Text.Trim());
-                    int employeeId = (int)deleteEmployeeComboBox.SelectedValue;
-                    var employeeToDelete = db.employees.FirstOrDefault(a => a.eid == employeeId);
-                    if (employeeToDelete != null)
-                    {
-                        db.employees.Remove(employeeToDelete);
-                        db.SaveChanges();
-                        MessageBox.Show("Employee deleted successfully!");
-                    }
-                    else
-                    {
-                        MessageBox.Show("Employee not found.");
-                    }
-                }
-                catch (FormatException)
-                {
-                    MessageBox.Show("Please enter a valid Employee ID.");
-                }
-                catch (DbUpdateException dbException)
-                {
-                    MessageBox.Show(
-                        GetFullExceptionMessage(dbException),
-                        "Database Error",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-                }
-                catch (Exception exception)
-                {
-                    MessageBox.Show(
-                        GetFullExceptionMessage(exception),
-                        "Error Deleting Employee",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-                }
-            }
-        }
-
+        /* TAB PICKER */
         private void UpdateEmployee_SelectedIndexChanged(object sender, EventArgs e)
         {
             // select the tab
             // change page
             if (UpdateEmployee.SelectedIndex == 0)
             {
+                // add employee
                 addEmployee_Click(null, null);
             }
             else if (UpdateEmployee.SelectedIndex == 1)
             {
+                // display/update employee
                 displayEmployee_Click(null, null);
             }
             else if (UpdateEmployee.SelectedIndex == 2)
             {
-                //updateEmployee_Click(null, null);
-                var employee = db.employees.Select(employee => 
-                new {
+                // delete employee
+                // get a list of all employees
+                var employee = db.employees.Select(employee =>
+                new
+                {
                     employee.fname,
                     employee.lname,
                     employee.eid
-				}).ToList().Select(employee => 
-                new {
-		        Text = $"{employee.fname} {employee.lname} ({employee.eid})",
-		            Value = employee.eid
-	            }).ToList();
-
+                }).ToList().Select(employee =>
+                new
+                {
+                    // display fnam, lname and id in row of combobox
+                    Text = $"{employee.fname} {employee.lname} ({employee.eid})",
+                    Value = employee.eid
+                }).ToList();
+                // bind list to combobox
                 deleteEmployeeComboBox.DataSource = null;
                 deleteEmployeeComboBox.DisplayMember = "Text";
                 deleteEmployeeComboBox.ValueMember = "Value";
@@ -126,58 +71,10 @@ namespace Asset_Tracking
                 //deleteEmployee_Click(null, null);
             }
         }
-        private readonly BindingList<Employee> employeesList =
-    new BindingList<Employee>();
-
-        private sealed class Employee
-        {
-            // properties for the datagridview
-            // Object orientated! in thick scottish accent
-            public int eid { get; set; }
-            public string fname { get; set; }
-            public string lname { get; set; }
-            public string email { get; set; }
-            public string dept { get; set; }
-            public string passwordHash { get; set; }
-        }
-        private void displayEmployee_Click(object sender, EventArgs e)
-        {
-            employeesList.Clear();
-
-
-            // load dept comboboxes
-            // allowed: Finance, HR, Operations, Sales, IT
-            Department.DataSource = new List<string> { "Finance", "HR", "Operations", "Sales", "IT" };
-
-
-            foreach (var employee in db.employees.ToList())
-            {
-                employeesList.Add(new Employee
-                {
-                    eid = employee.eid,
-                    fname = employee.fname.Trim(),
-                    lname = employee.lname.Trim(),
-                    email = employee.email.Trim(),
-                    dept = employee.dept.Trim(),
-                    passwordHash = "********"//employee.passwordHash?.Trim()
-                });
-            }
-
-            dataGridView1.AutoGenerateColumns = false;
-
-            ID.DataPropertyName = nameof(Employee.eid);
-            Firstname.DataPropertyName = nameof(Employee.fname);
-            Surname.DataPropertyName = nameof(Employee.lname);
-            Email.DataPropertyName = nameof(Employee.email);
-            Department.DataPropertyName = nameof(Employee.dept);
-            password.DataPropertyName = nameof(Employee.passwordHash);
-            dataGridView1.DataSource = null;
-            dataGridView1.DataSource = employeesList;
-
-        }
+        /* ADD EMPLOYEE */
         private void addEmployee_Click(object sender, EventArgs e)
         {
-            // load comboboxes for department selection
+            // load combobox for department selection
             departmentComboBox.Items.Clear();
             departmentComboBox.Items.Add("Finance");
             departmentComboBox.Items.Add("HR");
@@ -188,11 +85,14 @@ namespace Asset_Tracking
 
         private void addemployeeButton_Click(object sender, EventArgs e)
         {
+            // ADD EMPLOYEE BUTTON
+            // check fields have data
             if (string.IsNullOrWhiteSpace(employeeFNameInput.Text) || string.IsNullOrWhiteSpace(employeeSurnameInput.Text) || string.IsNullOrWhiteSpace(employeeEmailInput.Text) || string.IsNullOrWhiteSpace(employeePassword.Text))
             {
                 MessageBox.Show("Please fill in all fields.");
                 return;
             }
+            // check valid email
             if (employeeEmailInput.Text.Contains("@") && employeeEmailInput.Text.Contains("."))
             {
                 MessageBox.Show("Please enter a valid email address.");
@@ -202,6 +102,7 @@ namespace Asset_Tracking
             // add employee to db
             try
             {
+                // create new employee object
                 var newEmployee = new employee
                 {
                     fname = employeeFNameInput.Text.Trim(),
@@ -238,15 +139,70 @@ namespace Asset_Tracking
                     MessageBoxIcon.Error);
             }
         }
+        /* END ADD EMPLOYEE */
 
+
+        /* DISPLAY/UPDATE employee */
+        private readonly BindingList<Employee> employeesList =
+new BindingList<Employee>();
+
+        private sealed class Employee
+        {
+            // properties for the datagridview
+            // each employee row is one of these
+            public int eid { get; set; }
+            public string fname { get; set; }
+            public string lname { get; set; }
+            public string email { get; set; }
+            public string dept { get; set; }
+            public string passwordHash { get; set; }
+        }
+        private void displayEmployee_Click(object sender, EventArgs e)
+        {
+            // DISPLAY EMPLOYEES
+            employeesList.Clear();
+
+
+            // load dept comboboxes
+            // allowed: Finance, HR, Operations, Sales, IT
+            Department.DataSource = new List<string> { "Finance", "HR", "Operations", "Sales", "IT" };
+
+            // for each employee
+            foreach (var employee in db.employees.ToList())
+            {
+                // add to data grid
+                employeesList.Add(new Employee
+                {
+                    eid = employee.eid,
+                    fname = employee.fname.Trim(),
+                    lname = employee.lname.Trim(),
+                    email = employee.email.Trim(),
+                    dept = employee.dept.Trim(),
+                    passwordHash = "********"//employee.passwordHash.Trim()
+                });
+            }
+            // bind to grid view
+            dataGridView1.AutoGenerateColumns = false;
+
+            ID.DataPropertyName = nameof(Employee.eid);
+            Firstname.DataPropertyName = nameof(Employee.fname);
+            Surname.DataPropertyName = nameof(Employee.lname);
+            Email.DataPropertyName = nameof(Employee.email);
+            Department.DataPropertyName = nameof(Employee.dept);
+            password.DataPropertyName = nameof(Employee.passwordHash);
+            dataGridView1.DataSource = null;
+            dataGridView1.DataSource = employeesList;
+
+        }
         private void dataGridView1_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
+            // UPDATE EMPLOYEE
 
             if (e.RowIndex < 0)
             {
                 return;
             }
-
+            // get row from grid
             Employee editedEmployee = dataGridView1.Rows[e.RowIndex].DataBoundItem as Employee;
             if (editedEmployee == null)
             {
@@ -259,6 +215,7 @@ namespace Asset_Tracking
                 displayEmployee_Click(null, null);
                 return;
             }
+            // select employee from database
             employee databaseEmployee = db.employees.SingleOrDefault(currentEmployee => currentEmployee.eid == editedEmployee.eid);
             if (databaseEmployee == null)
             {
@@ -267,6 +224,7 @@ namespace Asset_Tracking
             }
             try
             {
+                // loop through each property in grid and set db version to be equal
                 switch (dataGridView1.Columns[e.ColumnIndex].DataPropertyName)
                 {
                     case nameof(Employee.eid):
@@ -286,7 +244,7 @@ namespace Asset_Tracking
                         break;
                     case nameof(Employee.passwordHash):
                         // Hash the password before saving it to the database
-                        databaseEmployee.passwordHash = BCrypt.Net.BCrypt.HashPassword(editedEmployee.passwordHash.Trim());// 
+                        databaseEmployee.passwordHash = BCrypt.Net.BCrypt.HashPassword(editedEmployee.passwordHash.Trim());
                         break;
                 }
                 db.SaveChanges();
@@ -315,6 +273,71 @@ namespace Asset_Tracking
                 displayEmployee_Click(null, null);
             }
 
+        }
+        /* END DISPLAY/UPDATE EMPLOYEE */
+        /* DELETE EMPLOYEE */
+
+
+        private void deleteButton_Click(object sender, EventArgs e)
+        {
+            // ask user if they are sure they want to delete an employee
+            var yesNo = MessageBox.Show("Are you sure you want to delete Employee?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (yesNo == DialogResult.Yes)
+            {
+                try
+                {
+                    // get employee id from picker
+                    int employeeId = (int)deleteEmployeeComboBox.SelectedValue;
+                    // select employee
+                    var employeeToDelete = db.employees.FirstOrDefault(a => a.eid == employeeId);
+                    if (employeeToDelete != null)
+                    {
+                        // kill them
+                        db.employees.Remove(employeeToDelete);
+                        db.SaveChanges();
+                        MessageBox.Show("Employee deleted successfully!");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Employee not found.");
+                    }
+                }
+                catch (DbUpdateException dbException)
+                {
+                    MessageBox.Show(
+                        GetFullExceptionMessage(dbException),
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+                catch (Exception exception)
+                {
+                    MessageBox.Show(
+                        GetFullExceptionMessage(exception),
+                        "Error Deleting Employee",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+        }
+        /* END DELETE EMPLOYEE */
+        /* MISC */
+        private static string GetFullExceptionMessage(Exception exception)
+        {
+            // show full error messages and not just it's title.
+            var messages = new System.Collections.Generic.List<string>();
+
+            while (exception != null)
+            {
+                messages.Add(exception.Message);
+                exception = exception.InnerException;
+            }
+            string error = string.Join(
+                Environment.NewLine + Environment.NewLine,
+                messages);
+
+            Console.WriteLine(error);
+            return error;
         }
     }
 }

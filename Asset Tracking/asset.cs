@@ -17,7 +17,7 @@ namespace Asset_Tracking
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public asset()
         {
-            this.softwares = new HashSet<software>();
+            this.assetSoftwares = new HashSet<assetSoftware>();
         }
     
         public int id { get; set; }
@@ -32,6 +32,6 @@ namespace Asset_Tracking
     
         public virtual employee employee { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<software> softwares { get; set; }
+        public virtual ICollection<assetSoftware> assetSoftwares { get; set; }
     }
 }

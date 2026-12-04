@@ -45,12 +45,10 @@ namespace Asset_Tracking
             {
                 displayAssets_Click(null, null);
             }
-            
+
             else if (AssetPageTab.SelectedIndex == 2)
             {
-                // updateAssets_Click(null, null);
-                // }
-                // else if (AssetPageTab.SelectedIndex == 3) {
+                // list all assets in delete combobox
                 var assets = db.assets
                     .Select(asset => new
                     {
@@ -248,14 +246,17 @@ namespace Asset_Tracking
                 purchaseDatePicker.Enabled = false;
             }
         }
-        /* DISPLAY ASSETS*/
+        /* END Add assets */
+
+
+        /* DISPLAY/UPDATE ASSETS*/
         private readonly BindingList<Asset> assetsList =
     new BindingList<Asset>();
 
         private sealed class Asset
         {
             // properties for the datagridview
-            // Object orientated! in thick scottish accent
+            // each asset is displayed in a row
             public int id { get; set; }
             public string name { get; set; }
             public string model { get; set; }
@@ -267,8 +268,10 @@ namespace Asset_Tracking
             public DateTime? purchaseDate { get; set; }
             public string? notes { get; set; }
         }
+
         private void displayAssets_Click(object sender, EventArgs e)
         {
+            // get all employees and display them in combobox on datagrid
             var employeeOptions = db.employees
                 .ToList()
                 .Select(employee => new
@@ -320,6 +323,7 @@ namespace Asset_Tracking
             dataGridView1.DataSource = assetsList;
         }
 
+        /* Update assets by editing cells in display grid */
 
         private void dataGridView1_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
@@ -328,11 +332,13 @@ namespace Asset_Tracking
             {
                 return;
             }
+            // if row has been changed 
             Asset editedAsset = dataGridView1.Rows[e.RowIndex].DataBoundItem as Asset;
             if (editedAsset == null)
             {
                 return;
             }
+            // select it in database
             asset databaseAsset = db.assets
                 .SingleOrDefault(currentAsset => currentAsset.id == editedAsset.id);
             if (databaseAsset == null)
@@ -342,41 +348,37 @@ namespace Asset_Tracking
             }
             try
             {
+                // go through each property of the row and set the db version equal to user version
                 switch (dataGridView1.Columns[e.ColumnIndex].DataPropertyName)
                 {
+                    // set database version equal to version the user left on datagrid
                     case nameof(Asset.name):
                         databaseAsset.name = editedAsset.name.Trim();
                         break;
                     case nameof(Asset.model):
-                        databaseAsset.model = editedAsset.model == null
-                            ? null
-                            : editedAsset.model.Trim();
+                        databaseAsset.model = editedAsset.model.Trim();
                         break;
                     case nameof(Asset.type):
-                        databaseAsset.type = editedAsset.type == null
-                            ? null
-                            : editedAsset.type.Trim();
+                        databaseAsset.type = editedAsset.type.Trim();
                         break;
                     case nameof(Asset.manufacturer):
-                        databaseAsset.manufacturer = editedAsset.manufacturer == null
-                            ? null
-                            : editedAsset.manufacturer.Trim();
+                        databaseAsset.manufacturer = editedAsset.manufacturer.Trim();
                         break;
                     case nameof(Asset.IP):
-                        databaseAsset.IP = editedAsset.IP == null
-                            ? null
-                            : editedAsset.IP.Trim();
+                        databaseAsset.IP = editedAsset.IP.Trim();
                         break;
                     case nameof(Asset.eid):
                         databaseAsset.eid = editedAsset.eid;
                         break;
                     case nameof(Asset.purchaseDate):
-                        databaseAsset.purchaseDate = editedAsset.purchaseDate;
+                        // date may be null
+                        databaseAsset.purchaseDate = editedAsset.purchaseDate == null?
+                            null : editedAsset.purchaseDate;
                         break;
                     case nameof(Asset.notes):
-                        databaseAsset.notes = editedAsset.notes == null
-                            ? null
-                            : editedAsset.notes.Trim();
+                        // notes may be null
+                        databaseAsset.notes = editedAsset.notes == null ?
+                            null : editedAsset.notes.Trim();
                         break;
                 }
                 db.SaveChanges();
@@ -405,17 +407,43 @@ namespace Asset_Tracking
                 displayAssets_Click(null, null);
             }
         }
+        /* END display/update page */
+
+
         /* DELETE ASSET PAGE */
         private void deleteButton_click(object sender, EventArgs e)
         {
-            var yesNo = MessageBox.Show("Are you sure you want to delete Asset?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            // DLEETE SOftware
+            // check if asset has software linked to it
+            var yesNo = DialogResult.None;
+            var softwareLinkedToAsset = db.assetSoftwares
+                .Where(link => link.assetID == (int)deleteAssetComboBox.SelectedValue)
+                .ToList();
+
+            if (softwareLinkedToAsset.Any())
+            {
+                // There is software linked to asset, ask user if ok to delete links too
+                yesNo = MessageBox.Show("Software is linked to this asset.\r\nDo you want to remove the links to the software?", "Error", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (yesNo == DialogResult.No)
+                    // cannot delete asset if links are not removed aswell
+                    return;
+            }
+            // no software linked or user ok with deleting links
+            // double check user ok with deletion
+            yesNo = MessageBox.Show("Are you sure you want to delete Asset?", "Confirm Deletion", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (yesNo == DialogResult.Yes)
             {
                 try
                 {
                     // get asset id from combo box
-                    //int assetId = int.Parse(idInput.Text.Trim());
                     int assetId = (int)deleteAssetComboBox.SelectedValue;
+
+                    // remove (any) links to software before deleting asset
+                    foreach (var link in softwareLinkedToAsset)
+                    {
+                        db.assetSoftwares.Remove(link);
+                    }
+
                     var assetToDelete = db.assets.FirstOrDefault(a => a.id == assetId);
                     if (assetToDelete != null)
                     {
@@ -423,16 +451,11 @@ namespace Asset_Tracking
                         db.assets.Remove(assetToDelete);
                         db.SaveChanges();
                         MessageBox.Show("Asset deleted successfully!");
-                        //idInput.Clear();
                     }
                     else
                     {
                         MessageBox.Show("Asset not found.");
                     }
-                }
-                catch (FormatException)
-                {
-                    MessageBox.Show("Please enter a valid Asset ID.");
                 }
                 catch (DbUpdateException dbException)
                 {
@@ -452,6 +475,9 @@ namespace Asset_Tracking
                 }
             }
         }
+        /* END DELETE ASSET */
+
+
         /* HARDWARE INFO */
         public static string GetSystemManufacturer()
         {

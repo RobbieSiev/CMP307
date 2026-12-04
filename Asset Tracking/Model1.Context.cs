@@ -28,5 +28,6 @@ namespace Asset_Tracking
         public virtual DbSet<asset> assets { get; set; }
         public virtual DbSet<employee> employees { get; set; }
         public virtual DbSet<software> software { get; set; }
+        public virtual DbSet<assetSoftware> assetSoftwares { get; set; }
     }
 }
