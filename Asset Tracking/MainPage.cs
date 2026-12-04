@@ -96,5 +96,15 @@ namespace Asset_Tracking
             nistPage.FormClosed += ChildForm_FormClosed;
             nistPage.Show();
         }
+
+        private void editSoftwareButton_Click(object sender, EventArgs e)
+        {
+            var editSoftwareForm = new SoftwarePage(db);
+            editSoftwareForm.FormClosed += ChildForm_FormClosed;
+            editSoftwareForm.Show();
+            Hide();
+
+
+        }
     }
 }

@@ -77,6 +77,7 @@
             this.editSoftwareButton.TabIndex = 3;
             this.editSoftwareButton.Text = "Edit Software";
             this.editSoftwareButton.UseVisualStyleBackColor = true;
+            this.editSoftwareButton.Click += new System.EventHandler(this.editSoftwareButton_Click);
             // 
             // cveButon
             // 

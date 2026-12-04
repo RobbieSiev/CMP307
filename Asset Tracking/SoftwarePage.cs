@@ -23,6 +23,19 @@ namespace Asset_Tracking
             this.db = db;
             InitializeComponent();
             AddSoftware_Click(null, null);
+
+            var assets = db.assets
+    .Select(asset => new
+    {
+        Text = asset.name + " (" + asset.id + ")",
+        Value = asset.id
+    })
+    .ToList();
+
+            hardwareListBox.DataSource = null;
+            hardwareListBox.DisplayMember = "Text";
+            hardwareListBox.ValueMember = "Value";
+            hardwareListBox.DataSource = assets;
         }
 
         private void SoftwarePageTab_SelectedIndexChanged(object sender, EventArgs e)
@@ -68,12 +81,49 @@ namespace Asset_Tracking
 
         private void addSoftwareButton_Click(object sender, EventArgs e)
         {
-
+            // add software to database
+            try
+            {
+                var newSoftware = new software
+                {
+                    name = assetNameInput.Text.Trim(),
+                    manufacturer = manufacturerInput.Text.Trim(),
+                    version = versionInput.Text.Trim(),
+                    operatingSystem = osInput.Text.Trim(),
+                    hid = (int)hardwareListBox.SelectedValue
+                };
+                db.software.Add(newSoftware);
+                db.SaveChanges();
+                MessageBox.Show("Software added successfully!");
+                // clear input fields
+                assetNameInput.Clear();
+                manufacturerInput.Clear();
+                versionInput.Clear();
+                osInput.Clear();
+            }
+            catch (DbUpdateException dbException)
+            {
+                MessageBox.Show(
+                    GetFullExceptionMessage(dbException),
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(
+                    GetFullExceptionMessage(exception),
+                    "Error Adding Software",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void AddSoftware_Click(object sender, EventArgs e)
         {
 
+
+            UpdateAddButtonState();
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -159,6 +209,10 @@ namespace Asset_Tracking
             public int id { get; set; }
             public string name { get; set; }
             public string manufacturer { get; set; }
+            public string operatingSystem { get; set; }
+            public string version { get; set; }
+            public int hid { get; set; }
+
         }
         private void displaySoftware_Click(object sender, EventArgs e)
         {
@@ -172,6 +226,9 @@ namespace Asset_Tracking
                     id = software.id,
                     name = software.name.Trim(),
                     manufacturer = software.manufacturer.Trim(),
+                    operatingSystem = software.operatingSystem.Trim(),
+                    version = software.version.Trim(),  
+                    hid = software.hid
                 });
             }
 
@@ -179,11 +236,49 @@ namespace Asset_Tracking
 
             // set the DataPropertyName for each column to match the property names of the software class
             ID.DataPropertyName = nameof(software.id);
+            Name.DataPropertyName = nameof(software.name);  
+            Manufacturer.DataPropertyName = nameof(software.manufacturer);
+            OperatingSystem.DataPropertyName = nameof(software.operatingSystem); 
+            Version.DataPropertyName = nameof(software.version);
+            HID.DataPropertyName = nameof(software.hid);
+
 
             // bind the BindingList to the DataGridView
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = softwareList;
 
+        }
+
+        private void SoftwarePage_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void hardwareListBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Input_TextChanged(object sender, EventArgs e)
+        {
+            UpdateAddButtonState();
+        }
+
+        private void HardwareListBox_ItemCheck(object sender, ItemCheckEventArgs e)
+        {
+            UpdateAddButtonState();
+        }
+
+        private void UpdateAddButtonState()
+        {
+            bool hasInput =
+                !string.IsNullOrWhiteSpace(assetNameInput.Text) &&
+                !string.IsNullOrWhiteSpace(manufacturerInput.Text) &&
+                !string.IsNullOrWhiteSpace(versionInput.Text) &&
+                !string.IsNullOrWhiteSpace(osInput.Text);
+
+            //addSoftwareButton.Enabled =
+            //    hasInput && hardwareListBox.CheckedItems.Count > 0;
         }
     }
 }
