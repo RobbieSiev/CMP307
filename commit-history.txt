@@ -1,5 +1,25 @@
 # Git commit history
 
+commit 297ca854c93c79b9c2237a200b5d465f775ac97b
+Merge: b395e8d 0145c2d
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796384004 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit b395e8d11adbe880437793ed1e55dbeba9dc2c21
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796384002 +0000
+
+    cleaned up code.
+    also made it so when the mainForm is closed. the Login form reappears. So another user can login.
+
+commit 0145c2d92967a446b9d586feeb953ca981b90142
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796323321 +0000
+
+    Update commit history [skip ci]
+
 commit e290e7740583f2ef4712aa831d25001da64aeb2b
 Author: Robbie Sievwright <2401087@abertay.ac.uk>
 Date:   1796323291 +0000
