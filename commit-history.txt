@@ -1,5 +1,29 @@
 # Git commit history
 
+commit e290e7740583f2ef4712aa831d25001da64aeb2b
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796323291 +0000
+
+    asset page now uses datagrid view to display assets
+    employee page now uses datagrid view to display employeea
+    NIST page uses datagridview to display CVE's
+    
+    asset page now collects hardware info, not mainform
+    asset page now displays/adds/updates hardware info for asset
+    
+    employee page now allows user to change passwords and departments (IT users)
+    
+    asset & employee pages now use combo boxes for inputs that can only be fixed values such as Departments, Id's etc
+    CVE button and edit employee buttons only show for IT users
+    
+    Need to remove leftover code from previous version that used tables instead of datagrid views. also need to remove textboxes and listboxes that were replaces by comboboxes
+
+commit 41ff63e5b0282ffefdab58daafca506dc7b163be
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796301031 +0000
+
+    Update commit history [skip ci]
+
 commit a5e81ecbaf9d630009edaf3fd41baf1d29ec1b80
 Merge: 9179cb1 7e8426e
 Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
