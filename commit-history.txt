@@ -1,5 +1,32 @@
 # Git commit history
 
+commit 887103962d7c29f7776cb2bcf98c6f0c95c933c3
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796411371 +0000
+
+    Added a junction table between asset and software so 1 software can have many assets using it and 1 asset can use many software
+    Many - Many relationship.
+    Linking table has date column, so when a new link is created, the dat should be stored.
+    
+    This required making a new tab on software tab to show a list of software that has all of the software using it displayed.
+    
+    As an asset/software cannot be deleted from db if something is linked to it, delete pages now ask user if the link between asset & software can be deleted and carrys out deletion properly.
+    
+    Moved a lot of code around to make it easier to find things.
+    
+    Todo:
+    Need to implement edit software functionality and also adding new links after a software has been created.
+    
+    Need to collect OS, Manufacturer and Version for software page.
+    
+    Need to limit non-IT users to only their assets.
+
+commit 054d2fe9d3c1d37dbffb81e8aa4c5cd3f6339a10
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796398799 +0000
+
+    Update commit history [skip ci]
+
 commit 71d13e73b90f5fd58bde8a94276146bac4eefdd0
 Author: Robbie Sievwright Uni <2401087@abertay.ac.uk>
 Date:   1796398788 +0000
