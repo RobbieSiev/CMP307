@@ -7,6 +7,7 @@ using System.Data.Entity.Infrastructure;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Management;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
@@ -204,13 +205,54 @@ namespace Asset_Tracking
             hardwareListBox.DisplayMember = nameof(HardwareOption.Text);
             hardwareListBox.ValueMember = nameof(HardwareOption.Value);
             hardwareListBox.DataSource = assets;
-
+            // get os and version from pc and load into inputs
+            // wrongly assumes Windows NT 
+            //osInput.Text= Environment.OSVersion.ToString();
+            //versionInput.Text = Environment.OSVersion.Version.ToString();
+            osInput.Text = getOSVersion(); 
+            versionInput.Text = getOSVersionVersion();
             // enable/disable add button
             UpdateAddButtonState();
         }
         private void hardwareListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             UpdateAddButtonState();
+        }
+        private string getOSVersion()
+        {
+            string r = "";
+            using (ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_OperatingSystem"))
+            {
+                ManagementObjectCollection information = searcher.Get();
+                if (information != null)
+                {
+                    foreach (ManagementObject obj in information)
+                    {
+                        r = obj["Caption"].ToString() + " - " + obj["OSArchitecture"].ToString();
+                    }
+                }
+                r = r.Replace("NT 5.1.2600", "XP");
+                r = r.Replace("NT 5.2.3790", "Server 2003");
+                //MessageBox.Show(r);
+            }
+            return r;
+        }
+        private string getOSVersionVersion()
+        {
+            // get update number from registry
+            string r = "";
+            using (ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_OperatingSystem"))
+            {
+                ManagementObjectCollection information = searcher.Get();
+                if (information != null)
+                {
+                    foreach (ManagementObject obj in information)
+                    {
+                        r = obj["Version"].ToString();
+                    }
+                }
+            }
+            return r;
         }
 
         private void UpdateAddButtonState()

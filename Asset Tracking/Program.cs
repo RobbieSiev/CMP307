@@ -21,24 +21,25 @@ namespace Asset_Tracking
             {
                 // check if db is accessable
                 db = DatabaseConnection.CreateContext();
-
-                if (!db.assets.Any())
+                
+                if (!db.employees.Any())
                 {
                     // Database is probably inaccessible
-                    throw new Exception("Asset table is empty or inaccessible. Auth with firewall.\nIf table is actually empty, ignore");
+                    throw new Exception("Employee table is empty or inaccessible. Auth with firewall.\nIf table is actually empty, ignore");
                 }
 
             }
             catch (Exception exception)
             {
                 // database is definitely inaccessible, show error message and exit
-                MessageBox.Show("Did you auth with firewall?\r\nNo Assets found in DB", "Firewall?", MessageBoxButtons.OK,
+                MessageBox.Show("Did you auth with firewall?\r\nNo Employees found in DB", "Firewall?", MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 MessageBox.Show(
                     GetFullExceptionMessage(exception),
                     "Database Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+                return;
             }
             // show login form
             Application.Run(new LoginForm(db));
