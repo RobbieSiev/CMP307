@@ -29,10 +29,12 @@
         private void InitializeComponent()
         {
             this.deleteEmployee = new System.Windows.Forms.TabPage();
+            this.label8 = new System.Windows.Forms.Label();
             this.deleteEmployeeComboBox = new System.Windows.Forms.ComboBox();
             this.employeeIDLabel = new System.Windows.Forms.Label();
             this.deleteButton = new System.Windows.Forms.Button();
             this.displayEmployee = new System.Windows.Forms.TabPage();
+            this.label7 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Firstname = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -41,6 +43,8 @@
             this.Department = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.password = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.AddEmployee = new System.Windows.Forms.TabPage();
+            this.label6 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
             this.departmentComboBox = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -53,10 +57,6 @@
             this.nameOfItemLabel = new System.Windows.Forms.Label();
             this.addemployeeButton = new System.Windows.Forms.Button();
             this.UpdateEmployee = new System.Windows.Forms.TabControl();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
             this.deleteEmployee.SuspendLayout();
             this.displayEmployee.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -77,6 +77,16 @@
             this.deleteEmployee.TabIndex = 3;
             this.deleteEmployee.Text = "Delete Employee";
             this.deleteEmployee.UseVisualStyleBackColor = true;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Location = new System.Drawing.Point(147, 44);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(256, 37);
+            this.label8.TabIndex = 4;
+            this.label8.Text = "Delete Employee";
             // 
             // deleteEmployeeComboBox
             // 
@@ -122,6 +132,15 @@
             this.displayEmployee.Text = "Display Employee";
             this.displayEmployee.UseVisualStyleBackColor = true;
             this.displayEmployee.Click += new System.EventHandler(this.displayEmployee_Click);
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(316, 342);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(233, 13);
+            this.label7.TabIndex = 2;
+            this.label7.Text = "You can edit employee details by changing cells";
             // 
             // dataGridView1
             // 
@@ -205,6 +224,24 @@
             this.AddEmployee.Text = "Add Employee";
             this.AddEmployee.UseVisualStyleBackColor = true;
             this.AddEmployee.Click += new System.EventHandler(this.addEmployee_Click);
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(156, 2);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(243, 24);
+            this.label6.TabIndex = 12;
+            this.label6.Text = "Enter new employee details";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(417, 155);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(0, 13);
+            this.label5.TabIndex = 11;
             // 
             // departmentComboBox
             // 
@@ -298,7 +335,6 @@
             // 
             // addemployeeButton
             // 
-            this.addemployeeButton.Enabled = false;
             this.addemployeeButton.Location = new System.Drawing.Point(251, 316);
             this.addemployeeButton.Margin = new System.Windows.Forms.Padding(2);
             this.addemployeeButton.Name = "addemployeeButton";
@@ -320,43 +356,6 @@
             this.UpdateEmployee.Size = new System.Drawing.Size(562, 386);
             this.UpdateEmployee.TabIndex = 1;
             this.UpdateEmployee.SelectedIndexChanged += new System.EventHandler(this.UpdateEmployee_SelectedIndexChanged);
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(417, 155);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(0, 13);
-            this.label5.TabIndex = 11;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(156, 2);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(243, 24);
-            this.label6.TabIndex = 12;
-            this.label6.Text = "Enter new employee details";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(316, 342);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(233, 13);
-            this.label7.TabIndex = 2;
-            this.label7.Text = "You can edit employee details by changing cells";
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(147, 44);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(256, 37);
-            this.label8.TabIndex = 4;
-            this.label8.Text = "Delete Employee";
             // 
             // EmployeePage
             // 

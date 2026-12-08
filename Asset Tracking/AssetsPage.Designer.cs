@@ -54,11 +54,6 @@
             this.displayAssets = new System.Windows.Forms.TabPage();
             this.label5 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.deleteAsset = new System.Windows.Forms.TabPage();
-            this.label6 = new System.Windows.Forms.Label();
-            this.deleteAssetComboBox = new System.Windows.Forms.ComboBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.deleteButton = new System.Windows.Forms.Button();
             this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.AssetName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Model = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -68,6 +63,11 @@
             this.PurchaseDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Employee = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.Notes = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.deleteAsset = new System.Windows.Forms.TabPage();
+            this.label6 = new System.Windows.Forms.Label();
+            this.deleteAssetComboBox = new System.Windows.Forms.ComboBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.deleteButton = new System.Windows.Forms.Button();
             this.AssetPageTab.SuspendLayout();
             this.AddAsset.SuspendLayout();
             this.displayAssets.SuspendLayout();
@@ -154,7 +154,6 @@
             this.employeeComboBox.Name = "employeeComboBox";
             this.employeeComboBox.Size = new System.Drawing.Size(128, 21);
             this.employeeComboBox.TabIndex = 21;
-            this.employeeComboBox.SelectedIndexChanged += new System.EventHandler(this.employeePicker_SelectedIndexChanged);
             // 
             // label10
             // 
@@ -289,7 +288,6 @@
             this.purchaseDatePicker.Size = new System.Drawing.Size(128, 20);
             this.purchaseDatePicker.TabIndex = 7;
             this.purchaseDatePicker.Value = new System.DateTime(2026, 10, 22, 0, 0, 0, 0);
-            this.purchaseDatePicker.ValueChanged += new System.EventHandler(this.purchaseDatePicker_ValueChanged);
             // 
             // purchaseDateLabel
             // 
@@ -321,11 +319,9 @@
             this.assetNameInput.Name = "assetNameInput";
             this.assetNameInput.Size = new System.Drawing.Size(128, 22);
             this.assetNameInput.TabIndex = 1;
-            this.assetNameInput.TextChanged += new System.EventHandler(this.assetNameInput_TextChanged);
             // 
             // addAssetButton
             // 
-            this.addAssetButton.Enabled = false;
             this.addAssetButton.Location = new System.Drawing.Point(447, 507);
             this.addAssetButton.Margin = new System.Windows.Forms.Padding(2);
             this.addAssetButton.Name = "addAssetButton";
@@ -378,6 +374,54 @@
             this.dataGridView1.Size = new System.Drawing.Size(1014, 564);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellEndEdit);
+            // 
+            // ID
+            // 
+            this.ID.HeaderText = "ID";
+            this.ID.Name = "ID";
+            this.ID.ReadOnly = true;
+            // 
+            // AssetName
+            // 
+            this.AssetName.HeaderText = "Name";
+            this.AssetName.Name = "AssetName";
+            // 
+            // Model
+            // 
+            this.Model.HeaderText = "Model";
+            this.Model.Name = "Model";
+            // 
+            // Type
+            // 
+            this.Type.HeaderText = "Type";
+            this.Type.Name = "Type";
+            // 
+            // Manufacturer
+            // 
+            this.Manufacturer.HeaderText = "Manufacturer";
+            this.Manufacturer.Name = "Manufacturer";
+            // 
+            // IP
+            // 
+            this.IP.HeaderText = "IP";
+            this.IP.Name = "IP";
+            // 
+            // PurchaseDate
+            // 
+            this.PurchaseDate.HeaderText = "Purchase Date";
+            this.PurchaseDate.Name = "PurchaseDate";
+            // 
+            // Employee
+            // 
+            this.Employee.HeaderText = "Employee";
+            this.Employee.Name = "Employee";
+            this.Employee.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Employee.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            // 
+            // Notes
+            // 
+            this.Notes.HeaderText = "Notes";
+            this.Notes.Name = "Notes";
             // 
             // deleteAsset
             // 
@@ -433,54 +477,6 @@
             this.deleteButton.Text = "Delete";
             this.deleteButton.UseVisualStyleBackColor = false;
             this.deleteButton.Click += new System.EventHandler(this.deleteButton_click);
-            // 
-            // ID
-            // 
-            this.ID.HeaderText = "ID";
-            this.ID.Name = "ID";
-            this.ID.ReadOnly = true;
-            // 
-            // AssetName
-            // 
-            this.AssetName.HeaderText = "Name";
-            this.AssetName.Name = "AssetName";
-            // 
-            // Model
-            // 
-            this.Model.HeaderText = "Model";
-            this.Model.Name = "Model";
-            // 
-            // Type
-            // 
-            this.Type.HeaderText = "Type";
-            this.Type.Name = "Type";
-            // 
-            // Manufacturer
-            // 
-            this.Manufacturer.HeaderText = "Manufacturer";
-            this.Manufacturer.Name = "Manufacturer";
-            // 
-            // IP
-            // 
-            this.IP.HeaderText = "IP";
-            this.IP.Name = "IP";
-            // 
-            // PurchaseDate
-            // 
-            this.PurchaseDate.HeaderText = "Purchase Date";
-            this.PurchaseDate.Name = "PurchaseDate";
-            // 
-            // Employee
-            // 
-            this.Employee.HeaderText = "Employee";
-            this.Employee.Name = "Employee";
-            this.Employee.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Employee.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            // 
-            // Notes
-            // 
-            this.Notes.HeaderText = "Notes";
-            this.Notes.Name = "Notes";
             // 
             // AssetsPage
             // 

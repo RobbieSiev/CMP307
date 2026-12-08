@@ -28,11 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.SoftwarePageTab = new System.Windows.Forms.TabControl();
             this.AddSoftware = new System.Windows.Forms.TabPage();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
             this.hardwareListBox = new System.Windows.Forms.CheckedListBox();
             this.label10 = new System.Windows.Forms.Label();
             this.osInput = new System.Windows.Forms.TextBox();
@@ -45,29 +47,27 @@
             this.assetNameInput = new System.Windows.Forms.TextBox();
             this.addSoftwareButton = new System.Windows.Forms.Button();
             this.displayName = new System.Windows.Forms.TabPage();
+            this.label6 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.deleteSoftware = new System.Windows.Forms.TabPage();
-            this.deleteSoftwareComboBox = new System.Windows.Forms.ComboBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.deleteButton = new System.Windows.Forms.Button();
-            this.softwareLinkedToAsset = new System.Windows.Forms.TabPage();
-            this.dataGridView2 = new System.Windows.Forms.DataGridView();
             this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.softwareName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Manufacturer = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Version = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.OperatingSystem = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.linkButton = new System.Windows.Forms.Button();
-            this.softwareComboBox = new System.Windows.Forms.ComboBox();
-            this.hardwareComboBox = new System.Windows.Forms.ComboBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
+            this.deleteSoftware = new System.Windows.Forms.TabPage();
             this.label9 = new System.Windows.Forms.Label();
+            this.deleteSoftwareComboBox = new System.Windows.Forms.ComboBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.deleteButton = new System.Windows.Forms.Button();
+            this.softwareLinkedToAsset = new System.Windows.Forms.TabPage();
+            this.dataGridView2 = new System.Windows.Forms.DataGridView();
+            this.tabPage1 = new System.Windows.Forms.TabPage();
             this.label11 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.hardwareComboBox = new System.Windows.Forms.ComboBox();
+            this.softwareComboBox = new System.Windows.Forms.ComboBox();
+            this.linkButton = new System.Windows.Forms.Button();
             this.SoftwarePageTab.SuspendLayout();
             this.AddSoftware.SuspendLayout();
             this.displayName.SuspendLayout();
@@ -118,6 +118,24 @@
             this.AddSoftware.UseVisualStyleBackColor = true;
             this.AddSoftware.Click += new System.EventHandler(this.AddSoftware_Click);
             // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(471, 261);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(117, 26);
+            this.label5.TabIndex = 23;
+            this.label5.Text = "Select 1 or more assets\r\nto link software to";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(286, 3);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(71, 13);
+            this.label4.TabIndex = 22;
+            this.label4.Text = "Add Software";
+            // 
             // hardwareListBox
             // 
             this.hardwareListBox.FormattingEnabled = true;
@@ -125,7 +143,6 @@
             this.hardwareListBox.Name = "hardwareListBox";
             this.hardwareListBox.Size = new System.Drawing.Size(253, 79);
             this.hardwareListBox.TabIndex = 21;
-            this.hardwareListBox.SelectedIndexChanged += new System.EventHandler(this.hardwareListBox_SelectedIndexChanged);
             // 
             // label10
             // 
@@ -216,11 +233,9 @@
             this.assetNameInput.Name = "assetNameInput";
             this.assetNameInput.Size = new System.Drawing.Size(253, 22);
             this.assetNameInput.TabIndex = 1;
-            this.assetNameInput.TextChanged += new System.EventHandler(this.assetNameInput_TextChanged);
             // 
             // addSoftwareButton
             // 
-            this.addSoftwareButton.Enabled = false;
             this.addSoftwareButton.Location = new System.Drawing.Point(295, 333);
             this.addSoftwareButton.Margin = new System.Windows.Forms.Padding(2);
             this.addSoftwareButton.Name = "addSoftwareButton";
@@ -244,18 +259,27 @@
             this.displayName.UseVisualStyleBackColor = true;
             this.displayName.Click += new System.EventHandler(this.displaySoftware_Click);
             // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(504, 358);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(197, 13);
+            this.label6.TabIndex = 1;
+            this.label6.Text = "You can edit Software by changing cells";
+            // 
             // dataGridView1
             // 
             this.dataGridView1.AllowUserToAddRows = false;
             this.dataGridView1.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle16.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle16.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle16.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle16.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.ID,
@@ -263,29 +287,68 @@
             this.Manufacturer,
             this.Version,
             this.OperatingSystem});
-            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle17.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle17.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle17.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle17.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle17.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataGridView1.DefaultCellStyle = dataGridViewCellStyle17;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
             this.dataGridView1.Location = new System.Drawing.Point(7, 6);
             this.dataGridView1.Name = "dataGridView1";
-            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle18.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle18.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle18.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle18;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridView1.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dataGridView1.RowHeadersWidth = 82;
             this.dataGridView1.Size = new System.Drawing.Size(699, 368);
-            this.dataGridView1.TabIndex = 0;
-            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
+            this.dataGridView1.TabIndex = 0;;
             this.dataGridView1.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellValueChanged);
+            // 
+            // ID
+            // 
+            this.ID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.ID.HeaderText = "ID";
+            this.ID.MinimumWidth = 10;
+            this.ID.Name = "ID";
+            this.ID.Width = 43;
+            // 
+            // softwareName
+            // 
+            this.softwareName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.softwareName.HeaderText = "Name";
+            this.softwareName.MinimumWidth = 10;
+            this.softwareName.Name = "softwareName";
+            this.softwareName.Width = 60;
+            // 
+            // Manufacturer
+            // 
+            this.Manufacturer.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.Manufacturer.HeaderText = "Manufacturer";
+            this.Manufacturer.MinimumWidth = 10;
+            this.Manufacturer.Name = "Manufacturer";
+            this.Manufacturer.Width = 95;
+            // 
+            // Version
+            // 
+            this.Version.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.Version.HeaderText = "Version";
+            this.Version.MinimumWidth = 10;
+            this.Version.Name = "Version";
+            this.Version.Width = 67;
+            // 
+            // OperatingSystem
+            // 
+            this.OperatingSystem.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.OperatingSystem.HeaderText = "Operating System";
+            this.OperatingSystem.MinimumWidth = 10;
+            this.OperatingSystem.Name = "OperatingSystem";
+            this.OperatingSystem.Width = 106;
             // 
             // deleteSoftware
             // 
@@ -300,6 +363,15 @@
             this.deleteSoftware.TabIndex = 3;
             this.deleteSoftware.Text = "Delete Software";
             this.deleteSoftware.UseVisualStyleBackColor = true;
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(250, 116);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(126, 13);
+            this.label9.TabIndex = 4;
+            this.label9.Text = "Select Software to delete";
             // 
             // deleteSoftwareComboBox
             // 
@@ -355,46 +427,6 @@
             this.dataGridView2.Size = new System.Drawing.Size(697, 365);
             this.dataGridView2.TabIndex = 0;
             // 
-            // ID
-            // 
-            this.ID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.ID.HeaderText = "ID";
-            this.ID.MinimumWidth = 10;
-            this.ID.Name = "ID";
-            this.ID.Width = 43;
-            // 
-            // softwareName
-            // 
-            this.softwareName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.softwareName.HeaderText = "Name";
-            this.softwareName.MinimumWidth = 10;
-            this.softwareName.Name = "softwareName";
-            this.softwareName.Width = 60;
-            // 
-            // Manufacturer
-            // 
-            this.Manufacturer.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.Manufacturer.HeaderText = "Manufacturer";
-            this.Manufacturer.MinimumWidth = 10;
-            this.Manufacturer.Name = "Manufacturer";
-            this.Manufacturer.Width = 95;
-            // 
-            // Version
-            // 
-            this.Version.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.Version.HeaderText = "Version";
-            this.Version.MinimumWidth = 10;
-            this.Version.Name = "Version";
-            this.Version.Width = 67;
-            // 
-            // OperatingSystem
-            // 
-            this.OperatingSystem.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.OperatingSystem.HeaderText = "Operating System";
-            this.OperatingSystem.MinimumWidth = 10;
-            this.OperatingSystem.Name = "OperatingSystem";
-            this.OperatingSystem.Width = 106;
-            // 
             // tabPage1
             // 
             this.tabPage1.Controls.Add(this.label11);
@@ -411,40 +443,15 @@
             this.tabPage1.Text = "Add SoftwareHardware link";
             this.tabPage1.UseVisualStyleBackColor = true;
             // 
-            // linkButton
+            // label11
             // 
-            this.linkButton.Location = new System.Drawing.Point(328, 290);
-            this.linkButton.Name = "linkButton";
-            this.linkButton.Size = new System.Drawing.Size(75, 23);
-            this.linkButton.TabIndex = 0;
-            this.linkButton.Text = "Link";
-            this.linkButton.UseVisualStyleBackColor = true;
-            this.linkButton.Click += new System.EventHandler(this.linkButton_Click);
-            // 
-            // softwareComboBox
-            // 
-            this.softwareComboBox.FormattingEnabled = true;
-            this.softwareComboBox.Location = new System.Drawing.Point(307, 103);
-            this.softwareComboBox.Name = "softwareComboBox";
-            this.softwareComboBox.Size = new System.Drawing.Size(121, 21);
-            this.softwareComboBox.TabIndex = 1;
-            // 
-            // hardwareComboBox
-            // 
-            this.hardwareComboBox.FormattingEnabled = true;
-            this.hardwareComboBox.Location = new System.Drawing.Point(310, 206);
-            this.hardwareComboBox.Name = "hardwareComboBox";
-            this.hardwareComboBox.Size = new System.Drawing.Size(121, 21);
-            this.hardwareComboBox.TabIndex = 2;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(311, 75);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(117, 13);
-            this.label2.TabIndex = 3;
-            this.label2.Text = "Select Software to Link";
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label11.Location = new System.Drawing.Point(184, 21);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(385, 37);
+            this.label11.TabIndex = 5;
+            this.label11.Text = "Link software to hardware";
             // 
             // label3
             // 
@@ -455,51 +462,40 @@
             this.label3.TabIndex = 4;
             this.label3.Text = "Select Hardware to Link";
             // 
-            // label4
+            // label2
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(286, 3);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(71, 13);
-            this.label4.TabIndex = 22;
-            this.label4.Text = "Add Software";
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(311, 75);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(117, 13);
+            this.label2.TabIndex = 3;
+            this.label2.Text = "Select Software to Link";
             // 
-            // label5
+            // hardwareComboBox
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(471, 261);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(117, 26);
-            this.label5.TabIndex = 23;
-            this.label5.Text = "Select 1 or more assets\r\nto link software to";
+            this.hardwareComboBox.FormattingEnabled = true;
+            this.hardwareComboBox.Location = new System.Drawing.Point(310, 206);
+            this.hardwareComboBox.Name = "hardwareComboBox";
+            this.hardwareComboBox.Size = new System.Drawing.Size(121, 21);
+            this.hardwareComboBox.TabIndex = 2;
             // 
-            // label6
+            // softwareComboBox
             // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(504, 358);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(197, 13);
-            this.label6.TabIndex = 1;
-            this.label6.Text = "You can edit Software by changing cells";
+            this.softwareComboBox.FormattingEnabled = true;
+            this.softwareComboBox.Location = new System.Drawing.Point(307, 103);
+            this.softwareComboBox.Name = "softwareComboBox";
+            this.softwareComboBox.Size = new System.Drawing.Size(121, 21);
+            this.softwareComboBox.TabIndex = 1;
             // 
-            // label9
+            // linkButton
             // 
-            this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(250, 116);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(126, 13);
-            this.label9.TabIndex = 4;
-            this.label9.Text = "Select Software to delete";
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(184, 21);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(385, 37);
-            this.label11.TabIndex = 5;
-            this.label11.Text = "Link software to hardware";
+            this.linkButton.Location = new System.Drawing.Point(328, 290);
+            this.linkButton.Name = "linkButton";
+            this.linkButton.Size = new System.Drawing.Size(75, 23);
+            this.linkButton.TabIndex = 0;
+            this.linkButton.Text = "Link";
+            this.linkButton.UseVisualStyleBackColor = true;
+            this.linkButton.Click += new System.EventHandler(this.linkButton_Click);
             // 
             // SoftwarePage
             // 

@@ -63,7 +63,7 @@ namespace Asset_Tracking
              ADD ASSET BUTTON
              */
             // Check if all fields are valid
-            if (string.IsNullOrWhiteSpace(assetNameInput.Text) || string.IsNullOrWhiteSpace(manufacturerInput.Text) || string.IsNullOrWhiteSpace(modelInput.Text) || string.IsNullOrWhiteSpace(ipInput.Text) || string.IsNullOrWhiteSpace(typeInput.Text))
+            if (string.IsNullOrWhiteSpace(assetNameInput.Text) || string.IsNullOrWhiteSpace(manufacturerInput.Text) || string.IsNullOrWhiteSpace(modelInput.Text) || string.IsNullOrWhiteSpace(ipInput.Text) || string.IsNullOrWhiteSpace(typeInput.Text) || employeeComboBox.SelectedIndex <0)
             {
                 MessageBox.Show("Please fill in all required fields.");
                 return;
@@ -157,12 +157,6 @@ namespace Asset_Tracking
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
-            finally
-            {
-                // enable asset button if data isn't clear and still valid
-                // disable asset button if data was saved and form now cleared
-                enableAddAssetButton();
-            }
         }
 
 
@@ -205,37 +199,8 @@ namespace Asset_Tracking
             typeInput.Text = GetSystemType();
             modelInput.Text = GetSystemModel();
             ipInput.Text = GetLocalIPAddress();
-            enableAddAssetButton();
 
         }
-        private void enableAddAssetButton()
-        {
-            // checks to see if user has entered all required fields
-            // if dateCheckbox ticked, check date is valid aswell
-            addAssetButton.Enabled = !string.IsNullOrWhiteSpace(assetNameInput.Text) && !string.IsNullOrWhiteSpace(manufacturerInput.Text) && !string.IsNullOrWhiteSpace(modelInput.Text) && !string.IsNullOrWhiteSpace(ipInput.Text) && !string.IsNullOrWhiteSpace(typeInput.Text)
-                //&& employeePicker.SelectedIndex >= 0 && employeePicker.SelectedItem != null
-                && employeeComboBox.SelectedIndex >= 0 && employeeComboBox.SelectedItem != null
-                && (!dateCheckbox.Checked || (purchaseDatePicker.Value != DateTime.MinValue
-                && purchaseDatePicker.Value <= DateTime.Now));
-        }
-        private void purchaseDatePicker_ValueChanged(object sender, EventArgs e)
-        {
-            // see above
-            enableAddAssetButton();
-        }
-
-        private void assetNameInput_TextChanged(object sender, EventArgs e)
-        {
-            // see above
-            enableAddAssetButton();
-        }
-
-        private void employeePicker_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            // see above
-            enableAddAssetButton();
-        }
-
         private void dateCheckbox_CheckedChanged(object sender, EventArgs e)
         {
             // enable/disable date picker on add asset page if checkbox ticked

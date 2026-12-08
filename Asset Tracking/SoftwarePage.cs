@@ -257,36 +257,8 @@ namespace Asset_Tracking
             osInput.Text = getOSVersion();
             versionInput.Text = getOSVersionVersion();
             // enable/disable add button
-            UpdateAddButtonState();
-        }
-        private void hardwareListBox_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            UpdateAddButtonState();
-        }
-
-        private void UpdateAddButtonState()
-        {
-            // enable disable add button 
-            bool hasInput =
-                !string.IsNullOrWhiteSpace(assetNameInput.Text) &&
-                !string.IsNullOrWhiteSpace(manufacturerInput.Text) &&
-                !string.IsNullOrWhiteSpace(versionInput.Text) &&
-                !string.IsNullOrWhiteSpace(osInput.Text) &&
-                hardwareListBox.CheckedItems.Count > 0;
-
-            addSoftwareButton.Enabled = hasInput;
-        }
-
-        private void assetNameInput_TextChanged(object sender, EventArgs e)
-        {
-            UpdateAddButtonState();
         }
         /* END Add Software */
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
         /* Display Software*/
 
         // create a list that is binded to datagridview

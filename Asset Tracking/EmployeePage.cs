@@ -83,12 +83,11 @@ namespace Asset_Tracking
             departmentComboBox.Items.Add("Sales");
             departmentComboBox.Items.Add("IT");
         }
-
         private void addemployeeButton_Click(object sender, EventArgs e)
         {
             // ADD EMPLOYEE BUTTON
             // check fields have data
-            if (string.IsNullOrWhiteSpace(employeeFNameInput.Text) || string.IsNullOrWhiteSpace(employeeSurnameInput.Text) || string.IsNullOrWhiteSpace(employeeEmailInput.Text) || string.IsNullOrWhiteSpace(employeePassword.Text))
+            if (string.IsNullOrWhiteSpace(employeeFNameInput.Text) || string.IsNullOrWhiteSpace(employeeSurnameInput.Text) || string.IsNullOrWhiteSpace(employeeEmailInput.Text) || string.IsNullOrWhiteSpace(employeePassword.Text) || departmentComboBox.SelectedIndex <0)
             {
                 MessageBox.Show("Please fill in all fields.");
                 return;
@@ -139,6 +138,7 @@ namespace Asset_Tracking
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
+
         }
         /* END ADD EMPLOYEE */
 
@@ -340,5 +340,6 @@ new BindingList<Employee>();
             Console.WriteLine(error);
             return error;
         }
+
     }
 }
