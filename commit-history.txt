@@ -1,5 +1,32 @@
 # Git commit history
 
+commit 2db18edb5f37ea2c2c4e06b94d48f9d9691928ac
+Merge: d60b04a 47a45fa
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796729028 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit d60b04a2e0ef36fbb61d583bb8de2df020a27ca2
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796729025 +0000
+
+    Added better instructions/info for user.
+    Added length restrictions to all inputs.
+    Added a cooldown to NIST check button.
+    Users can now only view/add/edit/delete there own assets unless IT user.
+    (needs added to software page)
+    IT Users can click on links on NIST page to open in browser.
+    
+    users can now edit software.
+    users can now link assets and software after it is created.
+
+commit 47a45fa1761387df6604c9fab94f7e92e6ce625e
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796462065 +0000
+
+    Update commit history [skip ci]
+
 commit efb6d4a920ee2330a47eb003277638e57ac306ef
 Merge: b7a7597 8ca7ad3
 Author: Robbie Sievwright <2401087@abertay.ac.uk>
