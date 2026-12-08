@@ -1,5 +1,25 @@
 # Git commit history
 
+commit 209ad826c58001154c57e7c435d33cd2254ce7c2
+Merge: 43c58eb 1b38602
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796730616 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit 43c58eb7910a7083714da666995413aba79ff408
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796730614 +0000
+
+    removed code that disables add buttons as it prevents any error messages from appearing to users.
+    Employee add button was permenantly disabled
+
+commit 1b386025ba57012d0f325f3bf608636771bbf4d5
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796729040 +0000
+
+    Update commit history [skip ci]
+
 commit 2db18edb5f37ea2c2c4e06b94d48f9d9691928ac
 Merge: d60b04a 47a45fa
 Author: Robbie Sievwright <2401087@abertay.ac.uk>
