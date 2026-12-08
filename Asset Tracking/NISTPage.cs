@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.Net.Http;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -69,6 +70,10 @@ namespace Asset_Tracking
                 // make a get request to the NIST API
                 using (HttpResponseMessage response = await HttpClient.GetAsync(url))
                 {
+                    // disable button
+                    checkButton.Enabled = false;
+
+
                     response.EnsureSuccessStatusCode();
 
                     // read as json
@@ -115,6 +120,9 @@ namespace Asset_Tracking
                         "NIST Results",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
+
+                    wait(10000);
+                    checkButton.Enabled = true;
                 }
             }
             catch (Exception ex)
@@ -125,9 +133,34 @@ namespace Asset_Tracking
                     "Request Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+
+                checkButton.Enabled = true;
             }
         }
+        public void wait(int milliseconds)
+        {
+            // set a timer
+            // https://stackoverflow.com/questions/10458118/wait-one-second-in-running-program
+            var timer1 = new System.Windows.Forms.Timer();
+            if (milliseconds == 0 || milliseconds < 0) return;
 
+            // Console.WriteLine("start wait timer");
+            timer1.Interval = milliseconds;
+            timer1.Enabled = true;
+            timer1.Start();
+
+            timer1.Tick += (s, e) =>
+            {
+                timer1.Enabled = false;
+                timer1.Stop();
+                // Console.WriteLine("stop wait timer");
+            };
+
+            while (timer1.Enabled)
+            {
+                Application.DoEvents();
+            }
+        }
         private static string GetSeverity(JsonElement cve)
         {
             // check if cve has metrics
@@ -222,6 +255,16 @@ namespace Asset_Tracking
             }
 
             return "No reference available";
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // clickable link
+            // https://stackoverflow.com/questions/9984718/datagridview-using-a-datatable-with-a-column-href-link
+            if (dataGridView1.Rows[e.RowIndex].Cells[e.ColumnIndex] is DataGridViewLinkCell)
+            {
+                System.Diagnostics.Process.Start(dataGridView1.Rows[e.RowIndex].Cells[e.ColumnIndex].Value as string);
+            }
         }
     }
 }

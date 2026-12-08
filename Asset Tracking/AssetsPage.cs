@@ -16,16 +16,21 @@ namespace Asset_Tracking
     public partial class AssetsPage : Form
     {
         private readonly dbEntities db;
-        //private readonly employee userLoggedIn;
+        private readonly employee userLoggedIn;
 
-        public AssetsPage(dbEntities db)
+        public AssetsPage(dbEntities db, employee userLoggedIn)
         {
             // Form opened
             InitializeComponent();
             // use existing db
             this.db = db;
+            this.userLoggedIn = userLoggedIn;
             // set limits for text boxes to match database limits
             assetNameInput.MaxLength = 32;
+            manufacturerInput.MaxLength = 64;
+            typeInput.MaxLength = 32;
+            modelInput.MaxLength = 64;
+            ipInput.MaxLength = 16;
             notesBox.MaxLength = 255;
             purchaseDatePicker.Value = DateTime.Now;
 
@@ -48,28 +53,9 @@ namespace Asset_Tracking
 
             else if (AssetPageTab.SelectedIndex == 2)
             {
-                // list all assets in delete combobox
-                var assets = db.assets
-                    .Select(asset => new
-                    {
-                        asset.name,
-                        asset.id
-                    })
-                    .ToList()
-                    .Select(asset => new
-                    {
-                        Text = $"{asset.name} ({asset.id})",
-                        Value = asset.id
-                    })
-                    .ToList();
-
-                deleteAssetComboBox.DataSource = null;
-                deleteAssetComboBox.DisplayMember = "Text";
-                deleteAssetComboBox.ValueMember = "Value";
-                deleteAssetComboBox.DataSource = assets;
+                deleteAssetPage(null, null);
             }
         }
-
         /* ADD ASSET PAGE */
         private void addAssetButton_Click(object sender, EventArgs e)
         {
@@ -186,24 +172,40 @@ namespace Asset_Tracking
             // change tab
             // load all employees to employee combo box
             employeeComboBox.Items.Clear();
-
-            var employees = db.employees
-                .ToList();
-
-            foreach (var employee in employees)
+            if (userLoggedIn.dept != "IT")
             {
-                // add employee to combo box with id and name
+                // if user is not admin, only show their own name in the combo box
                 employeeComboBox.Items.Add(
-                    employee.eid + "\t" +
-                    employee.fname.Trim() + " " +
-                    employee.lname.Trim());
+                    userLoggedIn.eid + "\t" +
+                    userLoggedIn.fname.Trim() + " " +
+                    userLoggedIn.lname.Trim());
+                employeeComboBox.SelectedIndex = 0;
+                employeeComboBox.Enabled = false;
+                employeeComboBox.SelectedItem = userLoggedIn.eid + "\t" + userLoggedIn.fname.Trim() + " " + userLoggedIn.lname.Trim();
             }
+            else
+            {
+                // if user is admin, show all employees in the combo box
+                employeeComboBox.Enabled = true;
 
+                var employees = db.employees
+                    .ToList();
+
+                foreach (var employee in employees)
+                {
+                    // add employee to combo box with id and name
+                    employeeComboBox.Items.Add(
+                        employee.eid + "\t" +
+                        employee.fname.Trim() + " " +
+                        employee.lname.Trim());
+                }
+            }
             assetNameInput.Text = GetSystemName();
             manufacturerInput.Text = GetSystemManufacturer();
             typeInput.Text = GetSystemType();
             modelInput.Text = GetSystemModel();
             ipInput.Text = GetLocalIPAddress();
+            enableAddAssetButton();
 
         }
         private void enableAddAssetButton()
@@ -272,7 +274,22 @@ namespace Asset_Tracking
         private void displayAssets_Click(object sender, EventArgs e)
         {
             // get all employees and display them in combobox on datagrid
-            var employeeOptions = db.employees
+            if (userLoggedIn.dept != "IT")
+            {
+                // if user is not admin, only show their own name in the combo box
+                Employee.DataSource = new[]
+                {
+                    new
+                    {
+                        eid = userLoggedIn.eid,
+                        Name = $"{userLoggedIn.fname.Trim()} {userLoggedIn.lname.Trim()} ({userLoggedIn.eid})"
+                    }
+                }.ToList();
+            }
+            else
+            {
+                // if user is admin, show all employees in the combo box
+                var employeeOptions = db.employees
                 .ToList()
                 .Select(employee => new
                 {
@@ -280,8 +297,9 @@ namespace Asset_Tracking
                     Name = $"{employee.fname.Trim()} {employee.lname.Trim()} ({employee.eid})"
                 })
                 .ToList();
+                Employee.DataSource = employeeOptions;
+            }
             // bind the employee options to the Employee column in the DataGridView
-            Employee.DataSource = employeeOptions;
             Employee.DisplayMember = "Name";
             Employee.ValueMember = "eid";
             Employee.DataPropertyName = nameof(Asset.eid);
@@ -291,6 +309,11 @@ namespace Asset_Tracking
             foreach (var asset in db.assets.ToList())
             {
                 // add asset to the BindingList with trimmed values
+                if (userLoggedIn.dept != "IT" && asset.eid != userLoggedIn.eid)
+                {
+                    // do not show other employees assets if user is not admin
+                    continue;
+                }
                 assetsList.Add(new Asset
                 {
                     id = asset.id,
@@ -309,7 +332,7 @@ namespace Asset_Tracking
 
             // set the DataPropertyName for each column to match the property names of the Asset class
             ID.DataPropertyName = nameof(Asset.id);
-            Name.DataPropertyName = nameof(Asset.name);
+            AssetName.DataPropertyName = nameof(Asset.name);
             Model.DataPropertyName = nameof(Asset.model);
             Manufacturer.DataPropertyName = nameof(Asset.manufacturer);
             IP.DataPropertyName = nameof(Asset.IP);
@@ -372,7 +395,7 @@ namespace Asset_Tracking
                         break;
                     case nameof(Asset.purchaseDate):
                         // date may be null
-                        databaseAsset.purchaseDate = editedAsset.purchaseDate == null?
+                        databaseAsset.purchaseDate = editedAsset.purchaseDate == null ?
                             null : editedAsset.purchaseDate;
                         break;
                     case nameof(Asset.notes):
@@ -411,6 +434,53 @@ namespace Asset_Tracking
 
 
         /* DELETE ASSET PAGE */
+
+        private void deleteAssetPage(object sender, EventArgs e)
+        {
+            deleteAssetComboBox.DataSource = null;
+            if (userLoggedIn.dept != "IT")
+            {
+                // list only user's assets in delete combobox
+                var assets = db.assets
+                    .Where(asset => asset.eid == userLoggedIn.eid)
+                    .Select(asset => new
+                    {
+                        asset.name,
+                        asset.id
+                    })
+                    .ToList()
+                    .Select(asset => new
+                    {
+                        Text = $"{asset.name} ({asset.id})",
+                        Value = asset.id
+                    })
+                    .ToList();
+                deleteAssetComboBox.DataSource = assets;
+            }
+            else
+            {
+                // list all assets in delete combobox
+                var assets = db.assets
+                    .Select(asset => new
+                    {
+                        asset.name,
+                        asset.id,
+                        asset.eid
+                    })
+                    .ToList()
+                    .Select(asset => new
+                    {
+                        Text = $"{asset.name} ({asset.id}) [{asset.eid}]",
+                        Value = asset.id
+                    })
+                    .ToList();
+                deleteAssetComboBox.DataSource = assets;
+
+            }
+            deleteAssetComboBox.DisplayMember = "Text";
+            deleteAssetComboBox.ValueMember = "Value";
+        }
+
         private void deleteButton_click(object sender, EventArgs e)
         {
             // DLEETE SOftware

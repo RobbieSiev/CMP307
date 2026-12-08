@@ -52,7 +52,7 @@ namespace Asset_Tracking
         private void AssetsButton_Click(object sender, EventArgs e)
         {
             // Show aSSET PAGE
-            var assetsForm = new AssetsPage(db);
+            var assetsForm = new AssetsPage(db, userLoggedIn);
             // When asset form closed, show this one
             assetsForm.FormClosed += ChildForm_FormClosed;
             assetsForm.Show();
@@ -62,7 +62,7 @@ namespace Asset_Tracking
         private void employeeButton_Click(object sender, EventArgs e)
         {
             // Show Eployee Form
-            var employeeForm = new EmployeePage(db);
+            var employeeForm = new EmployeePage(db, userLoggedIn);
             // When Employee FOrm closed, show this one
             employeeForm.FormClosed += ChildForm_FormClosed;
             employeeForm.Show();
@@ -95,7 +95,8 @@ namespace Asset_Tracking
         private void cveButon_Click(object sender, EventArgs e)
         {
             // load nist cve page
-            this.Hide();
+            // let user view other pages at same time
+            //this.Hide();
             var nistPage = new NISTPage();
             nistPage.FormClosed += ChildForm_FormClosed;
             nistPage.Show();
@@ -104,7 +105,7 @@ namespace Asset_Tracking
         private void editSoftwareButton_Click(object sender, EventArgs e)
         {
             // load software page
-            var editSoftwareForm = new SoftwarePage(db);
+            var editSoftwareForm = new SoftwarePage(db, userLoggedIn);
             editSoftwareForm.FormClosed += ChildForm_FormClosed;
             editSoftwareForm.Show();
             Hide();

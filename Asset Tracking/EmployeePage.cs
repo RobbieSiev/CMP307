@@ -18,10 +18,11 @@ namespace Asset_Tracking
     {
 
         private readonly dbEntities db;
-        //private readonly employee userLoggedIn;
-        public EmployeePage(dbEntities db)
+        private readonly employee userLoggedIn;
+        public EmployeePage(dbEntities db, employee userLoggedIn)
         {
             this.db = db;
+            this.userLoggedIn = userLoggedIn;
             InitializeComponent();
             // add employee default page
             addEmployee_Click(null, null);

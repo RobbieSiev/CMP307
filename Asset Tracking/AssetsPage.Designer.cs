@@ -30,6 +30,9 @@
         {
             this.AssetPageTab = new System.Windows.Forms.TabControl();
             this.AddAsset = new System.Windows.Forms.TabPage();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
             this.employeeComboBox = new System.Windows.Forms.ComboBox();
             this.label10 = new System.Windows.Forms.Label();
             this.typeInput = new System.Windows.Forms.TextBox();
@@ -49,9 +52,15 @@
             this.assetNameInput = new System.Windows.Forms.TextBox();
             this.addAssetButton = new System.Windows.Forms.Button();
             this.displayAssets = new System.Windows.Forms.TabPage();
+            this.label5 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.deleteAsset = new System.Windows.Forms.TabPage();
+            this.label6 = new System.Windows.Forms.Label();
+            this.deleteAssetComboBox = new System.Windows.Forms.ComboBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.deleteButton = new System.Windows.Forms.Button();
             this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Name = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.AssetName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Model = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Type = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Manufacturer = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -59,10 +68,6 @@
             this.PurchaseDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Employee = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.Notes = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.deleteAsset = new System.Windows.Forms.TabPage();
-            this.deleteAssetComboBox = new System.Windows.Forms.ComboBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.deleteButton = new System.Windows.Forms.Button();
             this.AssetPageTab.SuspendLayout();
             this.AddAsset.SuspendLayout();
             this.displayAssets.SuspendLayout();
@@ -85,6 +90,9 @@
             // 
             // AddAsset
             // 
+            this.AddAsset.Controls.Add(this.label4);
+            this.AddAsset.Controls.Add(this.label3);
+            this.AddAsset.Controls.Add(this.label2);
             this.AddAsset.Controls.Add(this.employeeComboBox);
             this.AddAsset.Controls.Add(this.label10);
             this.AddAsset.Controls.Add(this.typeInput);
@@ -111,6 +119,33 @@
             this.AddAsset.TabIndex = 0;
             this.AddAsset.Text = "Add Asset";
             this.AddAsset.UseVisualStyleBackColor = true;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(594, 433);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(63, 13);
+            this.label4.TabIndex = 24;
+            this.label4.Text = "not required";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(591, 336);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(114, 26);
+            this.label3.TabIndex = 23;
+            this.label3.Text = "Leave box unchecked\r\nif date unknown";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(466, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(55, 13);
+            this.label2.TabIndex = 22;
+            this.label2.Text = "Add Asset";
             // 
             // employeeComboBox
             // 
@@ -302,6 +337,7 @@
             // 
             // displayAssets
             // 
+            this.displayAssets.Controls.Add(this.label5);
             this.displayAssets.Controls.Add(this.dataGridView1);
             this.displayAssets.Location = new System.Drawing.Point(4, 22);
             this.displayAssets.Margin = new System.Windows.Forms.Padding(2);
@@ -313,6 +349,15 @@
             this.displayAssets.UseVisualStyleBackColor = true;
             this.displayAssets.Click += new System.EventHandler(this.displayAssets_Click);
             // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(815, 555);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(187, 13);
+            this.label5.TabIndex = 1;
+            this.label5.Text = "You can edit asset info by editing cells";
+            // 
             // dataGridView1
             // 
             this.dataGridView1.AllowUserToAddRows = false;
@@ -320,7 +365,7 @@
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.ID,
-            this.Name,
+            this.AssetName,
             this.Model,
             this.Type,
             this.Manufacturer,
@@ -334,16 +379,71 @@
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellEndEdit);
             // 
+            // deleteAsset
+            // 
+            this.deleteAsset.Controls.Add(this.label6);
+            this.deleteAsset.Controls.Add(this.deleteAssetComboBox);
+            this.deleteAsset.Controls.Add(this.label1);
+            this.deleteAsset.Controls.Add(this.deleteButton);
+            this.deleteAsset.Location = new System.Drawing.Point(4, 22);
+            this.deleteAsset.Margin = new System.Windows.Forms.Padding(2);
+            this.deleteAsset.Name = "deleteAsset";
+            this.deleteAsset.Size = new System.Drawing.Size(1004, 575);
+            this.deleteAsset.TabIndex = 3;
+            this.deleteAsset.Text = "Delete Asset";
+            this.deleteAsset.UseVisualStyleBackColor = true;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(412, 167);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(112, 13);
+            this.label6.TabIndex = 4;
+            this.label6.Text = "Select Asset to Delete";
+            // 
+            // deleteAssetComboBox
+            // 
+            this.deleteAssetComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.deleteAssetComboBox.FormattingEnabled = true;
+            this.deleteAssetComboBox.Location = new System.Drawing.Point(245, 183);
+            this.deleteAssetComboBox.Name = "deleteAssetComboBox";
+            this.deleteAssetComboBox.Size = new System.Drawing.Size(459, 45);
+            this.deleteAssetComboBox.TabIndex = 3;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(379, 85);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(180, 33);
+            this.label1.TabIndex = 2;
+            this.label1.Text = "Delete Asset";
+            // 
+            // deleteButton
+            // 
+            this.deleteButton.BackColor = System.Drawing.Color.Crimson;
+            this.deleteButton.Location = new System.Drawing.Point(438, 321);
+            this.deleteButton.Margin = new System.Windows.Forms.Padding(2);
+            this.deleteButton.Name = "deleteButton";
+            this.deleteButton.Size = new System.Drawing.Size(86, 37);
+            this.deleteButton.TabIndex = 1;
+            this.deleteButton.Text = "Delete";
+            this.deleteButton.UseVisualStyleBackColor = false;
+            this.deleteButton.Click += new System.EventHandler(this.deleteButton_click);
+            // 
             // ID
             // 
             this.ID.HeaderText = "ID";
             this.ID.Name = "ID";
             this.ID.ReadOnly = true;
             // 
-            // Name
+            // AssetName
             // 
-            this.Name.HeaderText = "Name";
-            this.Name.Name = "Name";
+            this.AssetName.HeaderText = "Name";
+            this.AssetName.Name = "AssetName";
             // 
             // Model
             // 
@@ -382,50 +482,6 @@
             this.Notes.HeaderText = "Notes";
             this.Notes.Name = "Notes";
             // 
-            // deleteAsset
-            // 
-            this.deleteAsset.Controls.Add(this.deleteAssetComboBox);
-            this.deleteAsset.Controls.Add(this.label1);
-            this.deleteAsset.Controls.Add(this.deleteButton);
-            this.deleteAsset.Location = new System.Drawing.Point(4, 22);
-            this.deleteAsset.Margin = new System.Windows.Forms.Padding(2);
-            this.deleteAsset.Name = "deleteAsset";
-            this.deleteAsset.Size = new System.Drawing.Size(1004, 575);
-            this.deleteAsset.TabIndex = 3;
-            this.deleteAsset.Text = "Delete Asset";
-            this.deleteAsset.UseVisualStyleBackColor = true;
-            // 
-            // deleteAssetComboBox
-            // 
-            this.deleteAssetComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.deleteAssetComboBox.FormattingEnabled = true;
-            this.deleteAssetComboBox.Location = new System.Drawing.Point(245, 183);
-            this.deleteAssetComboBox.Name = "deleteAssetComboBox";
-            this.deleteAssetComboBox.Size = new System.Drawing.Size(459, 45);
-            this.deleteAssetComboBox.TabIndex = 3;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(357, 99);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(202, 33);
-            this.label1.TabIndex = 2;
-            this.label1.Text = "Enter Asset ID";
-            // 
-            // deleteButton
-            // 
-            this.deleteButton.Location = new System.Drawing.Point(415, 312);
-            this.deleteButton.Margin = new System.Windows.Forms.Padding(2);
-            this.deleteButton.Name = "deleteButton";
-            this.deleteButton.Size = new System.Drawing.Size(86, 37);
-            this.deleteButton.TabIndex = 1;
-            this.deleteButton.Text = "Delete";
-            this.deleteButton.UseVisualStyleBackColor = true;
-            this.deleteButton.Click += new System.EventHandler(this.deleteButton_click);
-            // 
             // AssetsPage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -433,12 +489,13 @@
             this.ClientSize = new System.Drawing.Size(1029, 610);
             this.Controls.Add(this.AssetPageTab);
             this.Margin = new System.Windows.Forms.Padding(2);
-            
-            this.Text = "AssetsPage";
+            this.Name = "AssetsPage";
+            this.Text = "Assets Page";
             this.AssetPageTab.ResumeLayout(false);
             this.AddAsset.ResumeLayout(false);
             this.AddAsset.PerformLayout();
             this.displayAssets.ResumeLayout(false);
+            this.displayAssets.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.deleteAsset.ResumeLayout(false);
             this.deleteAsset.PerformLayout();
@@ -474,8 +531,13 @@
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.ComboBox employeeComboBox;
         private System.Windows.Forms.ComboBox deleteAssetComboBox;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label label6;
         private System.Windows.Forms.DataGridViewTextBoxColumn ID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Name;
+        private System.Windows.Forms.DataGridViewTextBoxColumn AssetName;
         private System.Windows.Forms.DataGridViewTextBoxColumn Model;
         private System.Windows.Forms.DataGridViewTextBoxColumn Type;
         private System.Windows.Forms.DataGridViewTextBoxColumn Manufacturer;

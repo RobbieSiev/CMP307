@@ -12,6 +12,9 @@ namespace Asset_Tracking
         {
             this.db = db;
             InitializeComponent();
+
+            emailInput.MaxLength = 64;
+            PasswordInput.MaxLength = 64;
         }
 
         private void loginButton_Click(object sender, EventArgs e)
