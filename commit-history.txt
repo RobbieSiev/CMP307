@@ -1,5 +1,27 @@
 # Git commit history
 
+commit efb6d4a920ee2330a47eb003277638e57ac306ef
+Merge: b7a7597 8ca7ad3
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796462051 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit b7a75974f914bcd90045c1010cea2dfed580b19f
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1796462049 +0000
+
+    Gets OS and OS version to autofill Software Add Page - uses system 32 info
+    
+    Changed startup database check to use Employee table instead of Asset table, as you need an employee to exist in order to log in.
+    (The "Have you firewalled? check)
+
+commit 8ca7ad33176b52926d6cd76144b0e9008f66fee1
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796411387 +0000
+
+    Update commit history [skip ci]
+
 commit 887103962d7c29f7776cb2bcf98c6f0c95c933c3
 Author: Robbie Sievwright <2401087@abertay.ac.uk>
 Date:   1796411371 +0000
