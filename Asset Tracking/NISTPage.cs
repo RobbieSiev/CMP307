@@ -96,7 +96,8 @@ namespace Asset_Tracking
                         JsonElement cve = vulnerability.GetProperty("cve");
 
                         string severity = GetSeverity(cve);
-                        if (severity != "HIGH" && severity != "MEDIUM" && severity !="unknown")
+                        if (severity != "HIGH" && severity != "CRITICAL" && severity != "unknown")
+                        //if (severity != "HIGH" && severity != "MEDIUM" && severity !="unknown")
                         {
                             // ignore low severitiy
                             continue;
