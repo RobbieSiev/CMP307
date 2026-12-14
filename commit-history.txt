@@ -1,5 +1,29 @@
 # Git commit history
 
+commit da4f12d5bc5d9a1d40411887e96d9c16daf693cd
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1797246934 +0000
+
+    fixed
+    - stopped users being able to type in combo boxes
+    -
+    added references to bits of code stolen from the internet
+    
+    need to fix
+    - employee add page email error
+    - crash when user removes purchase date from update asset page
+    - refresh delete combo boxes on successful delete
+    - something else i forgor
+    
+    add
+    - way to delete software-asset links, probably can be done inside data grid view somehow
+
+commit 70a27af1ee8aa4691674c95c25ae08af77154a08
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1796730631 +0000
+
+    Update commit history [skip ci]
+
 commit 209ad826c58001154c57e7c435d33cd2254ce7c2
 Merge: 43c58eb 1b38602
 Author: Robbie Sievwright <2401087@abertay.ac.uk>
