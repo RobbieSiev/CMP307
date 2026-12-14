@@ -1,5 +1,24 @@
 # Git commit history
 
+commit 0a4206a593fd9e81417c3a7279e3ad8b3998aefc
+Merge: fbfdebe 85c369a
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1797248121 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit fbfdebed89e7d631ae170d9779a67ec677538e65
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1797248119 +0000
+
+    fixed nist cve page showing high and medium severity cve's instead of high and critical
+
+commit 85c369a5b21932017beb9f63f3c3685ad33eeffd
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1797246950 +0000
+
+    Update commit history [skip ci]
+
 commit da4f12d5bc5d9a1d40411887e96d9c16daf693cd
 Author: Robbie Sievwright <2401087@abertay.ac.uk>
 Date:   1797246934 +0000
