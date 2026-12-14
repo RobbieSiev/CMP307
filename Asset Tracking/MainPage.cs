@@ -76,6 +76,7 @@ namespace Asset_Tracking
         }
         private static string GetFullExceptionMessage(Exception exception)
         {
+            // https://stackoverflow.com/a/5929061
             // show full error messages and not just it's title.
             var messages = new System.Collections.Generic.List<string>();
 

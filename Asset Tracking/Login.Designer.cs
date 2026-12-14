@@ -44,7 +44,6 @@
             this.emailInput.Name = "emailInput";
             this.emailInput.Size = new System.Drawing.Size(115, 20);
             this.emailInput.TabIndex = 0;
-            this.emailInput.Text = "Email";
             // 
             // PasswordInput
             // 

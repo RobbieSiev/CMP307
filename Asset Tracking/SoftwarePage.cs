@@ -18,6 +18,11 @@ namespace Asset_Tracking
             this.db = db;
             this.userLoggedIn = userLoggedIn;
             InitializeComponent();
+            // disable typing in comboboxes
+            // https://stackoverflow.com/questions/5427067/c-sharp-stop-person-from-typing-in-option-in-drop-down-combo-box
+            deleteSoftwareComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            softwareComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            hardwareComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
 
             assetNameInput.MaxLength = 32;
             manufacturerInput.MaxLength = 64;
@@ -650,6 +655,7 @@ namespace Asset_Tracking
         /* MISC */
         private static string GetFullExceptionMessage(Exception exception)
         {
+
             // show full error messages and not just it's title.
             var messages = new System.Collections.Generic.List<string>();
 
@@ -667,6 +673,7 @@ namespace Asset_Tracking
         }
         private string getOSVersion()
         {
+            // https://stackoverflow.com/a/50224392
             string r = "";
             using (ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_OperatingSystem"))
             {
@@ -686,6 +693,7 @@ namespace Asset_Tracking
         }
         private string getOSVersionVersion()
         {
+            // https://stackoverflow.com/a/50224392
             // get update number from registry
             string r = "";
             using (ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_OperatingSystem"))

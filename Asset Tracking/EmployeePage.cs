@@ -11,6 +11,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Asset_Tracking
 {
@@ -24,6 +25,14 @@ namespace Asset_Tracking
             this.db = db;
             this.userLoggedIn = userLoggedIn;
             InitializeComponent();
+
+            // disable typing in comboboxes
+            // https://stackoverflow.com/questions/5427067/c-sharp-stop-person-from-typing-in-option-in-drop-down-combo-box
+            deleteEmployeeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            departmentComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+
+
+
             // add employee default page
             addEmployee_Click(null, null);
 
@@ -160,6 +169,7 @@ new BindingList<Employee>();
         }
         private void displayEmployee_Click(object sender, EventArgs e)
         {
+            // https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridview?view=windowsdesktop-10.0
             // DISPLAY EMPLOYEES
             employeesList.Clear();
 
@@ -197,6 +207,8 @@ new BindingList<Employee>();
         }
         private void dataGridView1_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
+        // https://stackoverflow.com/a/66165046
+        //https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridview.updatecellvalue?view=windowsdesktop-10.0
             // UPDATE EMPLOYEE
 
             if (e.RowIndex < 0)
@@ -325,6 +337,7 @@ new BindingList<Employee>();
         /* MISC */
         private static string GetFullExceptionMessage(Exception exception)
         {
+            // https://stackoverflow.com/a/5929061
             // show full error messages and not just it's title.
             var messages = new System.Collections.Generic.List<string>();
 

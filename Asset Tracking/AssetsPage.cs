@@ -25,6 +25,12 @@ namespace Asset_Tracking
             // use existing db
             this.db = db;
             this.userLoggedIn = userLoggedIn;
+            // disable typing in comboboxes
+            // https://stackoverflow.com/questions/5427067/c-sharp-stop-person-from-typing-in-option-in-drop-down-combo-box
+            deleteAssetComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            employeeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+
+
             // set limits for text boxes to match database limits
             assetNameInput.MaxLength = 32;
             manufacturerInput.MaxLength = 64;
@@ -99,6 +105,7 @@ namespace Asset_Tracking
                 int eid = int.Parse(employeeComboBox.SelectedItem.ToString().Split('\t')[0]);
                 // checks if purchase date is used and if its valid
                 DateTime? purchaseDate = dateCheckbox.Checked ? purchaseDatePicker.Value : (DateTime?)null;
+                // create asset
                 asset newAsset = new asset
                 {
                     name = assetNameInput.Text.Trim(),
@@ -132,6 +139,7 @@ namespace Asset_Tracking
             }
             catch (DbEntityValidationException validationException)
             {
+                // https://stackoverflow.com/a/15820506
                 // If database rejects values (usually because of data constraint mismatch) 
                 // show error message given by db
 
@@ -194,6 +202,7 @@ namespace Asset_Tracking
                         employee.lname.Trim());
                 }
             }
+            // get system info and fill inputs
             assetNameInput.Text = GetSystemName();
             manufacturerInput.Text = GetSystemManufacturer();
             typeInput.Text = GetSystemType();
@@ -232,12 +241,15 @@ namespace Asset_Tracking
             public string IP { get; set; }
             public int eid { get; set; }
 # nullable enable
+            // allow nulls 
             public DateTime? purchaseDate { get; set; }
             public string? notes { get; set; }
         }
 
         private void displayAssets_Click(object sender, EventArgs e)
         {
+            // https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridview?view=windowsdesktop-10.0
+
             // get all employees and display them in combobox on datagrid
             if (userLoggedIn.dept != "IT")
             {
@@ -315,6 +327,8 @@ namespace Asset_Tracking
 
         private void dataGridView1_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
+            // https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.datagridview.updatecellvalue?view=windowsdesktop-10.0
+            // https://stackoverflow.com/a/66165046
             // UPDATE ASSETS when cells are edited
             if (e.RowIndex < 0)
             {
@@ -517,6 +531,7 @@ namespace Asset_Tracking
         public static string GetSystemManufacturer()
         {
             // get system manufacturer using WMI (Windows Management Instrumentation)
+            // https://stackoverflow.com/questions/4742389/get-pc-system-information-on-a-windows-machine 
             // https://learn.microsoft.com/en-us/dotnet/api/system.management.managementobjectsearcher.get?view=net-11.0-pp#system-management-managementobjectsearcher-get
             using (var searcher = new ManagementObjectSearcher("SELECT Manufacturer FROM Win32_ComputerSystem"))
             {
@@ -541,6 +556,7 @@ namespace Asset_Tracking
         }
         public static string GetSystemType()
         {
+            // 
             // get system type
             using (var searcher = new ManagementObjectSearcher("SELECT SystemType FROM Win32_ComputerSystem"))
             {
@@ -568,33 +584,41 @@ namespace Asset_Tracking
             // get all network interfaces and filter for active physical adapters with an IPv4 address
             // i.e actual ip
             // https://learn.microsoft.com/en-us/dotnet/api/system.net.networkinformation.networkinterface?view=net-10.0
+            // https://stackoverflow.com/a/28621250
             // and copilot unfortunately
 
             // get all ip's
+
             var preferredInterfaces = NetworkInterface.GetAllNetworkInterfaces()
+
                 // where an actual adapter and not bluetooth or loopback?
                 .Where(networkInterface =>
                     networkInterface.OperationalStatus == OperationalStatus.Up &&
                     (networkInterface.NetworkInterfaceType == NetworkInterfaceType.Ethernet ||
                      networkInterface.NetworkInterfaceType == NetworkInterfaceType.Wireless80211))
+
                 // get the property of the adapter
                 .Select(networkInterface => new
                 {
                     Interface = networkInterface,
                     Properties = networkInterface.GetIPProperties()
                 })
+
                 // check if the adapter is connected to a network 
                 // by checking if it has a gateway thing
                 .Where(networkInterface =>
                     networkInterface.Properties.GatewayAddresses.Any(gateway =>
                         gateway.Address.AddressFamily == AddressFamily.InterNetwork))
+
                 // get the unicast addresses of the adapter idk what that is
                 .SelectMany(networkInterface => networkInterface.Properties.UnicastAddresses)
+
                 // make sure not localhost or link-local
                 .Where(address =>
                     address.Address.AddressFamily == AddressFamily.InterNetwork &&
                     !IPAddress.IsLoopback(address.Address) &&
                     !address.Address.ToString().StartsWith("169.254."))
+
                 // select the first one which is probably right
                 .Select(address => address.Address.ToString())
                 .FirstOrDefault();
@@ -610,6 +634,7 @@ namespace Asset_Tracking
         /* MISC */
         private static string GetFullExceptionMessage(Exception exception)
         {
+            // https://stackoverflow.com/a/5929061
             // show full error messages and not just it's title.
             var messages = new System.Collections.Generic.List<string>();
 
