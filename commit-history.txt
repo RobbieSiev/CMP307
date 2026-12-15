@@ -1,5 +1,24 @@
 # Git commit history
 
+commit 7452eabcf9ea6bec52ad93a904bd104d7149c913
+Merge: e10b395 3c02ba1
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1797339868 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit e10b3959fc1e3815d02e4f573c8d686e6161df94
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1797339865 +0000
+
+    fixed email validation
+
+commit 3c02ba114f1473302ca7fa9ac1b9a3efbcc91e7b
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1797248391 +0000
+
+    Update commit history [skip ci]
+
 commit 9d169e29f667ee42f6a0e3a432df7c66e32d94f6
 Merge: 90b9c90 4f8591c
 Author: Robbie Sievwright <2401087@abertay.ac.uk>
