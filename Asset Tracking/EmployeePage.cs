@@ -102,7 +102,7 @@ namespace Asset_Tracking
                 return;
             }
             // check valid email
-            if (employeeEmailInput.Text.Contains("@") && employeeEmailInput.Text.Contains("."))
+            if (!employeeEmailInput.Text.Contains("@") || !employeeEmailInput.Text.Contains("."))
             {
                 MessageBox.Show("Please enter a valid email address.");
                 return;
