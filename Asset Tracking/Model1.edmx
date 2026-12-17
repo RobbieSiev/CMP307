@@ -32,7 +32,7 @@
           <Key>
             <PropertyRef Name="eid" />
           </Key>
-          <Property Name="eid" Type="int" Nullable="false" />
+          <Property Name="eid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="fname" Type="varchar" MaxLength="32" Nullable="false" />
           <Property Name="lname" Type="varchar" MaxLength="32" Nullable="false" />
           <Property Name="email" Type="varchar" MaxLength="64" Nullable="false" />
@@ -45,9 +45,9 @@
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="name" Type="varchar" MaxLength="32" Nullable="false" />
-          <Property Name="manufacturer" Type="varchar" MaxLength="50" />
+          <Property Name="manufacturer" Type="varchar" MaxLength="64" />
           <Property Name="version" Type="varchar" MaxLength="32" />
-          <Property Name="operatingSystem" Type="varchar" MaxLength="50" />
+          <Property Name="operatingSystem" Type="varchar" MaxLength="64" />
         </EntityType>
         <Association Name="FK_asset_employee">
           <End Role="employee" Type="Self.employee" Multiplicity="1" />
@@ -148,7 +148,7 @@
           <Property Name="assetID" Type="Int32" Nullable="false" />
           <Property Name="softwareID" Type="Int32" Nullable="false" />
           <Property Name="date" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="linkId" Type="Int32" Nullable="false" />
+          <Property Name="linkId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <NavigationProperty Name="asset" Relationship="dbModel.FK_assetSoftware_asset" FromRole="assetSoftware" ToRole="asset" />
           <NavigationProperty Name="software" Relationship="dbModel.FK_assetSoftware_software" FromRole="assetSoftware" ToRole="software" />
         </EntityType>
@@ -156,7 +156,7 @@
           <Key>
             <PropertyRef Name="eid" />
           </Key>
-          <Property Name="eid" Type="Int32" Nullable="false" />
+          <Property Name="eid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="fname" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
           <Property Name="lname" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
           <Property Name="email" Type="String" Nullable="false" MaxLength="64" FixedLength="false" Unicode="false" />
@@ -170,9 +170,9 @@
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="name" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
-          <Property Name="manufacturer" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="manufacturer" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
           <Property Name="version" Type="String" MaxLength="32" FixedLength="false" Unicode="false" />
-          <Property Name="operatingSystem" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="operatingSystem" Type="String" MaxLength="64" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="assetSoftwares" Relationship="dbModel.FK_assetSoftware_software" FromRole="software" ToRole="assetSoftware" />
         </EntityType>
         <Association Name="FK_asset_employee">
