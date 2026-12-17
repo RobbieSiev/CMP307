@@ -1,5 +1,24 @@
 # Git commit history
 
+commit 34cf4ec990e17d622c9a0235a5d21d6a57dc2b51
+Merge: a25baba e31d3bf
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1797525502 +0000
+
+    Merge branch 'main' of https://github.com/RobbieSiev/CMP307
+
+commit a25babacfaf215564b2aeffbc500a1b2070ae3c3
+Author: Robbie Sievwright <2401087@abertay.ac.uk>
+Date:   1797525500 +0000
+
+    fixed new employees getting assigned id 0 and the id's not auto incrementing
+
+commit e31d3bfefbefb1ab74713bf3dcf2fef231585149
+Author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Date:   1797339882 +0000
+
+    Update commit history [skip ci]
+
 commit 7452eabcf9ea6bec52ad93a904bd104d7149c913
 Merge: e10b395 3c02ba1
 Author: Robbie Sievwright <2401087@abertay.ac.uk>
